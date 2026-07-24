@@ -55,26 +55,21 @@ export default function ProblemsFeaturesSection() {
             borderRadius: '24px 24px 0 0',
           }}
         >
-          {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=24, CENTER */}
+          {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center justify-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading + Subtitle */}
-            {/* Figma: Container — VERTICAL, itemSpacing=24, CENTER */}
-            <div className="flex flex-col items-center text-center" style={{ gap: '24px' }}>
-              {/* Heading: "أغلب التجارب تمر بدون أثر" (fontSize=40, wt=700, white, lh=48) */}
-              <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
-                {t('أغلب التجارب تمر بدون أثر', 'Most experiences pass without impact')}
-              </h2>
-              {/* Subtitle: "Most training experiences pass without impact" (fontSize=24, wt=400, white, lh=28, ls=0.16) */}
-              <p className="font-ibm-plex text-[24px] font-normal text-white text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
-                {t('أغلب تجارب التدريب تمر بدون أثر', 'Most training experiences pass without impact')}
-              </p>
-            </div>
+            {/* Heading — Subtitle removed (duplicates heading in single-language mode) */}
+            {/* Figma: 180:5813 → 180:5814 "أغلب التجارب تمر بدون أثر" */}
+            <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
+              {t('أغلب التجارب تمر بدون أثر', 'Most experiences pass without impact')}
+            </h2>
 
             {/* 5 Problem Icons Row */}
             {/* Figma: 180:5816 — HORIZONTAL, itemSpacing=24 */}
-            {/* Desktop: 5 items in a single row with dividers */}
-            {/* Mobile: wraps to a grid (3+2) with dividers hidden */}
-            <div className="hidden md:flex items-center w-full" style={{ gap: '24px' }}>
+            {/* Inside: Frame 1686552644 — HORIZONTAL, itemSpacing=64, fill visible=false → NO background */}
+            {/* Each Container: VERTICAL, itemSpacing=20, padding L=24 R=24 */}
+            {/* Icon: 80x80 (white on dark bg) */}
+            {/* Dividers: Line 5,4,3,2 — stroke white opacity=0.24, height ~148px */}
+            <div className="flex items-center w-full" style={{ gap: '24px' }}>
               <div className="flex items-center justify-between w-full">
                 {problemItems.map((item, index) => (
                   <div key={index} className="flex items-center">
@@ -98,22 +93,6 @@ export default function ProblemsFeaturesSection() {
                 ))}
               </div>
             </div>
-
-            {/* Mobile: Problem icons in a wrapping grid */}
-            <div className="flex md:hidden flex-wrap justify-center w-full" style={{ gap: '24px' }}>
-              {problemItems.map((item, index) => (
-                <div key={`mobile-p-${index}`} className="flex flex-col items-center justify-center" style={{ gap: '12px', padding: '12px' }}>
-                  {/* Icon: 48x48 on mobile */}
-                  <div className="w-[48px] h-[48px] flex items-center justify-center">
-                    <Image src={item.icon} alt={lang === 'ar' ? item.ar : item.en} width={48} height={48} className="w-full h-full object-contain brightness-0 invert" />
-                  </div>
-                  {/* Text: fontSize=14 on mobile */}
-                  <p className="font-ibm-plex text-[14px] font-semibold text-white text-center" style={{ lineHeight: '22px' }}>
-                    {lang === 'ar' ? item.ar : item.en}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -132,19 +111,13 @@ export default function ProblemsFeaturesSection() {
             borderRadius: '0 0 24px 24px',
           }}
         >
-          {/* Figma: Container — VERTICAL, itemSpacing=24, CENTER */}
+          {/* Figma: Container — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading + Subtitle */}
-            <div className="flex flex-col items-center text-center" style={{ gap: '24px' }}>
-              {/* Heading: "هنا كل شيء محسوب" (fontSize=40, wt=700, #FF5500, lh=48) */}
-              <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
-                {t('هنا كل شيء محسوب', 'Here, everything is calculated')}
-              </h2>
-              {/* Subtitle: "Here, everything is calculated" (fontSize=24, wt=400, #2B2D2F, lh=28, ls=0.16) */}
-              <p className="font-ibm-plex text-[24px] font-normal text-[#2B2D2F] text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
-                {t('هنا كل شيء محسوب', 'Here, everything is calculated')}
-              </p>
-            </div>
+            {/* Heading — Subtitle removed (identical to heading in single-language mode) */}
+            {/* Figma: 261:1740 "هنا كل شيء محسوب" */}
+            <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
+              {t('هنا كل شيء محسوب', 'Here, everything is calculated')}
+            </h2>
 
             {/* Green statement: "كل خطوة لها هدف ... وكل تجربة لها نتيجة" */}
             {/* Figma: fontSize=36, wt=700, #00D084, lh=48 */}
@@ -154,24 +127,21 @@ export default function ProblemsFeaturesSection() {
 
             {/* ===== Phone Mockup + Feature Cards ===== */}
             {/* Figma: Frame 2121453275 — HORIZONTAL, itemSpacing=24, CENTER */}
-            {/* Child 0: Features strip (LEFT in LTR) */}
-            {/* Child 1: Phone mockup (RIGHT in LTR) */}
-            {/* RTL: Phone START(RIGHT), Features END(LEFT) */}
-            {/* HTML order: phone first → START(RTL), features second → END(RTL) */}
             <div className="flex w-full items-center" style={{ gap: '24px' }}>
               {/* Phone Mockup */}
               {/* Figma: Group 1000004725 — 283x575 */}
-              {/* Desktop only — hidden on mobile to let cards wrap freely */}
-              <div className="hidden md:block flex-shrink-0" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.15))' }}>
+              <div className="flex-shrink-0" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.15))' }}>
                 <Image src="/phone-mockup.png" alt="Sparko App" width={283} height={575} className="h-auto object-contain" style={{ width: '283px', maxHeight: '575px' }} />
               </div>
 
               {/* Feature Cards Strip */}
               {/* Figma: Frame 1686552644 — HORIZONTAL, itemSpacing=16 */}
-              {/* fill visible=false → NO dark background strip (per user rule!) */}
-              {/* Desktop: 6 cards in a row with phone mockup */}
-              {/* Mobile: cards wrap in a grid, phone hidden on smallest screens */}
-              <div className="hidden md:flex gap-[16px] flex-1 min-w-0">
+              {/* fill visible=false → NO dark background strip */}
+              {/* Cards: VERTICAL, itemSpacing=20, padding=24, cornerRadius=24 */}
+              {/* border: rgba(0,0,0,0.24) */}
+              {/* fills=[] → transparent, inherits white from parent */}
+              {/* Icons: 80x80, ORIGINAL color (NOT inverted!) */}
+              <div className="flex gap-[16px] flex-1 min-w-0">
                 {featureItems.map((card, index) => (
                   <div
                     key={index}
@@ -197,40 +167,6 @@ export default function ProblemsFeaturesSection() {
                         fontSize: lang === 'ar' ? '20px' : '18px',
                         fontWeight: 600,
                         lineHeight: '32px',
-                      }}
-                    >
-                      {lang === 'ar' ? card.ar : card.en}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Mobile: Feature cards in wrapping grid, phone hidden */}
-              <div className="flex md:hidden flex-wrap justify-center flex-1 min-w-0" style={{ gap: '12px' }}>
-                {featureItems.map((card, index) => (
-                  <div
-                    key={`mobile-f-${index}`}
-                    className="flex flex-col items-center justify-center"
-                    style={{
-                      padding: '16px',
-                      gap: '12px',
-                      borderRadius: '16px',
-                      border: '1px solid rgba(0, 0, 0, 0.24)',
-                      minWidth: '140px',
-                      flex: '1 1 140px',
-                    }}
-                  >
-                    {/* Icon: 48x48 on mobile */}
-                    <div className="w-[48px] h-[48px] flex items-center justify-center">
-                      <Image src={card.icon} alt={lang === 'ar' ? card.ar : card.en} width={48} height={48} className="w-full h-full object-contain" />
-                    </div>
-                    {/* Text: smaller on mobile */}
-                    <p
-                      className="font-ibm-plex text-[#2B2D2F] text-center"
-                      style={{
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        lineHeight: '20px',
                       }}
                     >
                       {lang === 'ar' ? card.ar : card.en}
