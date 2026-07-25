@@ -108,14 +108,14 @@ export default function TestimonialsSection() {
               {/* Dark appearance comes from section gradient (#273C65→#182B51) bleeding through */}
               {/* NO black/dark background — this was the user's bug report */}
               <div
-                className="flex items-center overflow-x-auto scrollbar-hide flex-1"
+                className="flex items-center flex-1"
                 style={{
                   gap: '64px',
                   justifyContent: 'space-between',
                 }}
               >
                 {testimonialItems.map((item) => (
-                  <div key={item.id} className="flex flex-col items-center justify-center flex-shrink-0" style={{ gap: '20px', paddingLeft: '24px', paddingRight: '24px' }}>
+                  <div key={item.id} className="flex flex-col items-center justify-center" style={{ gap: '20px', paddingLeft: '24px', paddingRight: '24px' }}>
                     {/* Icon Circle */}
                     {/* Figma: 80x80, cornerRadius=50 */}
                     {/* Figma: stroke=rgba(255,85,0,0.8) wt=3, shadow=rgba(1,7,255,0.24) */}
