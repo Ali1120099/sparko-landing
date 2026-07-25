@@ -40,7 +40,6 @@ export default function TestimonialsSection() {
             border: '1.5px solid rgba(255, 255, 255, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px',
-            minHeight: '388px',
           }}
         >
           {/* Blue glow line at bottom — ABSOLUTE */}

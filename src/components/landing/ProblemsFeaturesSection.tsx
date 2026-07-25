@@ -52,7 +52,6 @@ export default function ProblemsFeaturesSection() {
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             borderRadius: '24px 24px 0 0',
-            minHeight: '384px',
           }}
         >
           {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
