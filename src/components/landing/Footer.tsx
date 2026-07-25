@@ -24,6 +24,7 @@ export default function Footer() {
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px',
             gap: '32px',
+            height: '324px',
           }}
         >
           {/* Top row: Logo+Tagline (START/right in RTL) | Badge (END/left in RTL) */}

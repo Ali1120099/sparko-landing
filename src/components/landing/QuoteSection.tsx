@@ -21,6 +21,7 @@ export default function QuoteSection() {
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',
+            minHeight: '323px',
           }}
         >
           {/* Decorative gradient overlay — Figma: 334:192 */}
