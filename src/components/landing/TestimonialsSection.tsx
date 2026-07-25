@@ -12,10 +12,10 @@ import StoriesModal from './StoriesModal';
 const testimonialItems = [
   { id: 1, ar: 'لحظة السؤال', en: 'The Question Moment', isPlay: true },
   { id: 2, ar: 'الخطوة الأولى', en: 'The First Step', isPlay: false },
-  { id: 3, ar: 'يشتغل فعليا', en: 'It Actually Works', isPlay: false },
-  { id: 4, ar: 'الأثر مثبت', en: 'Proven Impact', isPlay: false },
-  { id: 5, ar: 'يدنا بيده', en: 'Hand in Hand', isPlay: false },
-  { id: 6, ar: 'يستفيد و يفيد', en: 'Benefits & Contributes', isPlay: false },
+  { id: 3, ar: 'يصنع نفسه', en: 'Building Himself', isPlay: false },
+  { id: 4, ar: 'دليل يثبت مستواه', en: 'Proof of Competence', isPlay: false },
+  { id: 5, ar: 'كنا معه يوم بيوم', en: 'With Him Day by Day', isPlay: false },
+  { id: 6, ar: 'نجاح يجيب أصدقائه', en: 'Success Brings Friends', isPlay: false },
   { id: 7, ar: 'الفوز المستحق', en: 'Deserved Win', isPlay: false },
 ];
 
@@ -125,17 +125,15 @@ export default function TestimonialsSection() {
                     {/* لحظة السؤال: fill=#000000 (solid ONLY, no image) — Figma explicit */}
                     {/* Other 6 circles: fill=#000000 + IMAGE overlay → use #182B51 safe fallback */}
                     <button
-                      className="w-[60px] h-[60px] rounded-full flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+                      className="w-[60px] h-[60px] rounded-full flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition-transform relative group"
                       style={{
                         background: '#000000',
                         border: '2.5px solid rgba(255, 85, 0, 0.8)',
                         boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
                       }}
                       onClick={() => {
-                        if (item.isPlay) {
-                          setStoriesSlide(item.id - 1);
-                          setStoriesOpen(true);
-                        }
+                        setStoriesSlide(item.id - 1);
+                        setStoriesOpen(true);
                       }}
                     >
                       {item.isPlay ? (
@@ -143,13 +141,21 @@ export default function TestimonialsSection() {
                           <path d="M10 6L22 15.5L10 25V6Z" />
                         </svg>
                       ) : (
-                        <Image
-                          src="/avatar-person.png"
-                          alt={lang === 'ar' ? item.ar : item.en}
-                          width={60}
-                          height={60}
-                          className="w-full h-full object-contain"
-                        />
+                        <>
+                          <Image
+                            src="/avatar-person.png"
+                            alt={lang === 'ar' ? item.ar : item.en}
+                            width={60}
+                            height={60}
+                            className="w-full h-full object-contain"
+                          />
+                          {/* Small play overlay to indicate clickable */}
+                          <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <svg width="16" height="16" viewBox="0 0 30 31" fill="white">
+                              <path d="M10 6L22 15.5L10 25V6Z" />
+                            </svg>
+                          </div>
+                        </>
                       )}
                     </button>
                     {/* Text label */}
