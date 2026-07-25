@@ -3,28 +3,26 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLang } from '@/context/LanguageContext';
 
-// ─── True Instagram Stories experience ────────────────────────────────────
-// Features:
-// 1. Auto-advance timer (6 seconds per slide)
-// 2. Animated progress bars — active bar fills up over time
-// 3. Hold to pause — long press (>300ms) freezes timer, short tap navigates
-// 4. Tap left half = previous, tap right half = next (RTL-aware)
-// 5. Last slide stays open when timer finishes (does NOT auto-close)
+// ─── True Instagram Stories ────────────────────────────────────────────
+// 1. Auto-advance timer (6s per slide)
+// 2. Animated progress bars
+// 3. Hold to pause (long press >300ms)
+// 4. Click left zone = prev, click right zone = next (RTL-aware)
+// 5. Last slide stays open when timer finishes
 // 6. All images preloaded — instant display
-// 7. Smooth slide transitions: fade-out → swap → fade-in (no ghost content)
+// 7. Smooth slide transitions (fade-out → swap → fade-in)
+// 8. No scroll needed — content fits in viewport
 
-const SLIDE_DURATION = 6000; // ms per slide
-const HOLD_THRESHOLD = 300;  // ms — tap vs hold
-const TRANSITION_OUT_MS = 200; // fade-out duration
-const TRANSITION_IN_MS = 250;  // fade-in duration
+const SLIDE_DURATION = 6000;
+const HOLD_THRESHOLD = 300;
+const TRANSITION_OUT_MS = 180;
+const TRANSITION_IN_MS = 220;
 
 interface StoriesModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialSlide?: number;
 }
-
-// ─── Slide Data ───────────────────────────────────────────────────────────
 
 interface SlideData {
   headingAr: string;
@@ -46,7 +44,6 @@ interface SlideContent {
 const TOTAL_SLIDES = 7;
 
 const slides: SlideData[] = [
-  // Slide 1 — لحظة السؤال
   {
     headingAr: 'بدأ بسؤال … " فيه تدريب؟ "',
     headingEn: '"It started with a question… "Is there training?" "',
@@ -56,7 +53,6 @@ const slides: SlideData[] = [
       { type: 'text', textAr: '" مو كل سؤال عادي… بعض الأسئلة تغيّر مستقبلك للأفضل "', textEn: '" Not every question is ordinary… some questions change your future for the better "' },
     ],
   },
-  // Slide 2 — الخطوة الأولى
   {
     headingAr: '" كان فيه قرار … وعزيمة بدء ماجد فيها يومه الأول "',
     headingEn: '" There was a decision… and determination Majed started his first day "',
@@ -64,7 +60,6 @@ const slides: SlideData[] = [
       { type: 'image', src: '/slide2-k1.jpg.webp', alt: 'Majed first day', width: 635, height: 635 },
     ],
   },
-  // Slide 3 — يصنع نفسه
   {
     headingAr: 'ما جلس يتفرج… كان يصنع نفسه ،،\nكل يوم كان يقرب أكثر من هدفه',
     headingEn: "He didn't just watch… he was building himself,\nEvery day he got closer to his goal",
@@ -73,7 +68,6 @@ const slides: SlideData[] = [
       { type: 'badge-overlay', src: '/slide3-k9.jpg.webp', alt: 'Tweet screenshot', width: 635, height: 280 },
     ],
   },
-  // Slide 4 — دليل يثبت مستواه
   {
     headingAr: 'مو بس تدريب… دليل يثبت مستواه',
     headingEn: 'Not just training… proof that demonstrates his competence',
@@ -84,7 +78,6 @@ const slides: SlideData[] = [
       { type: 'badge-green', badgeLabel: 'تقرير 2015' },
     ],
   },
-  // Slide 5 — كنا معه يوم بيوم
   {
     headingAr: '"ما تركناه لحاله … كنا معه يوم بيوم"',
     headingEn: '"We didn\'t leave him alone… we were with him day by day"',
@@ -92,7 +85,6 @@ const slides: SlideData[] = [
       { type: 'badge-overlay', src: '/slide5-k8.jpg.webp', alt: 'Tweet with Sparko badge', width: 635, height: 283 },
     ],
   },
-  // Slide 6 — نجاح يجيب اصدقائه
   {
     headingAr: '" نجاح ماجد ما وقف عنده ، بدأ يجيب اصدقائه "',
     headingEn: '" Majed\'s success didn\'t stop at him, he started bringing his friends "',
@@ -101,7 +93,6 @@ const slides: SlideData[] = [
       { type: 'image', src: '/slide8-k7.jpg.webp', alt: 'Group photo', width: 635, height: 572 },
     ],
   },
-  // Slide 7 — الفوز المستحق
   {
     headingAr: 'الفوز المستحق\n" عرض وظيفي يليق بقدراتك "',
     headingEn: 'The deserved victory\n" A job offer worthy of your capabilities "',
@@ -113,10 +104,8 @@ const slides: SlideData[] = [
   },
 ];
 
-// Collect ALL slide image URLs for preloading
 const ALL_SLIDE_IMAGE_SRCs = slides.flatMap(s => s.content.filter(c => c.src).map(c => c.src!));
 
-// ─── Global preloader (client-side only) ───
 const preloadedImages: Record<string, boolean> = {};
 if (typeof window !== 'undefined') {
   ALL_SLIDE_IMAGE_SRCs.forEach(src => {
@@ -124,9 +113,7 @@ if (typeof window !== 'undefined') {
     img.onload = () => { preloadedImages[src] = true; };
     img.onerror = () => { preloadedImages[src] = false; };
     img.src = src;
-    if (img.complete && img.naturalWidth > 0) {
-      preloadedImages[src] = true;
-    }
+    if (img.complete && img.naturalWidth > 0) preloadedImages[src] = true;
   });
 }
 
@@ -135,11 +122,9 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
   const isRTL = lang === 'ar';
 
-  // ─── Slide state ────────────────────────────────────────────────────
-  const [currentSlide, setCurrentSlide] = useState(initialSlide);      // target slide (for timer)
-  const [displayedSlide, setDisplayedSlide] = useState(initialSlide);  // what's actually rendered in DOM
+  const [currentSlide, setCurrentSlide] = useState(initialSlide);
+  const [displayedSlide, setDisplayedSlide] = useState(initialSlide);
   const [transitionPhase, setTransitionPhase] = useState<'none' | 'out' | 'in'>('none');
-
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
@@ -148,14 +133,17 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   const startTimeRef = useRef<number>(0);
   const elapsedRef = useRef<number>(0);
   const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Hold-to-pause refs
+  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const didHoldRef = useRef<boolean>(false);
 
   // ─── Lock body scroll ────────────────────────────────────────────────
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (isOpen) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
@@ -173,24 +161,27 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
         clearTimeout(transitionTimerRef.current);
         transitionTimerRef.current = null;
       }
+      // Reset scroll position
+      if (scrollRef.current) scrollRef.current.scrollTop = 0;
     }
   }, [isOpen, initialSlide]);
 
-  // ─── Transition: when currentSlide changes, animate fade-out → swap → fade-in ───
-  // This prevents old slide content "ghosting" during the swap
+  // ─── Reset scroll when slide changes ──────────────────────────────
   useEffect(() => {
-    if (currentSlide === displayedSlide) return; // no change needed
-    if (transitionPhase !== 'none') return;      // already transitioning
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [displayedSlide]);
 
-    // Step 1: Fade OUT the old content
+  // ─── Transition: fade-out → swap → fade-in ────────────────────────
+  useEffect(() => {
+    if (currentSlide === displayedSlide) return;
+    if (transitionPhase !== 'none') return;
+
     setTransitionPhase('out');
 
-    // After fade-out completes → swap content and fade IN
     transitionTimerRef.current = setTimeout(() => {
       setDisplayedSlide(currentSlide);
       setTransitionPhase('in');
 
-      // After fade-in completes → done
       transitionTimerRef.current = setTimeout(() => {
         setTransitionPhase('none');
         transitionTimerRef.current = null;
@@ -205,14 +196,13 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     };
   }, [currentSlide, displayedSlide, transitionPhase]);
 
-  // ─── Auto-advance timer ──────────────────────────────────────────────
+  // ─── Auto-advance timer ──────────────────────────────────────────
   const startTimer = useCallback(() => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
     startTimeRef.current = Date.now() - elapsedRef.current;
-    const intervalMs = 50;
 
     timerRef.current = setInterval(() => {
       const elapsed = Date.now() - startTimeRef.current;
@@ -226,21 +216,18 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
         }
         elapsedRef.current = SLIDE_DURATION;
 
-        // Last slide: STAY open, don't close
         if (currentSlide >= TOTAL_SLIDES - 1) {
           setIsPaused(true);
           return;
         }
 
-        // Auto-advance to next slide
         setCurrentSlide(prev => prev + 1);
         setProgress(0);
         elapsedRef.current = 0;
       }
-    }, intervalMs);
+    }, 50);
   }, [currentSlide]);
 
-  // Start/restart timer
   useEffect(() => {
     if (isOpen && !isPaused && transitionPhase === 'none') {
       elapsedRef.current = (progress / 100) * SLIDE_DURATION;
@@ -279,17 +266,10 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     }
   }, [currentSlide]);
 
-  // ─── Touch handling: TAP vs HOLD ────────────────────────────────────
-  const touchStartTimeRef = useRef<number>(0);
-  const touchStartXRef = useRef<number>(0);
-  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const didHoldRef = useRef<boolean>(false);
-
-  const handleTouchStart = useCallback((clientX: number) => {
-    touchStartTimeRef.current = Date.now();
-    touchStartXRef.current = clientX;
+  // ─── Hold to pause ────────────────────────────────────────────────
+  // Only works on the click zones (not on close button, progress bars, etc.)
+  const handleZonePointerDown = useCallback(() => {
     didHoldRef.current = false;
-
     holdTimerRef.current = setTimeout(() => {
       didHoldRef.current = true;
       setIsHolding(true);
@@ -297,50 +277,28 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     }, HOLD_THRESHOLD);
   }, []);
 
-  const handleTouchEnd = useCallback(() => {
+  const handleZonePointerUp = useCallback(() => {
     if (holdTimerRef.current) {
       clearTimeout(holdTimerRef.current);
       holdTimerRef.current = null;
     }
-
-    const touchDuration = Date.now() - touchStartTimeRef.current;
-
     if (didHoldRef.current) {
       setIsHolding(false);
       if (currentSlide >= TOTAL_SLIDES - 1 && progress >= 100) {
-        // Keep paused on completed last slide
+        // stay paused on completed last slide
       } else {
         setIsPaused(false);
       }
-      return;
     }
+  }, [currentSlide, progress]);
 
-    // Short tap → navigate
-    if (touchDuration < HOLD_THRESHOLD) {
-      const tapX = touchStartXRef.current;
-      const viewportCenter = window.innerWidth / 2;
-
-      if (isRTL) {
-        if (tapX > viewportCenter) goPrev();
-        else goNext();
-      } else {
-        if (tapX < viewportCenter) goPrev();
-        else goNext();
-      }
-    }
-  }, [isRTL, goNext, goPrev, currentSlide, progress]);
-
-  // ─── Keyboard navigation ────────────────────────────────────────────
+  // ─── Keyboard ──────────────────────────────────────────────────────
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') {
-        if (isRTL) goPrev(); else goNext();
-      } else if (e.key === 'ArrowLeft') {
-        if (isRTL) goNext(); else goPrev();
-      } else if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'ArrowRight') { if (isRTL) goPrev(); else goNext(); }
+      else if (e.key === 'ArrowLeft') { if (isRTL) goNext(); else goPrev(); }
+      else if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -348,9 +306,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
   if (!isOpen) return null;
 
-  const slide = slides[displayedSlide]; // render the DISPLAYED slide (during transition, this is still old content)
+  const slide = slides[displayedSlide];
 
-  // ─── Transition opacity ─────────────────────────────────────────────
   const contentOpacity = transitionPhase === 'out' ? 0
     : transitionPhase === 'in' ? 1
     : 1;
@@ -361,6 +318,12 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
       ? `opacity ${TRANSITION_IN_MS}ms ease-in`
       : 'none';
 
+  // Determine which zone side = prev/next based on RTL
+  // RTL: left side = next, right side = prev
+  // LTR: left side = prev, right side = next
+  const leftZoneAction = isRTL ? goNext : goPrev;
+  const rightZoneAction = isRTL ? goPrev : goNext;
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center"
@@ -369,63 +332,53 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     >
       {/* ─── Outer modal frame ─── */}
       <div
-        className="relative max-w-[770px] w-[92vw] max-h-[92vh] overflow-y-auto"
+        ref={modalRef}
+        className="relative max-w-[770px] w-[92vw]"
         onClick={(e) => e.stopPropagation()}
-        onTouchStart={(e) => handleTouchStart(e.touches[0].clientX)}
-        onTouchEnd={(e) => handleTouchEnd()}
-        onMouseDown={(e) => handleTouchStart(e.clientX)}
-        onMouseUp={(e) => handleTouchEnd()}
         style={{
           background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
           border: '1.5px solid rgba(255, 255, 255, 0.4)',
           borderRadius: '24px',
-          padding: '22px 22px',
+          padding: '20px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
           userSelect: 'none',
           touchAction: 'manipulation',
+          // Key: calculate max height to fit in viewport WITHOUT scrolling
+          maxHeight: 'calc(92vh)',
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
-        {/* ─── Progress Bars ─── */}
+        {/* ─── Progress Bars (fixed, doesn't scroll) ─── */}
         <div
-          className="flex items-center w-full"
+          className="flex items-center w-full shrink-0"
           style={{
             justifyContent: 'space-between',
             alignItems: 'center',
-            height: '80px',
-            marginBottom: '22px',
+            height: '44px',
+            marginBottom: '12px',
           }}
         >
           <span
             className="font-ibm-plex font-bold text-white"
-            style={{ fontSize: '24px', lineHeight: '24px' }}
+            style={{ fontSize: '18px', lineHeight: '18px' }}
           >
             {currentSlide + 1} / {TOTAL_SLIDES}
           </span>
 
-          <div className="flex items-center flex-1 mx-[16px]" style={{ gap: '6px' }}>
+          <div className="flex items-center flex-1 mx-[12px]" style={{ gap: '4px' }}>
             {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
               <div
                 key={i}
                 className="relative overflow-hidden"
-                style={{
-                  flex: 1,
-                  height: '8px',
-                  borderRadius: '4px',
-                  background: 'rgba(255, 255, 255, 0.3)',
-                }}
+                style={{ flex: 1, height: '6px', borderRadius: '3px', background: 'rgba(255, 255, 255, 0.3)' }}
               >
                 <div
                   style={{
-                    position: 'absolute',
-                    top: 0,
+                    position: 'absolute', top: 0,
                     ...(isRTL ? { right: 0 } : { left: 0 }),
-                    height: '100%',
-                    borderRadius: '4px',
-                    width: i < currentSlide
-                      ? '100%'
-                      : i === currentSlide
-                        ? `${progress}%`
-                        : '0%',
+                    height: '100%', borderRadius: '3px',
+                    width: i < currentSlide ? '100%' : i === currentSlide ? `${progress}%` : '0%',
                     background: i === currentSlide ? '#FF5500' : '#FFFFFF',
                     transition: i === currentSlide ? 'none' : 'width 0.3s ease',
                   }}
@@ -436,18 +389,15 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
           {/* Close button */}
           <button
-            onClick={onClose}
-            className="flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
+            onClick={(e) => { e.stopPropagation(); onClose(); }}
+            className="flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shrink-0"
             style={{
-              width: '80px',
-              height: '80px',
-              borderRadius: '50%',
-              background: '#000000',
-              border: '3px solid rgba(255, 85, 0, 0.8)',
+              width: '44px', height: '44px', borderRadius: '50%',
+              background: '#000000', border: '3px solid rgba(255, 85, 0, 0.8)',
               boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
             }}
           >
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
               <path d="M7 7L21 21M21 7L7 21" />
             </svg>
           </button>
@@ -463,81 +413,109 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           </div>
         )}
 
-        {/* ─── White Content Card (with transition) ─── */}
-        <div
-          className="relative flex flex-col items-center"
-          style={{
-            background: '#FFFFFF',
-            padding: '44px',
-            borderRadius: '24px',
-            gap: '44px',
-            opacity: contentOpacity,
-            transition: contentTransition,
-          }}
-        >
+        {/* ─── Content area with click zones ─── */}
+        <div className="relative flex-1 min-h-0" ref={scrollRef} style={{ overflowY: 'auto' }}>
+          {/* LEFT click zone (covers left 50% of content) */}
           <div
-            className="flex flex-col items-center w-full"
-            style={{ gap: '120px', maxWidth: '635px' }}
+            className="absolute top-0 bottom-0 z-10 cursor-pointer"
+            style={{
+              width: '50%',
+              ...(isRTL ? { right: 0 } : { left: 0 }),
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!didHoldRef.current) leftZoneAction();
+              didHoldRef.current = false;
+            }}
+            onPointerDown={handleZonePointerDown}
+            onPointerUp={handleZonePointerUp}
+          />
+          {/* RIGHT click zone (covers right 50% of content) */}
+          <div
+            className="absolute top-0 bottom-0 z-10 cursor-pointer"
+            style={{
+              width: '50%',
+              ...(isRTL ? { left: 0 } : { right: 0 }),
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!didHoldRef.current) rightZoneAction();
+              didHoldRef.current = false;
+            }}
+            onPointerDown={handleZonePointerDown}
+            onPointerUp={handleZonePointerUp}
+          />
+
+          {/* ─── White Content Card ─── */}
+          <div
+            className="relative flex flex-col items-center"
+            style={{
+              background: '#FFFFFF',
+              padding: '24px',
+              borderRadius: '24px',
+              gap: '20px',
+              opacity: contentOpacity,
+              transition: contentTransition,
+            }}
           >
-            {/* Heading */}
-            <h2
-              className="font-ibm-plex font-bold text-center whitespace-pre-line"
-              style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500' }}
-            >
-              {t(slide.headingAr, slide.headingEn)}
-            </h2>
+            <div className="flex flex-col items-center w-full" style={{ gap: '24px', maxWidth: '635px' }}>
+              {/* Heading */}
+              <h2
+                className="font-ibm-plex font-bold text-center whitespace-pre-line"
+                style={{ fontSize: '32px', lineHeight: '40px', color: '#FF5500' }}
+              >
+                {t(slide.headingAr, slide.headingEn)}
+              </h2>
 
-            {/* Content items */}
-            <div className="flex flex-col items-center w-full" style={{ gap: '24px' }}>
-              {slide.content.map((item, idx) => {
-                if (item.type === 'image' || item.type === 'badge-overlay') {
-                  return (
-                    <div key={idx} className="w-full rounded-[24px] overflow-hidden">
-                      <PreloadedImage
-                        src={item.src || ''}
-                        alt={item.alt || ''}
-                        width={item.width || 635}
-                        height={item.height || 400}
-                        label={item.alt || ''}
-                      />
-                    </div>
-                  );
-                }
+              {/* Content items */}
+              <div className="flex flex-col items-center w-full" style={{ gap: '16px' }}>
+                {slide.content.map((item, idx) => {
+                  if (item.type === 'image' || item.type === 'badge-overlay') {
+                    return (
+                      <div key={idx} className="w-full rounded-[16px] overflow-hidden">
+                        <PreloadedImage
+                          src={item.src || ''}
+                          alt={item.alt || ''}
+                          width={item.width || 635}
+                          height={item.height || 400}
+                          label={item.alt || ''}
+                          maxHeight={280}
+                        />
+                      </div>
+                    );
+                  }
 
-                if (item.type === 'text') {
-                  return (
-                    <p
-                      key={idx}
-                      className="font-ibm-plex font-bold text-center whitespace-pre-line"
-                      style={{ fontSize: '40px', lineHeight: '58px', color: '#FF5500' }}
-                    >
-                      {t(item.textAr || '', item.textEn || '')}
-                    </p>
-                  );
-                }
+                  if (item.type === 'text') {
+                    return (
+                      <p
+                        key={idx}
+                        className="font-ibm-plex font-bold text-center whitespace-pre-line"
+                        style={{ fontSize: '28px', lineHeight: '40px', color: '#FF5500' }}
+                      >
+                        {t(item.textAr || '', item.textEn || '')}
+                      </p>
+                    );
+                  }
 
-                if (item.type === 'badge-green') {
-                  return (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-center rounded-[24px] font-ibm-plex font-bold"
-                      style={{
-                        background: '#00D084',
-                        color: '#FFFFFF',
-                        fontSize: '32px',
-                        fontWeight: 700,
-                        lineHeight: '48px',
-                        width: '189px',
-                        height: '88px',
-                      }}
-                    >
-                      {t(item.badgeLabel || '', item.badgeLabel || '2015 Report')}
-                    </div>
-                  );
-                }
+                  if (item.type === 'badge-green') {
+                    return (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-center rounded-[16px] font-ibm-plex font-bold"
+                        style={{
+                          background: '#00D084', color: '#FFFFFF',
+                          fontSize: '24px', fontWeight: 700, lineHeight: '36px',
+                          width: '160px', height: '72px',
+                        }}
+                      >
+                        {t(item.badgeLabel || '', item.badgeLabel || '2015 Report')}
+                      </div>
+                    );
+                  }
 
-                return null;
-              })}
+                  return null;
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -548,42 +526,33 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
 // ─── PreloadedImage ───────────────────────────────────────────────────────
 
-function PreloadedImage({ src, alt, width, height, label }: {
+function PreloadedImage({ src, alt, width, height, label, maxHeight }: {
   src: string;
   alt: string;
   width: number;
   height: number;
   label: string;
+  maxHeight?: number;
 }) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(() => preloadedImages[src] === true);
 
+  const effectiveMaxH = maxHeight || 280;
+
   if (imgError || !src) {
     return (
       <div
-        className="flex items-center justify-center rounded-[24px]"
+        className="flex items-center justify-center rounded-[16px]"
         style={{
-          width: '100%',
-          height: `${Math.min(height, 500)}px`,
+          width: '100%', height: `${effectiveMaxH}px`,
           background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
-          color: 'rgba(255, 255, 255, 0.5)',
-          fontSize: '16px',
+          color: 'rgba(255, 255, 255, 0.5)', fontSize: '14px',
           fontFamily: 'IBM Plex Sans Arabic, sans-serif',
           border: '2px dashed rgba(255, 85, 0, 0.4)',
-          borderRadius: '24px',
-          textAlign: 'center',
-          padding: '24px',
+          borderRadius: '16px', textAlign: 'center', padding: '16px',
         }}
       >
-        <div className="flex flex-col items-center gap-2">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="rgba(255,85,0,0.5)" strokeWidth="2">
-            <rect x="4" y="4" width="32" height="32" rx="4" />
-            <path d="M4 28L14 18L22 26L28 20L36 28" />
-            <circle cx="14" cy="14" r="3" />
-          </svg>
-          <span style={{ color: 'rgba(255, 85, 0, 0.7)', fontWeight: 600 }}>{label}</span>
-          <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.3)' }}>Image not available</span>
-        </div>
+        <span style={{ color: 'rgba(255, 85, 0, 0.7)', fontWeight: 600 }}>{label}</span>
       </div>
     );
   }
@@ -591,58 +560,41 @@ function PreloadedImage({ src, alt, width, height, label }: {
   if (imgLoaded) {
     return (
       <img
-        src={src}
-        alt={alt}
-        loading="eager"
-        decoding="sync"
+        src={src} alt={alt} loading="eager" decoding="sync"
         className="w-full h-auto object-cover"
-        style={{ display: 'block' }}
+        style={{ display: 'block', maxHeight: `${effectiveMaxH}px` }}
         onError={() => setImgError(true)}
       />
     );
   }
 
-  // Still loading — dark placeholder (NOT white!)
+  // Loading placeholder
   return (
     <div
-      className="relative rounded-[24px] overflow-hidden"
+      className="relative rounded-[16px] overflow-hidden"
       style={{
-        width: '100%',
-        minHeight: `${Math.min(height, 500)}px`,
+        width: '100%', height: `${effectiveMaxH}px`,
         background: 'linear-gradient(135deg, #273C65 0%, #182B51 50%, #0f1d3a 100%)',
       }}
     >
       <img
-        src={src}
-        alt={alt}
-        loading="eager"
-        decoding="sync"
+        src={src} alt={alt} loading="eager" decoding="sync"
         onLoad={() => setImgLoaded(true)}
         onError={() => setImgError(true)}
         style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          opacity: imgLoaded ? 1 : 0,
-          transition: 'opacity 0.15s ease',
-          display: 'block',
+          position: 'absolute', top: 0, left: 0,
+          width: '100%', height: '100%', objectFit: 'cover',
+          opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.15s ease',
+          display: 'block', maxHeight: `${effectiveMaxH}px`,
         }}
       />
       {!imgLoaded && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div
-            style={{
-              width: '40px',
-              height: '40px',
-              border: '3px solid rgba(255, 85, 0, 0.3)',
-              borderTopColor: '#FF5500',
-              borderRadius: '50%',
-              animation: 'spin 0.8s linear infinite',
-            }}
-          />
+          <div style={{
+            width: '32px', height: '32px',
+            border: '3px solid rgba(255, 85, 0, 0.3)', borderTopColor: '#FF5500',
+            borderRadius: '50%', animation: 'spin 0.8s linear infinite',
+          }} />
         </div>
       )}
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
