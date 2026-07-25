@@ -10,13 +10,11 @@ import { useLang } from '@/context/LanguageContext';
 // 4. Explicit left/right arrow navigation buttons (RTL-aware)
 // 5. Last slide stays open when timer finishes
 // 6. All images preloaded — instant display
-// 7. Smooth slide transitions (fade-out → swap → fade-in)
+// 7. Instant slide swap (no blue flash)
 // 8. No scroll needed — content fits in viewport
 
 const SLIDE_DURATION = 6000;
 const HOLD_THRESHOLD = 300;
-const TRANSITION_OUT_MS = 180;
-const TRANSITION_IN_MS = 220;
 
 interface StoriesModalProps {
   isOpen: boolean;
@@ -124,7 +122,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
   const [currentSlide, setCurrentSlide] = useState(initialSlide);
   const [displayedSlide, setDisplayedSlide] = useState(initialSlide);
-  const [transitionPhase, setTransitionPhase] = useState<'none' | 'out' | 'in'>('none');
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
@@ -132,7 +129,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
   const elapsedRef = useRef<number>(0);
-  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Hold-to-pause refs
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -153,39 +149,16 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
       setProgress(0);
       setIsPaused(false);
       setIsHolding(false);
-      setTransitionPhase('none');
       elapsedRef.current = 0;
-      if (transitionTimerRef.current) {
-        clearTimeout(transitionTimerRef.current);
-        transitionTimerRef.current = null;
-      }
     }
   }, [isOpen, initialSlide]);
 
-  // ─── Transition: fade-out → swap → fade-in ────────────────────────
+  // ─── Instant slide swap (no fade transition = no blue screen flash) ──
   useEffect(() => {
-    if (currentSlide === displayedSlide) return;
-    if (transitionPhase !== 'none') return;
-
-    setTransitionPhase('out');
-
-    transitionTimerRef.current = setTimeout(() => {
+    if (currentSlide !== displayedSlide) {
       setDisplayedSlide(currentSlide);
-      setTransitionPhase('in');
-
-      transitionTimerRef.current = setTimeout(() => {
-        setTransitionPhase('none');
-        transitionTimerRef.current = null;
-      }, TRANSITION_IN_MS);
-    }, TRANSITION_OUT_MS);
-
-    return () => {
-      if (transitionTimerRef.current) {
-        clearTimeout(transitionTimerRef.current);
-        transitionTimerRef.current = null;
-      }
-    };
-  }, [currentSlide, displayedSlide, transitionPhase]);
+    }
+  }, [currentSlide]);
 
   // ─── Auto-advance timer ──────────────────────────────────────────
   const startTimer = useCallback(() => {
@@ -220,10 +193,10 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   }, [currentSlide]);
 
   useEffect(() => {
-    if (isOpen && !isPaused && transitionPhase === 'none') {
+    if (isOpen && !isPaused) {
       elapsedRef.current = (progress / 100) * SLIDE_DURATION;
       startTimer();
-    } else if ((isPaused || transitionPhase !== 'none') && timerRef.current) {
+    } else if (isPaused && timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
       elapsedRef.current = (progress / 100) * SLIDE_DURATION;
@@ -234,7 +207,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
         timerRef.current = null;
       }
     };
-  }, [isOpen, isPaused, currentSlide, startTimer, transitionPhase]);
+  }, [isOpen, isPaused, currentSlide, startTimer]);
 
   // ─── Navigation ─────────────────────────────────────────────────────
   const goNext = useCallback(() => {
@@ -298,21 +271,11 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
   const slide = slides[displayedSlide];
 
-  const contentOpacity = transitionPhase === 'out' ? 0
-    : transitionPhase === 'in' ? 1
-    : 1;
-
-  const contentTransition = transitionPhase === 'out'
-    ? `opacity ${TRANSITION_OUT_MS}ms ease-out`
-    : transitionPhase === 'in'
-      ? `opacity ${TRANSITION_IN_MS}ms ease-in`
-      : 'none';
-
-  // ← always = previous, → always = next (intuitive regardless of language)
-  const leftArrowAction = goPrev;
-  const rightArrowAction = goNext;
-  const leftArrowDisabled = currentSlide <= 0;
-  const rightArrowDisabled = currentSlide >= TOTAL_SLIDES - 1;
+  // Left arrow = go forward (next), Right arrow = go back (prev)
+  const leftArrowAction = goNext;
+  const rightArrowAction = goPrev;
+  const leftArrowDisabled = currentSlide >= TOTAL_SLIDES - 1;
+  const rightArrowDisabled = currentSlide <= 0;
 
   // Chevron SVGs (pointing left and right)
   const chevronLeft = (
@@ -428,8 +391,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
               padding: '20px 24px',
               borderRadius: '24px',
               gap: '16px',
-              opacity: contentOpacity,
-              transition: contentTransition,
+
               overflow: 'hidden',
             }}
           >
@@ -494,7 +456,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             </div>
           </div>
 
-          {/* ─── LEFT Arrow Button ─── */}
+          {/* ─── LEFT Arrow Button (← = go forward/next) ─── */}
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -521,7 +483,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             {chevronLeft}
           </button>
 
-          {/* ─── RIGHT Arrow Button ─── */}
+          {/* ─── RIGHT Arrow Button (→ = go back/prev) ─── */}
           <button
             onClick={(e) => {
               e.stopPropagation();
