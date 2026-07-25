@@ -92,7 +92,7 @@ export default function JobOfferSection() {
           style={{
             background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
             boxShadow: '0px 19px 38px -9px rgba(0, 0, 0, 0.25)',
-            height: '300px',
+            height: '400px',
           }}
         >
           {/* ── VIGNETTE ── Figma: 180:5957 has visible=false on fill, so NOT rendered */}
