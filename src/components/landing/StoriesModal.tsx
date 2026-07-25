@@ -10,10 +10,13 @@ import { useLang } from '@/context/LanguageContext';
 // 3. Hold to pause — long press (>300ms) freezes timer, short tap navigates
 // 4. Tap left half = previous, tap right half = next (RTL-aware)
 // 5. Last slide stays open when timer finishes (does NOT auto-close)
-// 6. All images preloaded with colored placeholder while loading
+// 6. All images preloaded — instant display
+// 7. Smooth slide transitions: fade-out → swap → fade-in (no ghost content)
 
-const SLIDE_DURATION = 6000; // ms per slide (like Instagram ~5-7s)
-const HOLD_THRESHOLD = 300; // ms — touch longer than this = hold (pause), shorter = tap (navigate)
+const SLIDE_DURATION = 6000; // ms per slide
+const HOLD_THRESHOLD = 300;  // ms — tap vs hold
+const TRANSITION_OUT_MS = 200; // fade-out duration
+const TRANSITION_IN_MS = 250;  // fade-in duration
 
 interface StoriesModalProps {
   isOpen: boolean;
@@ -113,8 +116,7 @@ const slides: SlideData[] = [
 // Collect ALL slide image URLs for preloading
 const ALL_SLIDE_IMAGE_SRCs = slides.flatMap(s => s.content.filter(c => c.src).map(c => c.src!));
 
-// ─── Global preloader: starts loading ALL images as soon as module loads (client-side only) ───
-// This ensures images are in browser cache BEFORE the modal even opens
+// ─── Global preloader (client-side only) ───
 const preloadedImages: Record<string, boolean> = {};
 if (typeof window !== 'undefined') {
   ALL_SLIDE_IMAGE_SRCs.forEach(src => {
@@ -122,7 +124,6 @@ if (typeof window !== 'undefined') {
     img.onload = () => { preloadedImages[src] = true; };
     img.onerror = () => { preloadedImages[src] = false; };
     img.src = src;
-    // If already cached, onload fires synchronously — mark as true immediately
     if (img.complete && img.naturalWidth > 0) {
       preloadedImages[src] = true;
     }
@@ -133,13 +134,20 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   const { lang } = useLang();
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
   const isRTL = lang === 'ar';
-  const [currentSlide, setCurrentSlide] = useState(initialSlide);
-  const [progress, setProgress] = useState(0); // 0 → 100 for current bar animation
+
+  // ─── Slide state ────────────────────────────────────────────────────
+  const [currentSlide, setCurrentSlide] = useState(initialSlide);      // target slide (for timer)
+  const [displayedSlide, setDisplayedSlide] = useState(initialSlide);  // what's actually rendered in DOM
+  const [transitionPhase, setTransitionPhase] = useState<'none' | 'out' | 'in'>('none');
+
+  const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
+
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
   const elapsedRef = useRef<number>(0);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ─── Lock body scroll ────────────────────────────────────────────────
   useEffect(() => {
@@ -151,21 +159,53 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  // ─── Reset slide on open ─────────────────────────────────────────────
+  // ─── Reset on open ────────────────────────────────────────────────
   useEffect(() => {
     if (isOpen) {
       setCurrentSlide(initialSlide);
+      setDisplayedSlide(initialSlide);
       setProgress(0);
       setIsPaused(false);
       setIsHolding(false);
+      setTransitionPhase('none');
       elapsedRef.current = 0;
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
     }
   }, [isOpen, initialSlide]);
 
-  // ─── Auto-advance timer ──────────────────────────────────────────────
-  // Animates progress from 0 → 100 over SLIDE_DURATION ms
-  // On last slide: when timer completes, STAY open (do NOT close)
+  // ─── Transition: when currentSlide changes, animate fade-out → swap → fade-in ───
+  // This prevents old slide content "ghosting" during the swap
+  useEffect(() => {
+    if (currentSlide === displayedSlide) return; // no change needed
+    if (transitionPhase !== 'none') return;      // already transitioning
 
+    // Step 1: Fade OUT the old content
+    setTransitionPhase('out');
+
+    // After fade-out completes → swap content and fade IN
+    transitionTimerRef.current = setTimeout(() => {
+      setDisplayedSlide(currentSlide);
+      setTransitionPhase('in');
+
+      // After fade-in completes → done
+      transitionTimerRef.current = setTimeout(() => {
+        setTransitionPhase('none');
+        transitionTimerRef.current = null;
+      }, TRANSITION_IN_MS);
+    }, TRANSITION_OUT_MS);
+
+    return () => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
+    };
+  }, [currentSlide, displayedSlide, transitionPhase]);
+
+  // ─── Auto-advance timer ──────────────────────────────────────────────
   const startTimer = useCallback(() => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
@@ -186,9 +226,9 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
         }
         elapsedRef.current = SLIDE_DURATION;
 
-        // Last slide: just stop the timer and STAY open — don't close
+        // Last slide: STAY open, don't close
         if (currentSlide >= TOTAL_SLIDES - 1) {
-          setIsPaused(true); // stay paused on last slide
+          setIsPaused(true);
           return;
         }
 
@@ -200,12 +240,12 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     }, intervalMs);
   }, [currentSlide]);
 
-  // Start/restart timer when slide changes or pause state changes
+  // Start/restart timer
   useEffect(() => {
-    if (isOpen && !isPaused) {
+    if (isOpen && !isPaused && transitionPhase === 'none') {
       elapsedRef.current = (progress / 100) * SLIDE_DURATION;
       startTimer();
-    } else if (isPaused && timerRef.current) {
+    } else if ((isPaused || transitionPhase !== 'none') && timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
       elapsedRef.current = (progress / 100) * SLIDE_DURATION;
@@ -216,7 +256,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
         timerRef.current = null;
       }
     };
-  }, [isOpen, isPaused, currentSlide, startTimer]);
+  }, [isOpen, isPaused, currentSlide, startTimer, transitionPhase]);
 
   // ─── Navigation ─────────────────────────────────────────────────────
   const goNext = useCallback(() => {
@@ -227,7 +267,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
       setIsPaused(false);
       setIsHolding(false);
     }
-    // On last slide, tapping "next" does NOT close — just stays
   }, [currentSlide]);
 
   const goPrev = useCallback(() => {
@@ -240,11 +279,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     }
   }, [currentSlide]);
 
-  // ─── Touch handling: distinguish TAP vs HOLD ──────────────────────────
-  // Instagram behavior:
-  //   - Short touch (<300ms) on left/right half → navigate
-  //   - Long press (>300ms) → pause timer (show pause icon)
-  //   - Release → resume timer
+  // ─── Touch handling: TAP vs HOLD ────────────────────────────────────
   const touchStartTimeRef = useRef<number>(0);
   const touchStartXRef = useRef<number>(0);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -255,7 +290,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     touchStartXRef.current = clientX;
     didHoldRef.current = false;
 
-    // Start a timer — if touch lasts > HOLD_THRESHOLD, it's a "hold" (pause)
     holdTimerRef.current = setTimeout(() => {
       didHoldRef.current = true;
       setIsHolding(true);
@@ -264,7 +298,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   }, []);
 
   const handleTouchEnd = useCallback(() => {
-    // Clear the hold timer
     if (holdTimerRef.current) {
       clearTimeout(holdTimerRef.current);
       holdTimerRef.current = null;
@@ -273,9 +306,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     const touchDuration = Date.now() - touchStartTimeRef.current;
 
     if (didHoldRef.current) {
-      // It was a hold — resume timer on release
       setIsHolding(false);
-      // On last slide with completed timer, stay paused after release
       if (currentSlide >= TOTAL_SLIDES - 1 && progress >= 100) {
         // Keep paused on completed last slide
       } else {
@@ -284,28 +315,17 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
       return;
     }
 
-    // It was a short tap (< HOLD_THRESHOLD) — navigate!
+    // Short tap → navigate
     if (touchDuration < HOLD_THRESHOLD) {
       const tapX = touchStartXRef.current;
-      // Determine which half was tapped
-      // We need to know the modal width to split left/right
-      // Simple approach: use the clientX relative to viewport center
       const viewportCenter = window.innerWidth / 2;
 
       if (isRTL) {
-        // RTL: tap on RIGHT side = prev (go back), LEFT side = next
-        if (tapX > viewportCenter) {
-          goPrev();
-        } else {
-          goNext();
-        }
+        if (tapX > viewportCenter) goPrev();
+        else goNext();
       } else {
-        // LTR: tap on LEFT side = prev, RIGHT side = next
-        if (tapX < viewportCenter) {
-          goPrev();
-        } else {
-          goNext();
-        }
+        if (tapX < viewportCenter) goPrev();
+        else goNext();
       }
     }
   }, [isRTL, goNext, goPrev, currentSlide, progress]);
@@ -315,11 +335,9 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') {
-        if (isRTL) goPrev();
-        else goNext();
+        if (isRTL) goPrev(); else goNext();
       } else if (e.key === 'ArrowLeft') {
-        if (isRTL) goNext();
-        else goPrev();
+        if (isRTL) goNext(); else goPrev();
       } else if (e.key === 'Escape') {
         onClose();
       }
@@ -330,7 +348,18 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
   if (!isOpen) return null;
 
-  const slide = slides[currentSlide];
+  const slide = slides[displayedSlide]; // render the DISPLAYED slide (during transition, this is still old content)
+
+  // ─── Transition opacity ─────────────────────────────────────────────
+  const contentOpacity = transitionPhase === 'out' ? 0
+    : transitionPhase === 'in' ? 1
+    : 1;
+
+  const contentTransition = transitionPhase === 'out'
+    ? `opacity ${TRANSITION_OUT_MS}ms ease-out`
+    : transitionPhase === 'in'
+      ? `opacity ${TRANSITION_IN_MS}ms ease-in`
+      : 'none';
 
   return (
     <div
@@ -356,7 +385,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           touchAction: 'manipulation',
         }}
       >
-        {/* ─── Animated Progress Bars (Instagram Stories style) ─── */}
+        {/* ─── Progress Bars ─── */}
         <div
           className="flex items-center w-full"
           style={{
@@ -366,7 +395,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             marginBottom: '22px',
           }}
         >
-          {/* Slide number */}
           <span
             className="font-ibm-plex font-bold text-white"
             style={{ fontSize: '24px', lineHeight: '24px' }}
@@ -374,7 +402,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             {currentSlide + 1} / {TOTAL_SLIDES}
           </span>
 
-          {/* Progress bars — animated like Instagram */}
           <div className="flex items-center flex-1 mx-[16px]" style={{ gap: '6px' }}>
             {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
               <div
@@ -387,7 +414,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                   background: 'rgba(255, 255, 255, 0.3)',
                 }}
               >
-                {/* Fill bar */}
                 <div
                   style={{
                     position: 'absolute',
@@ -400,19 +426,15 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                       : i === currentSlide
                         ? `${progress}%`
                         : '0%',
-                    background: i === currentSlide
-                      ? '#FF5500'
-                      : '#FFFFFF',
-                    transition: i === currentSlide
-                      ? 'none'
-                      : 'width 0.3s ease',
+                    background: i === currentSlide ? '#FF5500' : '#FFFFFF',
+                    transition: i === currentSlide ? 'none' : 'width 0.3s ease',
                   }}
                 />
               </div>
             ))}
           </div>
 
-          {/* Close button circle */}
+          {/* Close button */}
           <button
             onClick={onClose}
             className="flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
@@ -441,7 +463,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           </div>
         )}
 
-        {/* ─── White Content Card ─── */}
+        {/* ─── White Content Card (with transition) ─── */}
         <div
           className="relative flex flex-col items-center"
           style={{
@@ -449,6 +471,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             padding: '44px',
             borderRadius: '24px',
             gap: '44px',
+            opacity: contentOpacity,
+            transition: contentTransition,
           }}
         >
           <div
@@ -523,8 +547,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 }
 
 // ─── PreloadedImage ───────────────────────────────────────────────────────
-// Uses global preloaded cache — if image already loaded, shows immediately.
-// If still loading, shows a themed placeholder (NOT white!) then fades in.
 
 function PreloadedImage({ src, alt, width, height, label }: {
   src: string;
@@ -566,7 +588,6 @@ function PreloadedImage({ src, alt, width, height, label }: {
     );
   }
 
-  // Image already in cache — show immediately with no white flash
   if (imgLoaded) {
     return (
       <img
@@ -581,8 +602,7 @@ function PreloadedImage({ src, alt, width, height, label }: {
     );
   }
 
-  // Image still loading — show themed placeholder (dark gradient, NOT white!)
-  // When image finishes loading, it fades in
+  // Still loading — dark placeholder (NOT white!)
   return (
     <div
       className="relative rounded-[24px] overflow-hidden"
@@ -592,7 +612,6 @@ function PreloadedImage({ src, alt, width, height, label }: {
         background: 'linear-gradient(135deg, #273C65 0%, #182B51 50%, #0f1d3a 100%)',
       }}
     >
-      {/* Hidden img that triggers onLoad */}
       <img
         src={src}
         alt={alt}
@@ -608,11 +627,10 @@ function PreloadedImage({ src, alt, width, height, label }: {
           height: '100%',
           objectFit: 'cover',
           opacity: imgLoaded ? 1 : 0,
-          transition: 'opacity 0.3s ease',
+          transition: 'opacity 0.15s ease',
           display: 'block',
         }}
       />
-      {/* Loading spinner */}
       {!imgLoaded && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div
@@ -627,7 +645,6 @@ function PreloadedImage({ src, alt, width, height, label }: {
           />
         </div>
       )}
-      {/* CSS animation keyframes injected */}
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
