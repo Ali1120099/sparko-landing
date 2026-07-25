@@ -171,14 +171,16 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
             <div className="relative w-full">
               {/* Orange Sparko card */}
               <div
-                className="rounded-[24px] flex items-center justify-center"
+                className="rounded-[24px] flex items-center"
                 style={{
                   background: '#FF5500',
                   padding: '60px 24px',
                   minHeight: '375px',
+                  justifyContent: isRTL ? 'flex-start' : 'flex-end',
+                  ...(isRTL ? { paddingLeft: '120px' } : { paddingRight: '120px' }),
                 }}
               >
-                {/* Sparko logo — white on orange for maximum visibility */}
+                {/* Sparko logo — white on orange, pushed toward phone's original side */}
                 <Image
                   src="/sparko-logo-white.png"
                   alt="Sparko"
@@ -190,15 +192,15 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
               </div>
 
               {/* Phone mockup — full iPhone with illustration, overlapping orange card
-                  Figma: 171×347, drop-shadow rgba(0,0,0,0.4), offset(0,4), radius 80
-                  RTL: phone on right side; LTR: phone on left side */}
+                  SWAPPED: RTL = phone on LEFT side; LTR = phone on RIGHT side
+                  Bigger phone, moved down */}
               <div
                 className="absolute"
                 style={{
-                  width: '171px',
+                  width: '200px',
                   ...(isRTL
-                    ? { right: '-30px', bottom: '20px' }
-                    : { left: '-30px', bottom: '20px' }),
+                    ? { left: '-30px', bottom: '0px' }
+                    : { right: '-30px', bottom: '0px' }),
                   filter: 'drop-shadow(0 4px 80px rgba(0, 0, 0, 0.4))',
                   zIndex: 10,
                 }}
@@ -206,8 +208,8 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
                 <Image
                   src="/phone-mockup-figma.png"
                   alt="Sparko App"
-                  width={171}
-                  height={347}
+                  width={200}
+                  height={407}
                   className="w-full h-auto object-contain"
                 />
               </div>
