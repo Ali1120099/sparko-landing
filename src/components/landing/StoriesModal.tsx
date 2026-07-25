@@ -48,8 +48,8 @@ const slides: SlideData[] = [
     headingAr: 'بدأ بسؤال … " فيه تدريب؟ "',
     headingEn: '"It started with a question… "Is there training?" "',
     content: [
-      { type: 'image', src: '/slide1-k14.jpg.png', alt: 'Tweet: فيه تدريب؟', width: 635, height: 170 },
-      { type: 'image', src: '/slide1-z4.jpg.png', alt: 'Person photo', width: 635, height: 644 },
+      { type: 'image', src: '/slide1-k14.jpg.webp', alt: 'Tweet: فيه تدريب؟', width: 635, height: 170 },
+      { type: 'image', src: '/slide1-z4.jpg.webp', alt: 'Person photo', width: 635, height: 644 },
       { type: 'text', textAr: '" مو كل سؤال عادي… بعض الأسئلة تغيّر مستقبلك للأفضل "', textEn: '" Not every question is ordinary… some questions change your future for the better "' },
     ],
   },
@@ -58,7 +58,7 @@ const slides: SlideData[] = [
     headingAr: '" كان فيه قرار … وعزيمة بدء ماجد فيها يومه الأول "',
     headingEn: '" There was a decision… and determination Majed started his first day "',
     content: [
-      { type: 'image', src: '/slide2-k1.jpg.png', alt: 'Majed first day', width: 635, height: 635 },
+      { type: 'image', src: '/slide2-k1.jpg.webp', alt: 'Majed first day', width: 635, height: 635 },
     ],
   },
   // Slide 3 — يصنع نفسه
@@ -66,8 +66,8 @@ const slides: SlideData[] = [
     headingAr: 'ما جلس يتفرج… كان يصنع نفسه ،،\nكل يوم كان يقرب أكثر من هدفه',
     headingEn: "He didn't just watch… he was building himself,\nEvery day he got closer to his goal",
     content: [
-      { type: 'image', src: '/slide3-z1.jpg.png', alt: 'Person building himself', width: 635, height: 641 },
-      { type: 'badge-overlay', src: '/slide3-k9.jpg.png', alt: 'Tweet screenshot', width: 635, height: 280 },
+      { type: 'image', src: '/slide3-z1.jpg.webp', alt: 'Person building himself', width: 635, height: 641 },
+      { type: 'badge-overlay', src: '/slide3-k9.jpg.webp', alt: 'Tweet screenshot', width: 635, height: 280 },
     ],
   },
   // Slide 4 — دليل يثبت مستواه
@@ -75,9 +75,9 @@ const slides: SlideData[] = [
     headingAr: 'مو بس تدريب… دليل يثبت مستواه',
     headingEn: 'Not just training… proof that demonstrates his competence',
     content: [
-      { type: 'image', src: '/slide4-z8.jpg.png', alt: 'Certificate', width: 591, height: 600 },
-      { type: 'image', src: '/slide4-k10.jpg.png', alt: 'Tweet with badges', width: 543, height: 158 },
-      { type: 'image', src: '/slide4-z3.jpg.png', alt: 'Proof photo', width: 635, height: 370 },
+      { type: 'image', src: '/slide4-z8.jpg.webp', alt: 'Certificate', width: 591, height: 600 },
+      { type: 'image', src: '/slide4-k10.jpg.webp', alt: 'Tweet with badges', width: 543, height: 158 },
+      { type: 'image', src: '/slide4-z3.jpg.webp', alt: 'Proof photo', width: 635, height: 370 },
       { type: 'badge-green', badgeLabel: 'تقرير 2015' },
     ],
   },
@@ -86,7 +86,7 @@ const slides: SlideData[] = [
     headingAr: '"ما تركناه لحاله … كنا معه يوم بيوم"',
     headingEn: '"We didn\'t leave him alone… we were with him day by day"',
     content: [
-      { type: 'badge-overlay', src: '/slide5-k8.jpg.png', alt: 'Tweet with Sparko badge', width: 635, height: 283 },
+      { type: 'badge-overlay', src: '/slide5-k8.jpg.webp', alt: 'Tweet with Sparko badge', width: 635, height: 283 },
     ],
   },
   // Slide 6 — نجاح يجيب اصدقائه
@@ -94,8 +94,8 @@ const slides: SlideData[] = [
     headingAr: '" نجاح ماجد ما وقف عنده ، بدأ يجيب اصدقائه "',
     headingEn: '" Majed\'s success didn\'t stop at him, he started bringing his friends "',
     content: [
-      { type: 'image', src: '/slide8-k12.jpg.png', alt: 'Tweet screenshot', width: 635, height: 178 },
-      { type: 'image', src: '/slide8-k7.jpg.png', alt: 'Group photo', width: 635, height: 572 },
+      { type: 'image', src: '/slide8-k12.jpg.webp', alt: 'Tweet screenshot', width: 635, height: 178 },
+      { type: 'image', src: '/slide8-k7.jpg.webp', alt: 'Group photo', width: 635, height: 572 },
     ],
   },
   // Slide 7 — الفوز المستحق
@@ -103,8 +103,8 @@ const slides: SlideData[] = [
     headingAr: 'الفوز المستحق\n" عرض وظيفي يليق بقدراتك "',
     headingEn: 'The deserved victory\n" A job offer worthy of your capabilities "',
     content: [
-      { type: 'badge-overlay', src: '/slide7-k5.jpg.png', alt: 'Tweet with badge', width: 635, height: 288 },
-      { type: 'image', src: '/slide7-z7.jpg.png', alt: 'Job offer photo', width: 635, height: 475 },
+      { type: 'badge-overlay', src: '/slide7-k5.jpg.webp', alt: 'Tweet with badge', width: 635, height: 288 },
+      { type: 'image', src: '/slide7-z7.jpg.webp', alt: 'Job offer photo', width: 635, height: 475 },
       { type: 'text', textAr: 'القصة مو عن ماجد …\nالقصة ممكن تكون انت التالي ؟', textEn: 'The story isn\'t about Majed…\nThe story could be you next?' },
     ],
   },
