@@ -246,11 +246,11 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
 
             {/* Right column — 3 person image groups */}
             {/* Figma: 418×1317, VERTICAL, spacing=44 */}
-            <div className="flex flex-col" style={{ width: '418px', gap: '44px' }}>
+            <div className="flex flex-col flex-1" style={{ gap: '44px' }}>
               {/* Person Group 0 — Z12.jpg, badge #003073 */}
               <div
                 className="relative w-full overflow-hidden"
-                style={{ height: '408px', borderRadius: '0px' }}
+                style={{ height: '408px', borderRadius: '12px' }}
               >
                 <Image src="/modal1-person1-Z12.jpeg" alt="Person" width={418} height={408} className="w-full h-full object-cover" />
                 {/* Badge overlay */}
@@ -259,7 +259,7 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
                   style={{
                     width: '65px',
                     height: '27px',
-                    borderRadius: '8px',
+                    borderRadius: '6px',
                     background: '#003073',
                   }}
                 >
@@ -270,7 +270,7 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
               {/* Person Group 1 — Z10.jpg, badge #00378F */}
               <div
                 className="relative w-full overflow-hidden"
-                style={{ height: '413px', borderRadius: '0px' }}
+                style={{ height: '413px', borderRadius: '12px' }}
               >
                 <Image src="/modal1-person2-Z10.jpeg" alt="Person" width={418} height={413} className="w-full h-full object-cover" />
                 {/* Badge overlay */}
@@ -279,7 +279,7 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
                   style={{
                     width: '65px',
                     height: '27px',
-                    borderRadius: '8px',
+                    borderRadius: '6px',
                     background: '#00378F',
                   }}
                 >
@@ -290,16 +290,16 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
               {/* Person Group 2 — Z11.jpg, badge #004156 */}
               <div
                 className="relative w-full overflow-hidden"
-                style={{ height: '411px', borderRadius: '0px' }}
+                style={{ height: '411px', borderRadius: '12px' }}
               >
-                <Image src="/Z11.jpg-1-218_4823.png" alt="Person" width={418} height={411} className="w-full h-full object-cover" />
+                <Image src="/modal1-person3-Z11-new.jpeg" alt="Person" width={418} height={411} className="w-full h-full object-cover" />
                 {/* Badge overlay */}
                 <div
                   className="absolute bottom-[8px] right-[12px] flex items-center justify-center"
                   style={{
                     width: '65px',
                     height: '27px',
-                    borderRadius: '8px',
+                    borderRadius: '6px',
                     background: '#004156',
                   }}
                 >

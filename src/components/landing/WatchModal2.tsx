@@ -65,10 +65,10 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
           }}
         >
           {/* Heading */}
-          {/* Figma: TEXT fontSize=40, wt=700, lh=48, #2B2D2F */}
+          {/* Figma: TEXT fontSize=40, wt=700, lh=58px, color=#FF5500 (orange!) */}
           <h2
             className="font-ibm-plex font-bold text-center whitespace-pre-line"
-            style={{ fontSize: '40px', lineHeight: '48px', color: '#2B2D2F' }}
+            style={{ fontSize: '40px', lineHeight: '58px', color: '#FF5500' }}
           >
             {t('" من تجربة محلية … إلى أثر عالمي "', '" From a local experience… to a global impact "')}
           </h2>
@@ -91,7 +91,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
                   className="w-full h-full object-cover"
                 />
               </div>
-              {/* "2015" text — Figma: fontSize=40, wt=700, #FF5500 */}
+              {/* "2015" text — Figma: fontSize=40, wt=700 */}
               <p className="font-ibm-plex font-bold" style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500' }}>
                 2015
               </p>
@@ -101,7 +101,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
             <div className="w-[2px] h-[200px]" style={{ background: 'rgba(0, 0, 0, 0.15)' }} />
 
             {/* "2026" text — Figma: fontSize=40, wt=700 */}
-            <p className="font-ibm-plex font-bold" style={{ fontSize: '40px', lineHeight: '48px', color: '#2B2D2F' }}>
+            <p className="font-ibm-plex font-bold" style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500' }}>
               2026
             </p>
 
