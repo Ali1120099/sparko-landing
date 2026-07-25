@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Image from 'next/image';
 import { useLang } from '@/context/LanguageContext';
 
@@ -16,6 +17,19 @@ interface WatchModal2Props {
 export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
   const { lang } = useLang();
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
+  const isRTL = lang === 'ar';
+
+  // Fix 3: Lock body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -38,8 +52,8 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
           onClick={onClose}
           className="absolute top-[16px] z-10 w-[40px] h-[40px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
           style={{
-            left: lang === 'ar' ? '16px' : 'auto',
-            right: lang === 'ar' ? 'auto' : '16px',
+            left: isRTL ? '16px' : 'auto',
+            right: isRTL ? 'auto' : '16px',
           }}
           aria-label={t('إغلاق', 'Close')}
         >
@@ -118,10 +132,8 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
             </p>
 
             {/* Orange Sparko card + Phone mockup */}
-            {/* Figma: Frame 2121453305 — VERTICAL, spacing=12 */}
-            {/* Orange card: fill=#FF5500, cornerRadius=24, contains Sparko logo */}
-            {/* Phone: Mobile-App-Placeholder, ~171×347 */}
-            <div className="flex w-full" style={{ gap: '12px' }}>
+            {/* Fix 1: RTL = phone on left, card on right; LTR = card on left, phone on right */}
+            <div className="flex w-full" style={{ gap: '12px', flexDirection: isRTL ? 'row-reverse' : 'row' }}>
               {/* Orange Sparko card */}
               {/* Figma: fill=rgb(255,85,0), VERTICAL, contains logo group */}
               <div
