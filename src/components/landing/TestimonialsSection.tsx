@@ -36,7 +36,7 @@ export default function TestimonialsSection() {
         <div
           className="rounded-[24px] overflow-hidden relative"
           style={{
-            background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
+            background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)',
             border: '1.5px solid rgba(255, 255, 255, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px',
@@ -124,7 +124,7 @@ export default function TestimonialsSection() {
                     <div
                       className="w-[80px] h-[80px] rounded-full flex items-center justify-center overflow-hidden"
                       style={{
-                        background: item.isPlay ? '#000000' : '#182B51',
+                        background: '#000000',
                         border: '3px solid rgba(255, 85, 0, 0.8)',
                         boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
                       }}

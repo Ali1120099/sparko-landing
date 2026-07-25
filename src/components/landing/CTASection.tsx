@@ -13,19 +13,19 @@ export default function CTASection() {
         <div
           className="rounded-[24px] overflow-hidden relative"
           style={{
-            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
-            border: '1.5px solid rgba(255, 255, 255, 0.12)',
+            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
           }}
         >
-          <div className="flex flex-col items-center py-[44px] px-[48px]" style={{ gap: '24px' }}>
+          <div className="flex flex-col items-center py-[44px] px-[48px]" style={{ gap: '44px' }}>
             {/* Pill/Badge */}
-            <div className="inline-flex items-center" style={{ gap: '8px', padding: '6px 16px', background: 'rgba(255, 255, 255, 0.10)', borderRadius: '50px' }}>
-              <span className="font-ibm-plex text-[16px] font-medium text-white">
+            <div className="inline-flex items-center" style={{ gap: '8px', padding: '6px 16px', background: 'rgba(255, 255, 255, 0.10)', borderRadius: '50px', border: '0.8px solid rgba(255, 255, 255, 0.6)' }}>
+              <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
                 {t('منظومة', 'Ecosystem')}
               </span>
               <Image src="/logo.png" alt="Sparko." width={51} height={24} className="h-[24px] w-auto" />
-              <span className="font-ibm-plex text-[16px] font-medium text-white">
+              <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
                 {t('المتكاملة', 'Integrated')}
               </span>
             </div>
@@ -45,15 +45,14 @@ export default function CTASection() {
               href="#contact"
               className="inline-flex flex-col items-center justify-center font-ibm-plex"
               style={{
-                gap: '2px',
-                padding: '16px 40px',
+                padding: '8px 24px',
                 background: '#FF5500',
                 borderRadius: '40px',
                 color: '#FFFFFF',
                 fontSize: '20px',
                 fontWeight: 500,
                 lineHeight: '24px',
-                boxShadow: '0px 10px 15px -3px rgba(255, 85, 0, 0.25)',
+                boxShadow: '0px 4px 24px 12px rgba(255, 85, 0, 0.24)',
               }}
             >
               <span>{t('ابدأ رحلتك الآن', 'Start your journey now')}</span>

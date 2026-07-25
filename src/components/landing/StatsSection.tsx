@@ -25,8 +25,8 @@ export default function StatsSection() {
         <div
           className="rounded-[24px] overflow-hidden relative"
           style={{
-            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
-            border: '1.5px solid rgba(255, 255, 255, 0.12)',
+            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            border: '1.5px solid rgba(255, 254, 254, 0.12)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',
           }}
@@ -50,11 +50,11 @@ export default function StatsSection() {
           {/* Order reversed: text+trophy → divider → stat items */}
           {/* So Trophy appears on START side (RIGHT in RTL) */}
           {/* z-10 so vignette overlay doesn't darken text/icons */}
-          <div className="relative z-10 flex items-center" style={{ gap: '33px' }}>
+          <div className="relative z-10 flex items-center" style={{ gap: '44px' }}>
             {/* Figma: 180:5947 — Text+Image frame */}
             {/* HORIZONTAL, CENTER, itemSpacing=44 */}
             {/* Contains: text frame (229×124) + image frame (143×126) */}
-            <div className="flex items-center flex-shrink-0" style={{ gap: '33px' }}>
+            <div className="flex items-center flex-shrink-0" style={{ gap: '44px' }}>
               {/* Trophy image — Figma: 180:5952 */}
               {/* 143×126, IMAGE fill, scaleMode=STRETCH */}
               {/* Shadow: rgba(255,167,38,0.6) offset(0,5) radius=100 — orange glow */}
@@ -79,7 +79,7 @@ export default function StatsSection() {
               {/* Text frame — Figma: 180:5948 */}
               {/* VERTICAL, counterAxis=MAX, itemSpacing=16 */}
               {/* Single language only per user rule */}
-              <div className="flex flex-col" style={{ gap: '12px' }}>
+              <div className="flex flex-col" style={{ gap: '16px' }}>
                 {lang === 'ar' && (
                   <p
                     className="font-ibm-plex text-[24px] font-bold text-white text-start"
@@ -106,12 +106,12 @@ export default function StatsSection() {
             {/* Figma: 180:5917 — Stat items row */}
             {/* HORIZONTAL, SPACE_BETWEEN, CENTER, itemSpacing=40 */}
             {/* 4 items, each layoutGrow=1 (equal width) */}
-            <div className="flex items-center flex-1" style={{ gap: '30px' }}>
+            <div className="flex items-center flex-1" style={{ gap: '40px' }}>
               {stats.map((stat, index) => (
                 <div
                   key={index}
                   className="flex flex-col items-center"
-                  style={{ flex: '1 1 0px', gap: '12px' }}
+                  style={{ flex: '1 1 0px', gap: '16px' }}
                 >
                   {/* Icon — Figma: 44×44, stroke #FF5500 */}
                   <div className="w-[44px] h-[44px] flex items-center justify-center flex-shrink-0">

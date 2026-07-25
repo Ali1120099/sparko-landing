@@ -102,7 +102,7 @@ export default function HeroSection() {
                     </>
                   ) : (
                     <>
-                      <span className="text-[#0B1A3E]">A true story from </span>
+                      <span className="text-[#2B2D2F]">A true story from </span>
                       <span className="text-[#FF5500]">Field Training</span>
                     </>
                   )}
@@ -115,7 +115,7 @@ export default function HeroSection() {
                     </>
                   ) : (
                     <>
-                      <span className="text-[#0B1A3E]">to a </span>
+                      <span className="text-[#2B2D2F]">to a </span>
                       <span className="text-[#FF5500]">Job Offer</span>
                     </>
                   )}

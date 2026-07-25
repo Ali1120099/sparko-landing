@@ -49,7 +49,7 @@ export default function ProblemsFeaturesSection() {
         <div
           className="overflow-hidden relative"
           style={{
-            background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
+            background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)',
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             borderRadius: '24px 24px 0 0',
@@ -76,7 +76,7 @@ export default function ProblemsFeaturesSection() {
                     {/* Vertical divider between items */}
                     {/* Figma: stroke white opacity=0.24 (NOT 0.4) */}
                     {index > 0 && (
-                      <div className="flex-shrink-0" style={{ width: '1px', height: '148px', background: 'rgba(255, 255, 255, 0.24)' }} />
+                      <div className="flex-shrink-0" style={{ width: '1.5px', height: '148px', background: 'rgba(255, 255, 255, 0.24)' }} />
                     )}
                     {/* Container: VERTICAL, itemSpacing=20, padding L=24 R=24 */}
                     <div className="flex flex-col items-center justify-center" style={{ gap: '20px', paddingLeft: '24px', paddingRight: '24px' }}>

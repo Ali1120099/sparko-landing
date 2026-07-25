@@ -17,8 +17,8 @@ export default function QuoteSection() {
         <div
           className="rounded-[24px] overflow-hidden relative flex items-center justify-center"
           style={{
-            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
-            border: '1.5px solid rgba(255, 255, 255, 0.12)',
+            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',
           }}
@@ -75,7 +75,17 @@ export default function QuoteSection() {
               {t('هذا مكان " يصنع نتيجتك "', 'This is a place that " makes your result "')}
             </p>
 
-
+            {/* Line 3 — English version text */}
+            {/* Figma: 334:200 — fontSize=20, wt=400, white, lh=28, ls=0.16 */}
+            {/* Only shown in English mode */}
+            {lang === 'en' && (
+              <p
+                className="font-ibm-plex text-[20px] font-normal text-white"
+                style={{ lineHeight: '28px', letterSpacing: '0.16px', textAlign: 'center' }}
+              >
+                If you're looking for training, this isn't a training place…! This is a place
+              </p>
+            )}
           </div>
         </div>
       </div>
