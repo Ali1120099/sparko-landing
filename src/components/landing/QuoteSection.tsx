@@ -54,7 +54,8 @@ export default function QuoteSection() {
           {/* Figma: 334:196 — Container (HORIZONTAL, SPACE_BETWEEN) */}
           {/* Figma: 334:197 — Frame 2121453283 (VERTICAL, CENTER-CENTER, itemSpacing=24) */}
           {/* 3 text nodes stacked vertically with 24px gap */}
-          <div className="flex flex-col items-center text-center" style={{ gap: '24px' }}>
+          {/* z-10 so vignette overlay doesn't darken text */}
+          <div className="relative z-10 flex flex-col items-center text-center" style={{ gap: '24px' }}>
             {/* Line 1 — Figma: 334:198 */}
             {/* "إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !" */}
             {/* fontSize=36, fontWeight=500 (Medium), lh=48, white, CENTER */}
