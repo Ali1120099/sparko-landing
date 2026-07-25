@@ -7,7 +7,7 @@ import { useLang } from '@/context/LanguageContext';
 // 1. Auto-advance timer (6s per slide)
 // 2. Animated progress bars
 // 3. Hold to pause (long press >300ms)
-// 4. Click left zone = prev, click right zone = next (RTL-aware)
+// 4. Explicit left/right arrow navigation buttons (RTL-aware)
 // 5. Last slide stays open when timer finishes
 // 6. All images preloaded — instant display
 // 7. Smooth slide transitions (fade-out → swap → fade-in)
@@ -133,8 +133,6 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   const startTimeRef = useRef<number>(0);
   const elapsedRef = useRef<number>(0);
   const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const modalRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   // Hold-to-pause refs
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -161,15 +159,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
         clearTimeout(transitionTimerRef.current);
         transitionTimerRef.current = null;
       }
-      // Reset scroll position
-      if (scrollRef.current) scrollRef.current.scrollTop = 0;
     }
   }, [isOpen, initialSlide]);
-
-  // ─── Reset scroll when slide changes ──────────────────────────────
-  useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = 0;
-  }, [displayedSlide]);
 
   // ─── Transition: fade-out → swap → fade-in ────────────────────────
   useEffect(() => {
@@ -266,9 +257,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     }
   }, [currentSlide]);
 
-  // ─── Hold to pause ────────────────────────────────────────────────
-  // Only works on the click zones (not on close button, progress bars, etc.)
-  const handleZonePointerDown = useCallback(() => {
+  // ─── Hold to pause (on content area) ────────────────────────────────
+  const handleContentPointerDown = useCallback(() => {
     didHoldRef.current = false;
     holdTimerRef.current = setTimeout(() => {
       didHoldRef.current = true;
@@ -277,7 +267,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     }, HOLD_THRESHOLD);
   }, []);
 
-  const handleZonePointerUp = useCallback(() => {
+  const handleContentPointerUp = useCallback(() => {
     if (holdTimerRef.current) {
       clearTimeout(holdTimerRef.current);
       holdTimerRef.current = null;
@@ -318,11 +308,24 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
       ? `opacity ${TRANSITION_IN_MS}ms ease-in`
       : 'none';
 
-  // Determine which zone side = prev/next based on RTL
-  // RTL: left side = next, right side = prev
-  // LTR: left side = prev, right side = next
-  const leftZoneAction = isRTL ? goNext : goPrev;
-  const rightZoneAction = isRTL ? goPrev : goNext;
+  // RTL: left arrow = next, right arrow = prev
+  // LTR: left arrow = prev, right arrow = next
+  const leftArrowAction = isRTL ? goNext : goPrev;
+  const rightArrowAction = isRTL ? goPrev : goNext;
+  const leftArrowDisabled = isRTL ? currentSlide >= TOTAL_SLIDES - 1 : currentSlide <= 0;
+  const rightArrowDisabled = isRTL ? currentSlide <= 0 : currentSlide >= TOTAL_SLIDES - 1;
+
+  // Chevron SVGs (pointing left and right)
+  const chevronLeft = (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  );
+  const chevronRight = (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  );
 
   return (
     <div
@@ -332,21 +335,20 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
     >
       {/* ─── Outer modal frame ─── */}
       <div
-        ref={modalRef}
         className="relative max-w-[770px] w-[92vw]"
         onClick={(e) => e.stopPropagation()}
         style={{
           background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
           border: '1.5px solid rgba(255, 255, 255, 0.4)',
           borderRadius: '24px',
-          padding: '20px',
+          padding: '16px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
           userSelect: 'none',
           touchAction: 'manipulation',
-          // Key: calculate max height to fit in viewport WITHOUT scrolling
-          maxHeight: 'calc(92vh)',
+          maxHeight: '92vh',
           display: 'flex',
           flexDirection: 'column',
+          overflow: 'hidden',
         }}
       >
         {/* ─── Progress Bars (fixed, doesn't scroll) ─── */}
@@ -355,13 +357,13 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           style={{
             justifyContent: 'space-between',
             alignItems: 'center',
-            height: '44px',
-            marginBottom: '12px',
+            height: '40px',
+            marginBottom: '8px',
           }}
         >
           <span
             className="font-ibm-plex font-bold text-white"
-            style={{ fontSize: '18px', lineHeight: '18px' }}
+            style={{ fontSize: '16px', lineHeight: '16px' }}
           >
             {currentSlide + 1} / {TOTAL_SLIDES}
           </span>
@@ -371,7 +373,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
               <div
                 key={i}
                 className="relative overflow-hidden"
-                style={{ flex: 1, height: '6px', borderRadius: '3px', background: 'rgba(255, 255, 255, 0.3)' }}
+                style={{ flex: 1, height: '5px', borderRadius: '3px', background: 'rgba(255, 255, 255, 0.3)' }}
               >
                 <div
                   style={{
@@ -392,12 +394,12 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             onClick={(e) => { e.stopPropagation(); onClose(); }}
             className="flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shrink-0"
             style={{
-              width: '44px', height: '44px', borderRadius: '50%',
+              width: '36px', height: '36px', borderRadius: '50%',
               background: '#000000', border: '3px solid rgba(255, 85, 0, 0.8)',
               boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
+            <svg width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
               <path d="M7 7L21 21M21 7L7 21" />
             </svg>
           </button>
@@ -413,73 +415,47 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           </div>
         )}
 
-        {/* ─── Content area with click zones ─── */}
-        <div className="relative flex-1 min-h-0" ref={scrollRef} style={{ overflowY: 'auto' }}>
-          {/* LEFT click zone (covers left 50% of content) */}
-          <div
-            className="absolute top-0 bottom-0 z-10 cursor-pointer"
-            style={{
-              width: '50%',
-              ...(isRTL ? { right: 0 } : { left: 0 }),
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (!didHoldRef.current) leftZoneAction();
-              didHoldRef.current = false;
-            }}
-            onPointerDown={handleZonePointerDown}
-            onPointerUp={handleZonePointerUp}
-          />
-          {/* RIGHT click zone (covers right 50% of content) */}
-          <div
-            className="absolute top-0 bottom-0 z-10 cursor-pointer"
-            style={{
-              width: '50%',
-              ...(isRTL ? { left: 0 } : { right: 0 }),
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (!didHoldRef.current) rightZoneAction();
-              didHoldRef.current = false;
-            }}
-            onPointerDown={handleZonePointerDown}
-            onPointerUp={handleZonePointerUp}
-          />
-
+        {/* ─── Content area (no scroll, fits viewport) ─── */}
+        <div
+          className="relative flex-1 min-h-0 overflow-hidden"
+          onPointerDown={handleContentPointerDown}
+          onPointerUp={handleContentPointerUp}
+        >
           {/* ─── White Content Card ─── */}
           <div
-            className="relative flex flex-col items-center"
+            className="flex flex-col items-center h-full"
             style={{
               background: '#FFFFFF',
-              padding: '24px',
+              padding: '20px 24px',
               borderRadius: '24px',
-              gap: '20px',
+              gap: '16px',
               opacity: contentOpacity,
               transition: contentTransition,
+              overflow: 'hidden',
             }}
           >
-            <div className="flex flex-col items-center w-full" style={{ gap: '24px', maxWidth: '635px' }}>
+            <div className="flex flex-col items-center w-full h-full" style={{ gap: '16px', maxWidth: '635px' }}>
               {/* Heading */}
               <h2
-                className="font-ibm-plex font-bold text-center whitespace-pre-line"
-                style={{ fontSize: '32px', lineHeight: '40px', color: '#FF5500' }}
+                className="font-ibm-plex font-bold text-center whitespace-pre-line shrink-0"
+                style={{ fontSize: '28px', lineHeight: '36px', color: '#FF5500' }}
               >
                 {t(slide.headingAr, slide.headingEn)}
               </h2>
 
-              {/* Content items */}
-              <div className="flex flex-col items-center w-full" style={{ gap: '16px' }}>
+              {/* Content items — flex-1 with overflow hidden */}
+              <div className="flex flex-col items-center w-full flex-1 min-h-0 overflow-hidden" style={{ gap: '12px' }}>
                 {slide.content.map((item, idx) => {
                   if (item.type === 'image' || item.type === 'badge-overlay') {
                     return (
-                      <div key={idx} className="w-full rounded-[16px] overflow-hidden">
+                      <div key={idx} className="w-full rounded-[12px] overflow-hidden shrink-0" style={{ maxHeight: '45%' }}>
                         <PreloadedImage
                           src={item.src || ''}
                           alt={item.alt || ''}
                           width={item.width || 635}
                           height={item.height || 400}
                           label={item.alt || ''}
-                          maxHeight={280}
+                          fitMode="contain"
                         />
                       </div>
                     );
@@ -489,8 +465,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                     return (
                       <p
                         key={idx}
-                        className="font-ibm-plex font-bold text-center whitespace-pre-line"
-                        style={{ fontSize: '28px', lineHeight: '40px', color: '#FF5500' }}
+                        className="font-ibm-plex font-bold text-center whitespace-pre-line shrink-0"
+                        style={{ fontSize: '24px', lineHeight: '34px', color: '#FF5500' }}
                       >
                         {t(item.textAr || '', item.textEn || '')}
                       </p>
@@ -501,11 +477,11 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                     return (
                       <div
                         key={idx}
-                        className="flex items-center justify-center rounded-[16px] font-ibm-plex font-bold"
+                        className="flex items-center justify-center rounded-[12px] font-ibm-plex font-bold shrink-0"
                         style={{
                           background: '#00D084', color: '#FFFFFF',
-                          fontSize: '24px', fontWeight: 700, lineHeight: '36px',
-                          width: '160px', height: '72px',
+                          fontSize: '20px', fontWeight: 700, lineHeight: '30px',
+                          width: '140px', height: '60px',
                         }}
                       >
                         {t(item.badgeLabel || '', item.badgeLabel || '2015 Report')}
@@ -518,6 +494,60 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
               </div>
             </div>
           </div>
+
+          {/* ─── LEFT Arrow Button ─── */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!leftArrowDisabled) leftArrowAction();
+            }}
+            className="absolute z-20 flex items-center justify-center cursor-pointer hover:scale-110 transition-all"
+            style={{
+              top: '50%',
+              transform: 'translateY(-50%)',
+              ...(isRTL ? { right: '8px' } : { left: '8px' }),
+              width: '40px',
+              height: '40px',
+              borderRadius: '50%',
+              background: leftArrowDisabled
+                ? 'rgba(0, 0, 0, 0.25)'
+                : 'rgba(0, 0, 0, 0.5)',
+              border: 'none',
+              color: leftArrowDisabled ? 'rgba(255, 255, 255, 0.3)' : '#FFFFFF',
+              boxShadow: leftArrowDisabled ? 'none' : '0 2px 8px rgba(0, 0, 0, 0.3)',
+              opacity: leftArrowDisabled ? 0.4 : 1,
+              pointerEvents: leftArrowDisabled ? 'none' : 'auto',
+            }}
+          >
+            {isRTL ? chevronRight : chevronLeft}
+          </button>
+
+          {/* ─── RIGHT Arrow Button ─── */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!rightArrowDisabled) rightArrowAction();
+            }}
+            className="absolute z-20 flex items-center justify-center cursor-pointer hover:scale-110 transition-all"
+            style={{
+              top: '50%',
+              transform: 'translateY(-50%)',
+              ...(isRTL ? { left: '8px' } : { right: '8px' }),
+              width: '40px',
+              height: '40px',
+              borderRadius: '50%',
+              background: rightArrowDisabled
+                ? 'rgba(0, 0, 0, 0.25)'
+                : 'rgba(0, 0, 0, 0.5)',
+              border: 'none',
+              color: rightArrowDisabled ? 'rgba(255, 255, 255, 0.3)' : '#FFFFFF',
+              boxShadow: rightArrowDisabled ? 'none' : '0 2px 8px rgba(0, 0, 0, 0.3)',
+              opacity: rightArrowDisabled ? 0.4 : 1,
+              pointerEvents: rightArrowDisabled ? 'none' : 'auto',
+            }}
+          >
+            {isRTL ? chevronLeft : chevronRight}
+          </button>
         </div>
       </div>
     </div>
@@ -526,30 +556,31 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
 // ─── PreloadedImage ───────────────────────────────────────────────────────
 
-function PreloadedImage({ src, alt, width, height, label, maxHeight }: {
+function PreloadedImage({ src, alt, width, height, label, fitMode }: {
   src: string;
   alt: string;
   width: number;
   height: number;
   label: string;
-  maxHeight?: number;
+  fitMode?: 'cover' | 'contain';
 }) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(() => preloadedImages[src] === true);
 
-  const effectiveMaxH = maxHeight || 280;
+  const objectFit = fitMode || 'cover';
 
   if (imgError || !src) {
     return (
       <div
-        className="flex items-center justify-center rounded-[16px]"
+        className="flex items-center justify-center rounded-[12px]"
         style={{
-          width: '100%', height: `${effectiveMaxH}px`,
+          width: '100%', aspectRatio: `${width}/${height}`,
           background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
           color: 'rgba(255, 255, 255, 0.5)', fontSize: '14px',
           fontFamily: 'IBM Plex Sans Arabic, sans-serif',
           border: '2px dashed rgba(255, 85, 0, 0.4)',
-          borderRadius: '16px', textAlign: 'center', padding: '16px',
+          borderRadius: '12px', textAlign: 'center', padding: '16px',
+          maxHeight: '100%',
         }}
       >
         <span style={{ color: 'rgba(255, 85, 0, 0.7)', fontWeight: 600 }}>{label}</span>
@@ -561,8 +592,8 @@ function PreloadedImage({ src, alt, width, height, label, maxHeight }: {
     return (
       <img
         src={src} alt={alt} loading="eager" decoding="sync"
-        className="w-full h-auto object-cover"
-        style={{ display: 'block', maxHeight: `${effectiveMaxH}px` }}
+        className="w-full h-auto"
+        style={{ display: 'block', maxHeight: '100%', objectFit }}
         onError={() => setImgError(true)}
       />
     );
@@ -571,10 +602,11 @@ function PreloadedImage({ src, alt, width, height, label, maxHeight }: {
   // Loading placeholder
   return (
     <div
-      className="relative rounded-[16px] overflow-hidden"
+      className="relative rounded-[12px] overflow-hidden"
       style={{
-        width: '100%', height: `${effectiveMaxH}px`,
+        width: '100%', aspectRatio: `${width}/${height}`,
         background: 'linear-gradient(135deg, #273C65 0%, #182B51 50%, #0f1d3a 100%)',
+        maxHeight: '100%',
       }}
     >
       <img
@@ -583,9 +615,9 @@ function PreloadedImage({ src, alt, width, height, label, maxHeight }: {
         onError={() => setImgError(true)}
         style={{
           position: 'absolute', top: 0, left: 0,
-          width: '100%', height: '100%', objectFit: 'cover',
+          width: '100%', height: '100%', objectFit,
           opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.15s ease',
-          display: 'block', maxHeight: `${effectiveMaxH}px`,
+          display: 'block', maxHeight: '100%',
         }}
       />
       {!imgLoaded && (
