@@ -167,7 +167,9 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
               )}
             </p>
 
-            {/* Orange Sparko card + Phone mockup — phone overlaps from one side */}
+            {/* Orange Sparko card + Phone mockup
+                Figma positioning: phone 50px from side, 94px from top, extends 66px below orange
+                Logo 242px from left (91px right of center), 112px from top */}
             <div className="relative w-full">
               {/* Orange Sparko card */}
               <div
@@ -180,7 +182,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
                   ...(isRTL ? { paddingLeft: '120px' } : { paddingRight: '120px' }),
                 }}
               >
-                {/* Sparko logo — white on orange, pushed toward phone's original side */}
+                {/* Sparko logo — pushed away from phone side */}
                 <Image
                   src="/sparko-logo-white.png"
                   alt="Sparko"
@@ -191,16 +193,16 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
                 />
               </div>
 
-              {/* Phone mockup — full iPhone with illustration, overlapping orange card
-                  SWAPPED: RTL = phone on LEFT side; LTR = phone on RIGHT side
-                  Bigger phone, moved down */}
+              {/* Phone mockup — closer to center, lower position
+                  Figma: 50px from side edge, extends 66px below orange bottom
+                  RTL: phone on LEFT; LTR: phone on RIGHT */}
               <div
                 className="absolute"
                 style={{
                   width: '200px',
                   ...(isRTL
-                    ? { left: '-30px', bottom: '0px' }
-                    : { right: '-30px', bottom: '0px' }),
+                    ? { left: '80px', bottom: '-66px' }
+                    : { right: '80px', bottom: '-66px' }),
                   filter: 'drop-shadow(0 4px 80px rgba(0, 0, 0, 0.4))',
                   zIndex: 10,
                 }}
