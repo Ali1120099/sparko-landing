@@ -504,7 +504,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             style={{
               top: '50%',
               transform: 'translateY(-50%)',
-              ...(isRTL ? { right: '8px' } : { left: '8px' }),
+              left: '8px',
               width: '40px',
               height: '40px',
               borderRadius: '50%',
@@ -531,7 +531,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             style={{
               top: '50%',
               transform: 'translateY(-50%)',
-              ...(isRTL ? { left: '8px' } : { right: '8px' }),
+              right: '8px',
               width: '40px',
               height: '40px',
               borderRadius: '50%',
