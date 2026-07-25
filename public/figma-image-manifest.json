@@ -1,0 +1,803 @@
+{
+  "142:2831": {
+    "filename": "landing-image-2.png",
+    "node_name": "image 2",
+    "page": "Landing ",
+    "parent_chain": "Document/Landing ",
+    "width": 512.0,
+    "height": 512.0,
+    "src_path": "/landing-image-2.png"
+  },
+  "316:11704": {
+    "filename": "landing-image-6.png",
+    "node_name": "image 6",
+    "page": "Landing ",
+    "parent_chain": "Sparko. Landing Page/Group 1000004751/Container",
+    "width": 572.0,
+    "height": 900.0,
+    "src_path": "/landing-image-6.png"
+  },
+  "316:11781": {
+    "filename": "landing-image-7.png",
+    "node_name": "image 7",
+    "page": "Landing ",
+    "parent_chain": "Sparko. Landing Page/Group 1000004751/Container",
+    "width": 636.0,
+    "height": 994.0,
+    "src_path": "/landing-image-7.png"
+  },
+  "316:11856": {
+    "filename": "landing-majed-pic-1.png",
+    "node_name": "Majed pic  1",
+    "page": "Landing ",
+    "parent_chain": "Group 1000004751/Group 1000004751/Group 1000004743",
+    "width": 85.0,
+    "height": 85.0,
+    "src_path": "/landing-majed-pic-1.png"
+  },
+  "227:117": {
+    "filename": "landing-frame-2121453248.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453292/Frame 1686552644/Container",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248.png"
+  },
+  "227:115": {
+    "filename": "landing-frame-2121453249.png",
+    "node_name": "Frame 2121453249",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453292/Frame 1686552644/Container",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453249.png"
+  },
+  "227:111": {
+    "filename": "landing-frame-2121453249-nid-227_111.png",
+    "node_name": "Frame 2121453249",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453292/Frame 1686552644/Container",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453249-nid-227_111.png"
+  },
+  "227:109": {
+    "filename": "landing-frame-2121453249-nid-227_109.png",
+    "node_name": "Frame 2121453249",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453292/Frame 1686552644/Container",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453249-nid-227_109.png"
+  },
+  "227:107": {
+    "filename": "landing-frame-2121453249-nid-227_107.png",
+    "node_name": "Frame 2121453249",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453292/Frame 1686552644/Container",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453249-nid-227_107.png"
+  },
+  "218:5428": {
+    "filename": "landing-frame-2121453248-nid-218_5428.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453292/Frame 1686552644/Container",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-218_5428.png"
+  },
+  "I261:1781;132:11984": {
+    "filename": "landing-mobile-app-placeholder-1.png",
+    "node_name": "Mobile-App-Placeholder-1",
+    "page": "Landing ",
+    "parent_chain": "Col/Screen/iPhone/Mask Group",
+    "width": 258.0,
+    "height": 552.9,
+    "src_path": "/landing-mobile-app-placeholder-1.png"
+  },
+  "180:5952": {
+    "filename": "landing-image-10.png",
+    "node_name": "image 10",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453276/Frame/Frame 2121453278",
+    "width": 143.0,
+    "height": 126.0,
+    "src_path": "/landing-image-10.png"
+  },
+  "180:5958": {
+    "filename": "landing-backgroundbordershadow-1678x397.png",
+    "node_name": "Frame",
+    "page": "Landing ",
+    "parent_chain": "Landing /Sparko. Landing Page/Background+Border+Shadow",
+    "width": 1678.0,
+    "height": 397.0,
+    "src_path": "/landing-backgroundbordershadow-1678x397.png"
+  },
+  "304:8295": {
+    "filename": "landing-image-6-nid-304_8295.png",
+    "node_name": "image 6",
+    "page": "Landing ",
+    "parent_chain": "Sparko. Landing Page/Group 1000004751/Container",
+    "width": 572.0,
+    "height": 900.0,
+    "src_path": "/landing-image-6-nid-304_8295.png"
+  },
+  "309:9085": {
+    "filename": "landing-image-1.png",
+    "node_name": "image 1",
+    "page": "Landing ",
+    "parent_chain": "Group 1000004755/Group 1000004754/Group 1000004753",
+    "width": 660.0,
+    "height": 495.0,
+    "src_path": "/landing-image-1.png"
+  },
+  "309:9089": {
+    "filename": "landing-frame-2121453248-nid-309_9089.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Group 1000004756/Group 1000004755/Frame 2121453369",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-309_9089.png"
+  },
+  "311:9216": {
+    "filename": "landing-image-illustration-of-the-cv-80x80.png",
+    "node_name": "Rectangle",
+    "page": "Landing ",
+    "parent_chain": "Frame 1686552644/Container/Image (Illustration of the CV Genius CV Builder's Smart Writing Assistant)",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-image-illustration-of-the-cv-80x80.png"
+  },
+  "311:9444": {
+    "filename": "landing-image-illustration-of-the-pre-74x74.png",
+    "node_name": "Rectangle",
+    "page": "Landing ",
+    "parent_chain": "Frame 1686552644/Container/Image (Illustration of the pre-formatted CV templates in the CV Genius CV Maker.)",
+    "width": 74.0,
+    "height": 74.0,
+    "src_path": "/landing-image-illustration-of-the-pre-74x74.png"
+  },
+  "311:9468": {
+    "filename": "landing-image-illustration-of-the-cv-80x80-nid-311_9468.png",
+    "node_name": "Rectangle",
+    "page": "Landing ",
+    "parent_chain": "Frame 1686552644/Container/Image (Illustration of the CV advice shown when you build a CV in CV Genius.)",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-image-illustration-of-the-cv-80x80-nid-311_9468.png"
+  },
+  "311:9492": {
+    "filename": "landing-image-illustration-of-the-cv-80x80-nid-311_9492.png",
+    "node_name": "Rectangle",
+    "page": "Landing ",
+    "parent_chain": "Frame 1686552644/Container/Image (Illustration of the CV advice shown when you build a CV in CV Genius.)",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-image-illustration-of-the-cv-80x80-nid-311_9492.png"
+  },
+  "I304:8615;132:11984": {
+    "filename": "landing-mobile-app-placeholder-1-nid-i304_8615_132_11984.png",
+    "node_name": "Mobile-App-Placeholder-1",
+    "page": "Landing ",
+    "parent_chain": "Col/Screen/iPhone/Mask Group",
+    "width": 258.0,
+    "height": 552.9,
+    "src_path": "/landing-mobile-app-placeholder-1-nid-i304_8615_132_11984.png"
+  },
+  "304:8669": {
+    "filename": "landing-backgroundbordershadow-1678x397-nid-304_8669.png",
+    "node_name": "Frame",
+    "page": "Landing ",
+    "parent_chain": "Landing /Sparko. Landing Page/Background+Border+Shadow",
+    "width": 1678.0,
+    "height": 397.0,
+    "src_path": "/landing-backgroundbordershadow-1678x397-nid-304_8669.png"
+  },
+  "309:9012": {
+    "filename": "landing-image-1-nid-309_9012.png",
+    "node_name": "image 1",
+    "page": "Landing ",
+    "parent_chain": "Document/Landing ",
+    "width": 660.0,
+    "height": 495.0,
+    "src_path": "/landing-image-1-nid-309_9012.png"
+  },
+  "266:2544": {
+    "filename": "landing-frame-2121453248-nid-266_2544.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 7/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2544.png"
+  },
+  "266:2550": {
+    "filename": "landing-k5-266_2550.png",
+    "node_name": "K5.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453352/Frame 2121453360/Group 1000004733",
+    "width": 635.0,
+    "height": 288.0,
+    "src_path": "/landing-k5-266_2550.png"
+  },
+  "266:2611": {
+    "filename": "landing-z7-266_2611.png",
+    "node_name": "Z7.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453352/Frame 2121453360",
+    "width": 635.0,
+    "height": 474.5,
+    "src_path": "/landing-z7-266_2611.png"
+  },
+  "266:2452": {
+    "filename": "landing-frame-2121453248-nid-266_2452.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 8/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2452.png"
+  },
+  "266:2457": {
+    "filename": "landing-k12.png",
+    "node_name": "K12.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453351/Frame 2121453359",
+    "width": 635.0,
+    "height": 178.3,
+    "src_path": "/landing-k12.png"
+  },
+  "266:2458": {
+    "filename": "landing-k7-266_2458.png",
+    "node_name": "K7.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453351/Frame 2121453359",
+    "width": 635.0,
+    "height": 572.0,
+    "src_path": "/landing-k7-266_2458.png"
+  },
+  "266:2362": {
+    "filename": "landing-frame-2121453248-nid-266_2362.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 5/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2362.png"
+  },
+  "266:2368": {
+    "filename": "landing-k8-266_2368.png",
+    "node_name": "K8.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453350/Frame 2121453302/Group 1000004734",
+    "width": 635.0,
+    "height": 282.6,
+    "src_path": "/landing-k8-266_2368.png"
+  },
+  "266:2260": {
+    "filename": "landing-frame-2121453248-nid-266_2260.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 4/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2260.png"
+  },
+  "266:2267": {
+    "filename": "landing-z8-266_2267.png",
+    "node_name": "Z8.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453358/Group 1000004746/Group 1000004745",
+    "width": 591.4,
+    "height": 600.0,
+    "src_path": "/landing-z8-266_2267.png"
+  },
+  "266:2273": {
+    "filename": "landing-k10.png",
+    "node_name": "K10.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453340/Frame 2121453303/Group 1000004747",
+    "width": 543.0,
+    "height": 157.8,
+    "src_path": "/landing-k10.png"
+  },
+  "266:2276": {
+    "filename": "landing-z3-266_2276.png",
+    "node_name": "Z3.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453349/Frame 2121453358",
+    "width": 635.0,
+    "height": 370.0,
+    "src_path": "/landing-z3-266_2276.png"
+  },
+  "266:2156": {
+    "filename": "landing-frame-2121453248-nid-266_2156.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 3/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2156.png"
+  },
+  "266:2224": {
+    "filename": "landing-z1-266_2224.png",
+    "node_name": "Z1.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453348/Frame 2121453356",
+    "width": 635.0,
+    "height": 641.4,
+    "src_path": "/landing-z1-266_2224.png"
+  },
+  "266:2163": {
+    "filename": "landing-k9-266_2163.png",
+    "node_name": "K9.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453356/Group 1000004752/Group 1000004749",
+    "width": 635.0,
+    "height": 280.1,
+    "src_path": "/landing-k9-266_2163.png"
+  },
+  "266:2067": {
+    "filename": "landing-frame-2121453248-nid-266_2067.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 2/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2067.png"
+  },
+  "266:2070": {
+    "filename": "landing-k1-266_2070.png",
+    "node_name": "K1.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 2/Co",
+    "width": 635.0,
+    "height": 635.0,
+    "src_path": "/landing-k1-266_2070.png"
+  },
+  "266:2039": {
+    "filename": "landing-frame-2121453248-nid-266_2039.png",
+    "node_name": "Frame 2121453248",
+    "page": "Landing ",
+    "parent_chain": "Landing /Slide 1/Frame 2121453363",
+    "width": 80.0,
+    "height": 80.0,
+    "src_path": "/landing-frame-2121453248-nid-266_2039.png"
+  },
+  "266:2044": {
+    "filename": "landing-k14.png",
+    "node_name": "K14.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453346/Frame 2121453357",
+    "width": 635.0,
+    "height": 169.8,
+    "src_path": "/landing-k14.png"
+  },
+  "266:2045": {
+    "filename": "landing-z4-266_2045.png",
+    "node_name": "Z4.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Co/Frame 2121453346/Frame 2121453357",
+    "width": 635.0,
+    "height": 643.9,
+    "src_path": "/landing-z4-266_2045.png"
+  },
+  "218:4539": {
+    "filename": "landing-image-11.png",
+    "node_name": "image 11",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453322/Frame 2121453315/Frame 2121453322",
+    "width": 175.3,
+    "height": 62.6,
+    "src_path": "/landing-image-11.png"
+  },
+  "218:4629": {
+    "filename": "landing-image-12.png",
+    "node_name": "image 12",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453322/Frame 2121453315/Frame 2121453324",
+    "width": 80.0,
+    "height": 56.0,
+    "src_path": "/landing-image-12.png"
+  },
+  "218:4631": {
+    "filename": "landing-image-13.png",
+    "node_name": "image 13",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453322/Frame 2121453315/Frame 2121453321",
+    "width": 53.8,
+    "height": 65.5,
+    "src_path": "/landing-image-13.png"
+  },
+  "218:4692": {
+    "filename": "landing-image-14.png",
+    "node_name": "image 14",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453322/Frame 2121453315/Frame 2121453318",
+    "width": 148.0,
+    "height": 68.0,
+    "src_path": "/landing-image-14.png"
+  },
+  "218:4694": {
+    "filename": "landing-image-15.png",
+    "node_name": "image 15",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453322/Frame 2121453315/Frame 2121453319",
+    "width": 70.5,
+    "height": 65.5,
+    "src_path": "/landing-image-15.png"
+  },
+  "218:4697": {
+    "filename": "landing-z12.png",
+    "node_name": "Z12.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453320/Frame 2121453311/Group 1000004736",
+    "width": 418.0,
+    "height": 408.3,
+    "src_path": "/landing-z12.png"
+  },
+  "218:4761": {
+    "filename": "landing-z10.png",
+    "node_name": "Z10.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453311/Group 1000004742/Group 1000004738",
+    "width": 418.0,
+    "height": 413.0,
+    "src_path": "/landing-z10.png"
+  },
+  "218:4823": {
+    "filename": "landing-z11.png",
+    "node_name": "Z11.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453320/Frame 2121453311/Group 1000004739",
+    "width": 418.0,
+    "height": 411.2,
+    "src_path": "/landing-z11.png"
+  },
+  "218:4957": {
+    "filename": "landing-k6-218_4957.png",
+    "node_name": "K6.jpg 1",
+    "page": "Landing ",
+    "parent_chain": "Frame 2121453307/Frame 2121453304/Frame 2121453310",
+    "width": 645.0,
+    "height": 153.0,
+    "src_path": "/landing-k6-218_4957.png"
+  },
+  "I218:5031;132:11984": {
+    "filename": "landing-mobile-app-placeholder-1-nid-i218_5031_132_11984.png",
+    "node_name": "Mobile-App-Placeholder-1",
+    "page": "Landing ",
+    "parent_chain": "Col/Screen/iPhone/Mask Group",
+    "width": 155.7,
+    "height": 333.7,
+    "src_path": "/landing-mobile-app-placeholder-1-nid-i218_5031_132_11984.png"
+  },
+  "299:2183": {
+    "filename": "app-group-2530x1898.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 2530.7,
+    "height": 1898.7,
+    "src_path": "/app-group-2530x1898.png"
+  },
+  "299:2186": {
+    "filename": "app-group-2530x1898-nid-299_2186.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 2530.7,
+    "height": 1898.7,
+    "src_path": "/app-group-2530x1898-nid-299_2186.png"
+  },
+  "299:2207": {
+    "filename": "app-group-1031x77.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 1031.5,
+    "height": 77.0,
+    "src_path": "/app-group-1031x77.png"
+  },
+  "299:2210": {
+    "filename": "app-group-1031x77-nid-299_2210.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 1031.5,
+    "height": 77.0,
+    "src_path": "/app-group-1031x77-nid-299_2210.png"
+  },
+  "299:2195": {
+    "filename": "app-group-74x371.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 74.0,
+    "height": 371.9,
+    "src_path": "/app-group-74x371.png"
+  },
+  "299:2198": {
+    "filename": "app-group-74x371-nid-299_2198.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 74.0,
+    "height": 371.9,
+    "src_path": "/app-group-74x371-nid-299_2198.png"
+  },
+  "299:3526": {
+    "filename": "app-group-2530x1898-nid-299_3526.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 2530.7,
+    "height": 1898.7,
+    "src_path": "/app-group-2530x1898-nid-299_3526.png"
+  },
+  "299:3529": {
+    "filename": "app-group-2530x1898-nid-299_3529.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 2530.7,
+    "height": 1898.7,
+    "src_path": "/app-group-2530x1898-nid-299_3529.png"
+  },
+  "299:3538": {
+    "filename": "app-group-1031x77-nid-299_3538.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 1031.5,
+    "height": 77.0,
+    "src_path": "/app-group-1031x77-nid-299_3538.png"
+  },
+  "299:3541": {
+    "filename": "app-group-1031x77-nid-299_3541.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 1031.5,
+    "height": 77.0,
+    "src_path": "/app-group-1031x77-nid-299_3541.png"
+  },
+  "299:3738": {
+    "filename": "app-group-74x371-nid-299_3738.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 74.0,
+    "height": 371.9,
+    "src_path": "/app-group-74x371-nid-299_3738.png"
+  },
+  "299:3741": {
+    "filename": "app-group-74x371-nid-299_3741.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 74.0,
+    "height": 371.9,
+    "src_path": "/app-group-74x371-nid-299_3741.png"
+  },
+  "299:4541": {
+    "filename": "app-group-2530x1898-nid-299_4541.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 2530.7,
+    "height": 1898.7,
+    "src_path": "/app-group-2530x1898-nid-299_4541.png"
+  },
+  "299:4544": {
+    "filename": "app-group-2530x1898-nid-299_4544.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 2530.7,
+    "height": 1898.7,
+    "src_path": "/app-group-2530x1898-nid-299_4544.png"
+  },
+  "299:4553": {
+    "filename": "app-group-1031x77-nid-299_4553.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 1031.5,
+    "height": 77.0,
+    "src_path": "/app-group-1031x77-nid-299_4553.png"
+  },
+  "299:4556": {
+    "filename": "app-group-1031x77-nid-299_4556.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 1031.5,
+    "height": 77.0,
+    "src_path": "/app-group-1031x77-nid-299_4556.png"
+  },
+  "299:4724": {
+    "filename": "app-group-74x371-nid-299_4724.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 74.0,
+    "height": 371.9,
+    "src_path": "/app-group-74x371-nid-299_4724.png"
+  },
+  "299:4727": {
+    "filename": "app-group-74x371-nid-299_4727.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 74.0,
+    "height": 371.9,
+    "src_path": "/app-group-74x371-nid-299_4727.png"
+  },
+  "299:5670": {
+    "filename": "app-group-2118x1589.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 2118.7,
+    "height": 1589.0,
+    "src_path": "/app-group-2118x1589.png"
+  },
+  "299:5673": {
+    "filename": "app-group-2118x1589-nid-299_5673.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 2118.7,
+    "height": 1589.0,
+    "src_path": "/app-group-2118x1589-nid-299_5673.png"
+  },
+  "299:5682": {
+    "filename": "app-group-863x64.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 863.6,
+    "height": 64.4,
+    "src_path": "/app-group-863x64.png"
+  },
+  "299:5685": {
+    "filename": "app-group-863x64-nid-299_5685.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 863.6,
+    "height": 64.4,
+    "src_path": "/app-group-863x64-nid-299_5685.png"
+  },
+  "299:5882": {
+    "filename": "app-group-61x311.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 61.9,
+    "height": 311.3,
+    "src_path": "/app-group-61x311.png"
+  },
+  "299:5885": {
+    "filename": "app-group-61x311-nid-299_5885.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 61.9,
+    "height": 311.3,
+    "src_path": "/app-group-61x311-nid-299_5885.png"
+  },
+  "299:6912": {
+    "filename": "app-group-2118x1589-nid-299_6912.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 2118.7,
+    "height": 1589.0,
+    "src_path": "/app-group-2118x1589-nid-299_6912.png"
+  },
+  "299:6915": {
+    "filename": "app-group-2118x1589-nid-299_6915.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 2118.7,
+    "height": 1589.0,
+    "src_path": "/app-group-2118x1589-nid-299_6915.png"
+  },
+  "299:6924": {
+    "filename": "app-group-863x64-nid-299_6924.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 863.6,
+    "height": 64.4,
+    "src_path": "/app-group-863x64-nid-299_6924.png"
+  },
+  "299:6927": {
+    "filename": "app-group-863x64-nid-299_6927.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 863.6,
+    "height": 64.4,
+    "src_path": "/app-group-863x64-nid-299_6927.png"
+  },
+  "299:7003": {
+    "filename": "app-group-61x311-nid-299_7003.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 61.9,
+    "height": 311.3,
+    "src_path": "/app-group-61x311-nid-299_7003.png"
+  },
+  "299:7006": {
+    "filename": "app-group-61x311-nid-299_7006.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 61.9,
+    "height": 311.3,
+    "src_path": "/app-group-61x311-nid-299_7006.png"
+  },
+  "299:7616": {
+    "filename": "app-group-2118x1589-nid-299_7616.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 2118.7,
+    "height": 1589.0,
+    "src_path": "/app-group-2118x1589-nid-299_7616.png"
+  },
+  "299:7619": {
+    "filename": "app-group-2118x1589-nid-299_7619.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 2118.7,
+    "height": 1589.0,
+    "src_path": "/app-group-2118x1589-nid-299_7619.png"
+  },
+  "299:7628": {
+    "filename": "app-group-863x64-nid-299_7628.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 863.6,
+    "height": 64.4,
+    "src_path": "/app-group-863x64-nid-299_7628.png"
+  },
+  "299:7631": {
+    "filename": "app-group-863x64-nid-299_7631.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 863.6,
+    "height": 64.4,
+    "src_path": "/app-group-863x64-nid-299_7631.png"
+  },
+  "299:7664": {
+    "filename": "app-group-61x311-nid-299_7664.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Group/Group/Group",
+    "width": 61.9,
+    "height": 311.3,
+    "src_path": "/app-group-61x311-nid-299_7664.png"
+  },
+  "299:7667": {
+    "filename": "app-group-61x311-nid-299_7667.png",
+    "node_name": "Rectangle",
+    "page": "App Screens",
+    "parent_chain": "Mask group/Group/Group",
+    "width": 61.9,
+    "height": 311.3,
+    "src_path": "/app-group-61x311-nid-299_7667.png"
+  }
+}
