@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import Image from 'next/image';
 import { useLang } from '@/context/LanguageContext';
 
 // ─── True Instagram Stories experience ────────────────────────────────────
@@ -121,6 +120,16 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
   const elapsedRef = useRef<number>(0);
+
+  // ─── Preload ALL slide images instantly when modal opens ──────────
+  useEffect(() => {
+    if (isOpen) {
+      ALL_SLIDE_IMAGE_SRCs.forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+    }
+  }, [isOpen]);
 
   // ─── Lock body scroll ────────────────────────────────────────────────
   useEffect(() => {
@@ -390,6 +399,35 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           </div>
         )}
 
+        {/* ─── Hidden preload container: ALL slides pre-rendered but invisible ─── */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            width: '726px',
+            visibility: 'hidden',
+            pointerEvents: 'none',
+            zIndex: -1,
+            top: 0,
+            left: 0,
+          }}
+        >
+          {slides.map((s, si) => (
+            <div key={si} style={{ padding: '44px' }}>
+              {s.content.filter(c => c.src).map((item, idx) => (
+                <img
+                  key={idx}
+                  src={item.src}
+                  alt=""
+                  loading="eager"
+                  decoding="sync"
+                  style={{ width: item.width || 635, height: item.height || 400 }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+
         {/* ─── White Content Card ─── */}
         <div
           className="relative flex flex-col items-center"
@@ -473,6 +511,9 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
 
 // ─── ImageOrPlaceholder ───────────────────────────────────────────────────
 
+// Collect ALL slide image URLs for preloading
+const ALL_SLIDE_IMAGE_SRCs = slides.flatMap(s => s.content.filter(c => c.src).map(c => c.src!));
+
 function ImageOrPlaceholder({ src, alt, width, height, label }: {
   src: string;
   alt: string;
@@ -512,13 +553,15 @@ function ImageOrPlaceholder({ src, alt, width, height, label }: {
     );
   }
 
+  // Use native <img> with loading="eager" for instant display (no lazy loading)
   return (
-    <Image
+    <img
       src={src}
       alt={alt}
-      width={width}
-      height={height}
+      loading="eager"
+      decoding="sync"
       className="w-full h-auto object-cover"
+      style={{ display: 'block' }}
       onError={() => setImgError(true)}
     />
   );
