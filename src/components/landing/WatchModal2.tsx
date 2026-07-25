@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { useLang } from '@/context/LanguageContext';
 
 // Modal 2: "من تجربة محلية … إلى أثر عالمي"
-// Figma: 818×1669px, gradient bg (radial: dark edges)
-// Content: white background card, heading fontSize=40 wt=700
-// Timeline: image K6 (2015), Line divider, "2026", quote text, orange Sparko card + phone mockup
+// Figma: 818×1669, gradient bg, white card (cornerRadius=24, padding=44, VERTICAL spacing=44)
+// Content: heading (fontSize=40, wt=700) + timeline content (VERTICAL spacing=48)
+// Timeline: 2015 section (image K6 669×177, fontSize=40 orange) → Line divider → 2026 text → quote → orange Sparko card + phone
 
 interface WatchModal2Props {
   isOpen: boolean;
@@ -29,7 +29,8 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
         className="relative max-w-[818px] w-[90vw] max-h-[85vh] overflow-y-auto rounded-[24px]"
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.05) 6%, rgba(3,9,20,0) 20%, rgba(3,9,20,1) 95%)',
+          background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)',
+          border: '1.5px solid rgba(255, 254, 254, 0.4)',
         }}
       >
         {/* Close button */}
@@ -43,63 +44,69 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
           aria-label={t('إغلاق', 'Close')}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
-            <path d="M4 4L16 16M16 4L4 16" />
+            <path d="M5 5L15 15M15 5L5 15" />
           </svg>
         </button>
 
-        {/* Blue glow line */}
+        {/* Blue glow line at bottom */}
         <div
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[103%] h-[1px]"
           style={{ borderTop: '1px solid rgba(43, 127, 255, 0.7)', filter: 'blur(10px)' }}
         />
 
         {/* Content container — white background */}
+        {/* Figma: VERTICAL, center, spacing=44, padding=44, cornerRadius=24, fill=white */}
         <div
-          className="relative rounded-[24px] flex flex-col items-center py-[44px] px-[44px]"
+          className="relative rounded-[24px] flex flex-col items-center"
           style={{
             background: 'rgba(255, 255, 255, 1)',
+            padding: '44px',
             gap: '44px',
           }}
         >
           {/* Heading */}
+          {/* Figma: TEXT fontSize=40, wt=700, lh=48, #2B2D2F */}
           <h2
-            className="font-ibm-plex font-bold text-center"
+            className="font-ibm-plex font-bold text-center whitespace-pre-line"
             style={{ fontSize: '40px', lineHeight: '48px', color: '#2B2D2F' }}
           >
             {t('" من تجربة محلية … إلى أثر عالمي "', '" From a local experience… to a global impact "')}
           </h2>
 
           {/* Timeline content */}
-          <div className="flex flex-col w-full items-center" style={{ gap: '48px' }}>
-            {/* 2015 — Image */}
+          {/* Figma: VERTICAL, spacing=48, cornerRadius=24 */}
+          <div className="flex flex-col w-full items-center rounded-[24px]" style={{ gap: '48px' }}>
+            {/* 2015 section — Image K6 + "2015" */}
+            {/* Figma: VERTICAL, spacing=12, image 669×177 in white frame cornerRadius=24 */}
             <div className="flex flex-col items-center" style={{ gap: '12px' }}>
               <div
                 className="rounded-[24px] overflow-hidden"
-                style={{ width: '669px', maxWidth: '100%', height: '177px', background: 'rgba(255,255,255,1)' }}
+                style={{ width: '669px', maxWidth: '100%', background: '#FFFFFF' }}
               >
                 <Image
-                  src="/modal2-k6.png"
+                  src="/K6.jpg-1-218_4957.png"
                   alt="2015"
                   width={669}
                   height={177}
                   className="w-full h-full object-cover"
-                  onError={() => {}}
                 />
               </div>
+              {/* "2015" text — Figma: fontSize=40, wt=700, #FF5500 */}
               <p className="font-ibm-plex font-bold" style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500' }}>
                 2015
               </p>
             </div>
 
-            {/* Vertical line divider */}
+            {/* Vertical line divider — Figma: Line 7, height 200 */}
             <div className="w-[2px] h-[200px]" style={{ background: 'rgba(0, 0, 0, 0.15)' }} />
 
-            {/* 2026 */}
+            {/* "2026" text — Figma: fontSize=40, wt=700 */}
             <p className="font-ibm-plex font-bold" style={{ fontSize: '40px', lineHeight: '48px', color: '#2B2D2F' }}>
               2026
             </p>
 
             {/* Quote text */}
+            {/* Figma: fontSize=32, wt=700, lh=44, #2B2D2F */}
             <p
               className="font-ibm-plex font-bold text-center"
               style={{ fontSize: '32px', lineHeight: '44px', color: '#2B2D2F' }}
@@ -111,11 +118,15 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
             </p>
 
             {/* Orange Sparko card + Phone mockup */}
+            {/* Figma: Frame 2121453305 — VERTICAL, spacing=12 */}
+            {/* Orange card: fill=#FF5500, cornerRadius=24, contains Sparko logo */}
+            {/* Phone: Mobile-App-Placeholder, ~171×347 */}
             <div className="flex w-full" style={{ gap: '12px' }}>
               {/* Orange Sparko card */}
+              {/* Figma: fill=rgb(255,85,0), VERTICAL, contains logo group */}
               <div
-                className="flex-1 rounded-[24px] flex flex-col items-center justify-center py-[36px]"
-                style={{ background: '#FF5500' }}
+                className="flex-1 rounded-[24px] flex flex-col items-center justify-center"
+                style={{ background: '#FF5500', padding: '36px 24px' }}
               >
                 <Image
                   src="/logo.png"
@@ -128,6 +139,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
               </div>
 
               {/* Phone mockup */}
+              {/* Figma: ~171×347 with drop shadow */}
               <div className="flex-shrink-0" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.15))' }}>
                 <Image
                   src="/phone-mockup.png"
