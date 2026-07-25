@@ -91,13 +91,14 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
             {t('" من تجربة محلية … إلى أثر عالمي "', '" From a local experience… to a global impact "')}
           </h2>
 
-          {/* Inner dark content area — radial gradient, padding=24, spacing=48 */}
+          {/* Inner dark content area — Figma: 730×1330, radial gradient, padding=24, spacing=48 */}
           <div
             className="flex flex-col items-center w-full rounded-[24px]"
             style={{
               background: 'radial-gradient(ellipse at 50% 30%, #3B5B8A 0%, #2A4373 35%, #162952 65%, #05122D 100%)',
               padding: '24px',
               gap: '48px',
+              minHeight: '1100px',
             }}
           >
             {/* TOP SECTION: Tweet image + "2015" */}
