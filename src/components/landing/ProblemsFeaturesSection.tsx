@@ -58,7 +58,7 @@ export default function ProblemsFeaturesSection() {
           {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center justify-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
             {/* Heading — Subtitle removed (duplicates heading in single-language mode) */}
-            {/* Figma: 180:5813 → 180:5814 "أغلب التجارب تمر بدون أثر" */}
+            {/* Figma: 180:5814 "أغلب التجارب تمر بدون أثر" */}
             <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
               {t('أغلب التجارب تمر بدون أثر', 'Most experiences pass without impact')}
             </h2>
