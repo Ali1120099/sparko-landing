@@ -4,12 +4,11 @@ import { useState } from 'react';
 import { useLang } from '@/context/LanguageContext';
 import WatchModal1 from './WatchModal1';
 import WatchModal2 from './WatchModal2';
-import StoriesModal from './StoriesModal';
 
 export default function WatchSection() {
   const { lang } = useLang();
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
-  const [activeModal, setActiveModal] = useState<'modal1' | 'modal2' | 'stories' | null>(null);
+  const [activeModal, setActiveModal] = useState<'modal1' | 'modal2' | null>(null);
 
   return (
     <section className="relative py-[45px] overflow-hidden">
@@ -96,8 +95,6 @@ export default function WatchSection() {
       {/* Modals */}
       <WatchModal1 isOpen={activeModal === 'modal1'} onClose={() => setActiveModal(null)} />
       <WatchModal2 isOpen={activeModal === 'modal2'} onClose={() => setActiveModal(null)} />
-      {/* Stories modal — Instagram-style 7-slide story */}
-      <StoriesModal isOpen={activeModal === 'stories'} onClose={() => setActiveModal(null)} initialSlide={0} />
     </section>
   );
 }

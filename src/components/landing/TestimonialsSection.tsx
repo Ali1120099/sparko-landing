@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
+import StoriesModal from './StoriesModal';
 
 // Figma: 7 icon items in the dark strip
 // Each: 80x80 icon circle (fill=#000000 EXPLICITLY by Figma, stroke=#FF5500 wt=3) + text (fontSize=20, wt=600, white, lh=32)
@@ -20,6 +22,8 @@ const testimonialItems = [
 export default function TestimonialsSection() {
   const { lang } = useLang();
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
+  const [storiesOpen, setStoriesOpen] = useState(false);
+  const [storiesSlide, setStoriesSlide] = useState(0);
 
   return (
     <section id="testimonials" className="relative py-[45px] overflow-hidden">
@@ -120,12 +124,18 @@ export default function TestimonialsSection() {
                     {/* Figma: stroke=rgba(255,85,0,0.8) wt=3, shadow=rgba(1,7,255,0.24) */}
                     {/* لحظة السؤال: fill=#000000 (solid ONLY, no image) — Figma explicit */}
                     {/* Other 6 circles: fill=#000000 + IMAGE overlay → use #182B51 safe fallback */}
-                    <div
-                      className="w-[60px] h-[60px] rounded-full flex items-center justify-center overflow-hidden"
+                    <button
+                      className="w-[60px] h-[60px] rounded-full flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition-transform"
                       style={{
                         background: '#000000',
                         border: '2.5px solid rgba(255, 85, 0, 0.8)',
                         boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
+                      }}
+                      onClick={() => {
+                        if (item.isPlay) {
+                          setStoriesSlide(item.id - 1);
+                          setStoriesOpen(true);
+                        }
                       }}
                     >
                       {item.isPlay ? (
@@ -141,7 +151,7 @@ export default function TestimonialsSection() {
                           className="w-full h-full object-contain"
                         />
                       )}
-                    </div>
+                    </button>
                     {/* Text label */}
                     {/* Figma: fontSize=20, wt=600, white, lh=32, CENTER */}
                     <p className="font-ibm-plex text-[16px] font-semibold text-white text-center" style={{ lineHeight: '24px' }}>
@@ -159,6 +169,13 @@ export default function TestimonialsSection() {
           </div>
         </div>
       </div>
+
+      {/* Stories Modal — opens when clicking لحظة السؤال play icon */}
+      <StoriesModal
+        isOpen={storiesOpen}
+        onClose={() => setStoriesOpen(false)}
+        initialSlide={storiesSlide}
+      />
     </section>
   );
 }
