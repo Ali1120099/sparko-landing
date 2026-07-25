@@ -7,9 +7,11 @@ export default function CTASection() {
     <section className="relative py-[24px] lg:py-[40px]">
       <div className="max-w-[88%] lg:max-w-[86%] mx-auto">
         <div
-          className="rounded-[24px] border-2 border-white/30 overflow-hidden"
+          className="rounded-[24px] overflow-hidden"
           style={{
-            background: 'linear-gradient(180deg, #16284D 0%, #0F1D38 100%)',
+            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
+            border: '1.5px solid rgba(255, 255, 255, 0.12)',
+            boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
           }}
         >
           <div className="flex flex-col items-center py-[48px] lg:py-[64px] px-[32px] lg:px-[80px]">

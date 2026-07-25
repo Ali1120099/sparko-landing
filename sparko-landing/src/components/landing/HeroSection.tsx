@@ -69,10 +69,10 @@ export default function HeroSection() {
                 <span className="font-tajawal text-[14px] text-gray-700 font-medium">نسبة قبول عالية</span>
               </div>
               <h1 className="font-tajawal text-[24px] sm:text-[36px] lg:text-[48px] font-bold leading-[1.25] mb-[12px] text-center lg:text-right">
-                <span className="text-[#0B1A3E]">قصة حقيقية من </span>
-                <span className="text-[#0B1A3E]">التدريب الميداني</span>
+                <span className="text-[#2B2D2F]">قصة حقيقية من </span>
+                <span className="text-[#2B2D2F]">التدريب الميداني</span>
                 <br />
-                <span className="text-[#0B1A3E]">إلى </span>
+                <span className="text-[#2B2D2F]">إلى </span>
                 <span className="text-sparko-orange">عرض وظيفي</span>
               </h1>
               <p className="font-tajawal text-[16px] sm:text-[20px] lg:text-[24px] text-[#2B2D2F] font-normal mb-[24px] text-center lg:text-right">

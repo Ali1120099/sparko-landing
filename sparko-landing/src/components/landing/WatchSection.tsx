@@ -7,8 +7,8 @@ export default function WatchSection() {
     <section className="relative py-[32px] lg:py-[56px]">
       <div className="max-w-[88%] lg:max-w-[86%] mx-auto">
         <div
-          className="rounded-[24px] border-2 border-white/30 overflow-hidden"
-          style={{ background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)' }}
+          className="rounded-[24px] overflow-hidden"
+          style={{ background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)', border: '1.5px solid rgba(255, 255, 255, 0.40)' }}
         >
           {/* Upper Two-Column */}
           <div className="relative grid grid-cols-1 md:grid-cols-2">
@@ -74,7 +74,7 @@ export default function WatchSection() {
           </div>
 
           {/* Divider */}
-          <div className="border-t border-white/20 mx-[24px] lg:mx-[56px]" />
+          <div className="border-t border-white/80 mx-[24px] lg:mx-[56px]" />
 
           {/* Bottom - Figma: 32px w700 */}
           <div className="flex items-center justify-center py-[24px] lg:py-[36px] px-[16px] lg:px-[32px]">
