@@ -5,7 +5,6 @@ import { useLang } from '@/context/LanguageContext';
 
 // Figma: Dark panel — 5 problem items
 // Each: icon (80x80, white) + text (fontSize=20, wt600, white, lh=32)
-// Dividers between: stroke white opacity=0.24, height ~148px
 // Container: VERTICAL, itemSpacing=20, padding L=24 R=24
 // Strip: HORIZONTAL, itemSpacing=64, fill visible=false → NO background
 const problemItems = [
@@ -69,10 +68,6 @@ export default function ProblemsFeaturesSection() {
             <div className="flex items-center w-full" style={{ justifyContent: 'space-between' }}>
                 {problemItems.map((item, index) => (
                   <div key={index} className="flex items-center">
-                    {/* Vertical divider between items */}
-                    {index > 0 && (
-                      <div className="flex-shrink-0" style={{ width: '1.5px', height: '148px', background: 'rgba(255, 255, 255, 0.24)', margin: '0 8px' }} />
-                    )}
                     <div className="flex flex-col items-center justify-center" style={{ gap: '16px' }}>
                       <div className="w-[60px] h-[60px] flex items-center justify-center">
                         <Image src={item.icon} alt={lang === 'ar' ? item.ar : item.en} width={60} height={60} className="w-full h-full object-contain brightness-0 invert" />
