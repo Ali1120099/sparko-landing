@@ -308,12 +308,11 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
       ? `opacity ${TRANSITION_IN_MS}ms ease-in`
       : 'none';
 
-  // RTL: left arrow = next, right arrow = prev
-  // LTR: left arrow = prev, right arrow = next
-  const leftArrowAction = isRTL ? goNext : goPrev;
-  const rightArrowAction = isRTL ? goPrev : goNext;
-  const leftArrowDisabled = isRTL ? currentSlide >= TOTAL_SLIDES - 1 : currentSlide <= 0;
-  const rightArrowDisabled = isRTL ? currentSlide <= 0 : currentSlide >= TOTAL_SLIDES - 1;
+  // ← always = previous, → always = next (intuitive regardless of language)
+  const leftArrowAction = goPrev;
+  const rightArrowAction = goNext;
+  const leftArrowDisabled = currentSlide <= 0;
+  const rightArrowDisabled = currentSlide >= TOTAL_SLIDES - 1;
 
   // Chevron SVGs (pointing left and right)
   const chevronLeft = (
@@ -519,7 +518,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
               pointerEvents: leftArrowDisabled ? 'none' : 'auto',
             }}
           >
-            {isRTL ? chevronRight : chevronLeft}
+            {chevronLeft}
           </button>
 
           {/* ─── RIGHT Arrow Button ─── */}
@@ -546,7 +545,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
               pointerEvents: rightArrowDisabled ? 'none' : 'auto',
             }}
           >
-            {isRTL ? chevronLeft : chevronRight}
+            {chevronRight}
           </button>
         </div>
       </div>
