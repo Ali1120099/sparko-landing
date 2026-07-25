@@ -9,8 +9,8 @@ import { useLang } from '@/context/LanguageContext';
 // Inner dark area (218:4954): radial-gradient, padding=24, spacing=48
 // Year texts: WHITE, fontSize=40, wt=700, lh=48px
 // Quote text: WHITE, fontSize=32, wt=600, lh=48px
-// Dashed line: white, 4px, dash pattern [8,8], height 200px
-// Orange card + phone: side-by-side, phone overlaps slightly
+// Dashed line: white, 4px, dash pattern [8,8], height 200px, + arrow triangle
+// Orange card + phone: phone overlaps orange card, full iPhone mockup with illustration
 
 interface WatchModal2Props {
   isOpen: boolean;
@@ -102,7 +102,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
           >
             {/* TOP SECTION: Tweet image + "2015" */}
             <div className="flex flex-col items-center" style={{ gap: '12px' }}>
-              {/* Tweet image wrapper — white bg, padding=12, cornerRadius=24 */}
+              {/* Tweet image wrapper — thick white border (12px padding), cornerRadius=24 */}
               <div
                 className="rounded-[24px] overflow-hidden"
                 style={{
@@ -132,14 +132,21 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
               </p>
             </div>
 
-            {/* Dashed vertical line — white, 4px, dash [8,8], height 200px */}
-            <div
-              style={{
-                width: '4px',
-                height: '200px',
-                background: 'repeating-linear-gradient(to bottom, #FFFFFF 0px, #FFFFFF 8px, transparent 8px, transparent 16px)',
-              }}
-            />
+            {/* Dashed vertical line + arrow — white, 4px, dash [8,8] */}
+            <div className="flex flex-col items-center">
+              {/* Dashed line */}
+              <div
+                style={{
+                  width: '4px',
+                  height: '200px',
+                  background: 'repeating-linear-gradient(to bottom, #FFFFFF 0px, #FFFFFF 8px, transparent 8px, transparent 16px)',
+                }}
+              />
+              {/* Downward arrow triangle */}
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M6 8L0 0H12L6 8Z" fill="#FFFFFF" />
+              </svg>
+            </div>
 
             {/* "2026" text — WHITE, fontSize=40, wt=700, lh=48px */}
             <p
@@ -160,18 +167,20 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
               )}
             </p>
 
-            {/* Orange Sparko card + Phone mockup */}
-            <div
-              className="flex w-full items-end"
-              style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}
-            >
+            {/* Orange Sparko card + Phone mockup — phone overlaps from one side */}
+            <div className="relative w-full">
               {/* Orange Sparko card */}
               <div
-                className="flex-1 rounded-[24px] flex items-center justify-center"
-                style={{ background: '#FF5500', padding: '60px 24px', minHeight: '374px' }}
+                className="rounded-[24px] flex items-center justify-center"
+                style={{
+                  background: '#FF5500',
+                  padding: '60px 24px',
+                  minHeight: '375px',
+                }}
               >
+                {/* Sparko logo — white on orange for maximum visibility */}
                 <Image
-                  src="/logo.png"
+                  src="/sparko-logo-white.png"
                   alt="Sparko"
                   width={342}
                   height={162}
@@ -180,23 +189,26 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
                 />
               </div>
 
-              {/* Phone mockup — overlapping slightly with negative margin */}
+              {/* Phone mockup — full iPhone with illustration, overlapping orange card
+                  Figma: 171×347, drop-shadow rgba(0,0,0,0.4), offset(0,4), radius 80
+                  RTL: phone on right side; LTR: phone on left side */}
               <div
-                className="flex-shrink-0"
+                className="absolute"
                 style={{
-                  filter: 'drop-shadow(0 4px 80px rgba(0, 0, 0, 0.4))',
+                  width: '171px',
                   ...(isRTL
-                    ? { marginLeft: '-50px' }
-                    : { marginRight: '-50px' }),
+                    ? { right: '-30px', bottom: '20px' }
+                    : { left: '-30px', bottom: '20px' }),
+                  filter: 'drop-shadow(0 4px 80px rgba(0, 0, 0, 0.4))',
+                  zIndex: 10,
                 }}
               >
                 <Image
-                  src="/phone-mockup.png"
+                  src="/phone-mockup-figma.png"
                   alt="Sparko App"
                   width={171}
                   height={347}
-                  className="h-auto object-contain"
-                  style={{ width: '171px' }}
+                  className="w-full h-auto object-contain"
                 />
               </div>
             </div>
