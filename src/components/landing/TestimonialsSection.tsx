@@ -103,49 +103,48 @@ export default function TestimonialsSection() {
               </button>
 
               {/* ===== ICON STRIP ===== */}
-              {/* Figma: Frame 1686552644 (180:5772) — HORIZONTAL, SPACE_BETWEEN, center, spacing=64 */}
-              {/* Figma fill: rgb(2,9,19) BUT visible=false → STRIP IS TRANSPARENT */}
-              {/* Dark appearance comes from section gradient (#273C65→#182B51) bleeding through */}
+              {/* Figma: Frame 1686552644 (180:5772) — HORIZONTAL, SPACE_BETWEEN, center */}
+              {/* Figma fill: visible=false → STRIP IS TRANSPARENT */}
+              {/* space-between auto-distributes items to fit container without overflow */}
               {/* NO black/dark background — this was the user's bug report */}
               <div
-                className="flex items-center flex-1"
+                className="flex items-center flex-1 min-w-0"
                 style={{
-                  gap: '64px',
                   justifyContent: 'space-between',
                 }}
               >
                 {testimonialItems.map((item) => (
-                  <div key={item.id} className="flex flex-col items-center justify-center" style={{ gap: '20px', paddingLeft: '24px', paddingRight: '24px' }}>
+                  <div key={item.id} className="flex flex-col items-center justify-center" style={{ gap: '16px' }}>
                     {/* Icon Circle */}
                     {/* Figma: 80x80, cornerRadius=50 */}
                     {/* Figma: stroke=rgba(255,85,0,0.8) wt=3, shadow=rgba(1,7,255,0.24) */}
                     {/* لحظة السؤال: fill=#000000 (solid ONLY, no image) — Figma explicit */}
                     {/* Other 6 circles: fill=#000000 + IMAGE overlay → use #182B51 safe fallback */}
                     <div
-                      className="w-[80px] h-[80px] rounded-full flex items-center justify-center overflow-hidden"
+                      className="w-[60px] h-[60px] rounded-full flex items-center justify-center overflow-hidden"
                       style={{
                         background: '#000000',
-                        border: '3px solid rgba(255, 85, 0, 0.8)',
+                        border: '2.5px solid rgba(255, 85, 0, 0.8)',
                         boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
                       }}
                     >
                       {item.isPlay ? (
-                        <svg width="30" height="31" viewBox="0 0 30 31" fill="white" style={{ filter: 'drop-shadow(0px 4px 4px rgba(255, 255, 255, 0.25))' }}>
+                        <svg width="24" height="24" viewBox="0 0 30 31" fill="white" style={{ filter: 'drop-shadow(0px 4px 4px rgba(255, 255, 255, 0.25))' }}>
                           <path d="M10 6L22 15.5L10 25V6Z" />
                         </svg>
                       ) : (
                         <Image
                           src="/avatar-person.png"
                           alt={lang === 'ar' ? item.ar : item.en}
-                          width={80}
-                          height={80}
+                          width={60}
+                          height={60}
                           className="w-full h-full object-contain"
                         />
                       )}
                     </div>
                     {/* Text label */}
                     {/* Figma: fontSize=20, wt=600, white, lh=32, CENTER */}
-                    <p className="font-ibm-plex text-[20px] font-semibold text-white text-center whitespace-nowrap" style={{ lineHeight: '32px' }}>
+                    <p className="font-ibm-plex text-[16px] font-semibold text-white text-center" style={{ lineHeight: '24px' }}>
                       {lang === 'ar' ? item.ar : item.en}
                     </p>
                   </div>

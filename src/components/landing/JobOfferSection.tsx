@@ -84,7 +84,7 @@ export default function JobOfferSection() {
   const justifyContent = isRTL ? 'flex-start' : 'flex-end';
 
   return (
-    <section className="relative py-[45px]">
+    <section className="relative py-[45px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* ── THE CARD ── */}
         <div
@@ -141,8 +141,8 @@ export default function JobOfferSection() {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: justifyContent,
-              padding: '0px 90px',
-              gap: '33px',
+              padding: '0px 60px',
+              gap: '24px',
               width: '100%',
               height: '100%',
             }}
@@ -158,8 +158,8 @@ export default function JobOfferSection() {
             <div
               className="flex-shrink-0 rounded-full relative"
               style={{
-                width: '165px',
-                height: '165px',
+                width: '120px',
+                height: '120px',
                 border: '2px solid rgba(255, 85, 0, 0.6)',
                 boxSizing: 'border-box',
                 boxShadow: '0px -2px 75px 0px rgba(255, 85, 0, 1)',
@@ -177,8 +177,8 @@ export default function JobOfferSection() {
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  width: '132px',
-                  height: '132px',
+                  width: '96px',
+                  height: '96px',
                   border: '2px solid rgba(255, 85, 0, 0.6)',
                   boxSizing: 'border-box',
                   filter: 'blur(0.75px)',
@@ -195,8 +195,8 @@ export default function JobOfferSection() {
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  width: '110px',
-                  height: '101px',
+                  width: '80px',
+                  height: '73px',
                   background: 'rgba(255, 85, 0, 0.24)',
                   filter: 'blur(37.5px)',
                 }}
@@ -206,14 +206,14 @@ export default function JobOfferSection() {
               {/* 120→90px, ABSOLUTE centered */}
               <div
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
-                style={{ width: '90px', height: '90px' }}
+                style={{ width: '65px', height: '65px' }}
               >
                 <Image
                   src="/icon-joboffer-briefcase.svg"
                   alt="Work"
-                  width={90}
-                  height={90}
-                  className="w-[90px] h-[90px] object-contain"
+                  width={65}
+                  height={65}
+                  className="w-[65px] h-[65px] object-contain"
                 />
               </div>
             </div>
@@ -226,12 +226,12 @@ export default function JobOfferSection() {
               flexDirection: 'column',
               alignItems: 'center',
               textAlign: 'center',
-              gap: '18px',
-              width: '497px',
+              gap: '12px',
+              maxWidth: '380px',
             }}>
               {/* ── TEXT 1 ── Figma: 180:5965 */}
               <p
-                className="font-ibm-plex text-[24px] font-normal text-white w-full"
+                className="font-ibm-plex text-[20px] font-normal text-white w-full"
                 style={{ lineHeight: '21px', letterSpacing: '0.12px', textAlign: 'center' }}
               >
                 {t('النتيجة التي تستحقها كل تجربة حقيقية', 'The result you deserve for every real experience')}
@@ -247,20 +247,20 @@ export default function JobOfferSection() {
               }}>
                 {isRTL ? (
                   <>
-                    <div className="flex-shrink-0" style={{ width: '36px', height: '36px' }}>
+                    <div className="flex-shrink-0" style={{ width: '28px', height: '28px' }}>
                       <Image
                         src="/icon-joboffer-check.png"
                         alt="Verified"
-                        width={36}
-                        height={36}
+                        width={28}
+                        height={28}
                         className="w-full h-full object-contain"
                         style={{ filter: 'drop-shadow(0px 2px 14px rgba(255, 85, 0, 1))' }}
                         priority
                       />
                     </div>
                     <p
-                      className="font-ibm-plex text-[30px] font-bold"
-                      style={{ lineHeight: '36px', color: '#FF5500' }}
+                      className="font-ibm-plex text-[24px] font-bold"
+                      style={{ lineHeight: '30px', color: '#FF5500' }}
                     >
                       عرض وظيفي
                     </p>
@@ -268,17 +268,17 @@ export default function JobOfferSection() {
                 ) : (
                   <>
                     <p
-                      className="font-ibm-plex text-[30px] font-bold"
-                      style={{ lineHeight: '36px', color: '#FF5500' }}
+                      className="font-ibm-plex text-[24px] font-bold"
+                      style={{ lineHeight: '30px', color: '#FF5500' }}
                     >
                       Job Offer
                     </p>
-                    <div className="flex-shrink-0" style={{ width: '36px', height: '36px' }}>
+                    <div className="flex-shrink-0" style={{ width: '28px', height: '28px' }}>
                       <Image
                         src="/icon-joboffer-check.png"
                         alt="Verified"
-                        width={36}
-                        height={36}
+                        width={28}
+                        height={28}
                         className="w-full h-full object-contain"
                         style={{ filter: 'drop-shadow(0px 2px 14px rgba(255, 85, 0, 1))' }}
                         priority
@@ -290,8 +290,8 @@ export default function JobOfferSection() {
 
               {/* ── TEXT 3 ── Figma: 180:5972 */}
               <p
-                className="font-ibm-plex text-[18px] font-normal text-white w-full"
-                style={{ lineHeight: '21px', letterSpacing: '0.12px', textAlign: 'center' }}
+                className="font-ibm-plex text-[15px] font-normal text-white w-full"
+                style={{ lineHeight: '18px', letterSpacing: '0.12px', textAlign: 'center' }}
               >
                 {t('من احدى الجهات بعد انتهاء التدريب وتقييم الأداء', 'From one of the organizations after completing training and performance evaluation')}
               </p>

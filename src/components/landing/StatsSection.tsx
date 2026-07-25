@@ -15,7 +15,7 @@ export default function StatsSection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px]">
+    <section className="relative py-[45px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* Figma: 180:5911 — Background+Border+Shadow */}
         {/* VERTICAL, CENTER-CENTER, padding 44/48/44/48, cornerRadius=24 */}
@@ -50,48 +50,42 @@ export default function StatsSection() {
           {/* Order reversed: text+trophy → divider → stat items */}
           {/* So Trophy appears on START side (RIGHT in RTL) */}
           {/* z-10 so vignette overlay doesn't darken text/icons */}
-          <div className="relative z-10 flex items-center" style={{ gap: '44px' }}>
+          <div className="relative z-10 flex items-center" style={{ gap: '32px' }}>
             {/* Figma: 180:5947 — Text+Image frame */}
-            {/* HORIZONTAL, CENTER, itemSpacing=44 */}
-            {/* Contains: text frame (229×124) + image frame (143×126) */}
-            <div className="flex items-center flex-shrink-0" style={{ gap: '44px' }}>
-              {/* Trophy image — Figma: 180:5952 */}
-              {/* 143×126, IMAGE fill, scaleMode=STRETCH */}
-              {/* Shadow: rgba(255,167,38,0.6) offset(0,5) radius=100 — orange glow */}
+            <div className="flex items-center flex-shrink-0" style={{ gap: '24px' }}>
+              {/* Trophy image */}
               <div
                 className="flex-shrink-0"
                 style={{
-                  width: '143px',
-                  height: '126px',
+                  width: '100px',
+                  height: '90px',
                   filter: 'drop-shadow(0px 5px 100px rgba(255, 167, 38, 0.6))',
                 }}
               >
                 <Image
                   src="/stats-image.png"
                   alt="Sparko Trophy"
-                  width={143}
-                  height={126}
+                  width={100}
+                  height={90}
                   className="w-full h-full object-contain"
                   priority
                 />
               </div>
 
-              {/* Text frame — Figma: 180:5948 */}
-              {/* VERTICAL, counterAxis=MAX, itemSpacing=16 */}
-              {/* Single language only per user rule */}
-              <div className="flex flex-col" style={{ gap: '16px' }}>
+              {/* Text frame */}
+              <div className="flex flex-col" style={{ gap: '8px' }}>
                 {lang === 'ar' && (
                   <p
-                    className="font-ibm-plex text-[24px] font-bold text-white text-start"
-                    style={{ lineHeight: '31.2px' }}
+                    className="font-ibm-plex text-[18px] font-bold text-white text-start"
+                    style={{ lineHeight: '24px' }}
                   >
                     منذ 2015 ،<br />نتائج مستمرة حتى اليوم
                   </p>
                 )}
                 {lang === 'en' && (
                   <p
-                    className="font-ibm-plex text-[18px] font-bold text-start"
-                    style={{ lineHeight: '23.4px', color: '#FF5500' }}
+                    className="font-ibm-plex text-[14px] font-bold text-start"
+                    style={{ lineHeight: '18px', color: '#FF5500' }}
                   >
                     Since 2015,<br />results that continue today
                   </p>
@@ -99,28 +93,23 @@ export default function StatsSection() {
               </div>
             </div>
 
-            {/* Vertical divider — Figma: 180:5946, Line 2 */}
-            {/* stroke rgba(255,255,255,0.24), strokeWeight=1.5 */}
+            {/* Vertical divider */}
             <div className="flex-shrink-0" style={{ width: '1.5px', alignSelf: 'stretch', background: 'rgba(255, 255, 255, 0.24)' }} />
 
-            {/* Figma: 180:5917 — Stat items row */}
-            {/* HORIZONTAL, SPACE_BETWEEN, CENTER, itemSpacing=40 */}
-            {/* 4 items, each layoutGrow=1 (equal width) */}
-            <div className="flex items-center flex-1" style={{ gap: '40px' }}>
+            {/* Stat items row */}
+            <div className="flex items-center flex-1 min-w-0" style={{ gap: '24px' }}>
               {stats.map((stat, index) => (
                 <div
                   key={index}
                   className="flex flex-col items-center"
-                  style={{ flex: '1 1 0px', gap: '16px' }}
+                  style={{ flex: '1 1 0px', gap: '12px' }}
                 >
-                  {/* Icon — Figma: 44×44, stroke #FF5500 */}
-                  <div className="w-[44px] h-[44px] flex items-center justify-center flex-shrink-0">
-                    <Image src={stat.icon} alt={lang === 'ar' ? stat.arTitle : stat.enTitle} width={44} height={44} className="w-full h-full object-contain" />
+                  <div className="w-[36px] h-[36px] flex items-center justify-center flex-shrink-0">
+                    <Image src={stat.icon} alt={lang === 'ar' ? stat.arTitle : stat.enTitle} width={36} height={36} className="w-full h-full object-contain" />
                   </div>
-                  {/* Title — Figma: fontSize=24, wt=700, lh=28.8, white, CENTER */}
                   <p
-                    className="font-ibm-plex text-[24px] font-bold text-white text-center"
-                    style={{ lineHeight: '28.8px' }}
+                    className="font-ibm-plex text-[16px] font-bold text-white text-center"
+                    style={{ lineHeight: '24px' }}
                   >
                     {t(stat.arTitle, stat.enTitle)}
                   </p>

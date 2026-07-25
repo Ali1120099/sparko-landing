@@ -8,7 +8,7 @@ export default function CTASection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px]">
+    <section className="relative py-[45px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         <div
           className="rounded-[24px] overflow-hidden relative"

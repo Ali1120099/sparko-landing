@@ -37,7 +37,7 @@ export default function ProblemsFeaturesSection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px]">
+    <section className="relative py-[45px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* ========== DARK BLUE TOP PANEL ========== */}
         {/* Figma: 180:5807 — Background+Border+Shadow */}
@@ -64,34 +64,25 @@ export default function ProblemsFeaturesSection() {
             </h2>
 
             {/* 5 Problem Icons Row */}
-            {/* Figma: 180:5816 — HORIZONTAL, itemSpacing=24 */}
-            {/* Inside: Frame 1686552644 — HORIZONTAL, itemSpacing=64, fill visible=false → NO background */}
-            {/* Each Container: VERTICAL, itemSpacing=20, padding L=24 R=24 */}
-            {/* Icon: 80x80 (white on dark bg) */}
-            {/* Dividers: Line 5,4,3,2 — stroke white opacity=0.24, height ~148px */}
-            <div className="flex items-center w-full" style={{ gap: '24px' }}>
-              <div className="flex items-center justify-between w-full">
+            {/* Figma: 180:5816 — HORIZONTAL, SPACE_BETWEEN */}
+            {/* space-between auto-distributes to fit — no overflow */}
+            <div className="flex items-center w-full" style={{ justifyContent: 'space-between' }}>
                 {problemItems.map((item, index) => (
                   <div key={index} className="flex items-center">
                     {/* Vertical divider between items */}
-                    {/* Figma: stroke white opacity=0.24 (NOT 0.4) */}
                     {index > 0 && (
-                      <div className="flex-shrink-0" style={{ width: '1.5px', height: '148px', background: 'rgba(255, 255, 255, 0.24)' }} />
+                      <div className="flex-shrink-0" style={{ width: '1.5px', height: '148px', background: 'rgba(255, 255, 255, 0.24)', margin: '0 8px' }} />
                     )}
-                    {/* Container: VERTICAL, itemSpacing=20, padding L=24 R=24 */}
-                    <div className="flex flex-col items-center justify-center" style={{ gap: '20px', paddingLeft: '24px', paddingRight: '24px' }}>
-                      {/* Icon: 80x80, white color (brightness-0 invert for PNG on dark bg) */}
-                      <div className="w-[80px] h-[80px] flex items-center justify-center">
-                        <Image src={item.icon} alt={lang === 'ar' ? item.ar : item.en} width={80} height={80} className="w-full h-full object-contain brightness-0 invert" />
+                    <div className="flex flex-col items-center justify-center" style={{ gap: '16px' }}>
+                      <div className="w-[60px] h-[60px] flex items-center justify-center">
+                        <Image src={item.icon} alt={lang === 'ar' ? item.ar : item.en} width={60} height={60} className="w-full h-full object-contain brightness-0 invert" />
                       </div>
-                      {/* Text: fontSize=20, wt=600, white, lh=32 */}
-                      <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
+                      <p className="font-ibm-plex text-[16px] font-semibold text-white text-center" style={{ lineHeight: '24px' }}>
                         {lang === 'ar' ? item.ar : item.en}
                       </p>
                     </div>
                   </div>
                 ))}
-              </div>
             </div>
           </div>
         </div>
@@ -128,45 +119,34 @@ export default function ProblemsFeaturesSection() {
             {/* ===== Phone Mockup + Feature Cards ===== */}
             {/* Figma: Frame 2121453275 — HORIZONTAL, itemSpacing=24, CENTER */}
             <div className="flex w-full items-center" style={{ gap: '24px' }}>
-              {/* Phone Mockup */}
-              {/* Figma: Group 1000004725 — 283x575 */}
+              {/* Phone Mockup — smaller for mobile fit */}
               <div className="flex-shrink-0" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.15))' }}>
-                <Image src="/phone-mockup.png" alt="Sparko App" width={283} height={575} className="h-auto object-contain" style={{ width: '283px', maxHeight: '575px' }} />
+                <Image src="/phone-mockup.png" alt="Sparko App" width={200} height={400} className="h-auto object-contain" style={{ width: '200px', maxHeight: '400px' }} />
               </div>
 
               {/* Feature Cards Strip */}
-              {/* Figma: Frame 1686552644 — HORIZONTAL, itemSpacing=16 */}
-              {/* fill visible=false → NO dark background strip */}
-              {/* Cards: VERTICAL, itemSpacing=20, padding=24, cornerRadius=24 */}
-              {/* border: rgba(0,0,0,0.24) */}
-              {/* fills=[] → transparent, inherits white from parent */}
-              {/* Icons: 80x80, ORIGINAL color (NOT inverted!) */}
-              <div className="flex gap-[16px] flex-1 min-w-0">
+              {/* Cards auto-distribute with flex-1 to fit without overflow */}
+              <div className="flex gap-[12px] flex-1 min-w-0">
                 {featureItems.map((card, index) => (
                   <div
                     key={index}
                     className="flex flex-col items-center justify-center flex-1 min-w-0"
                     style={{
-                      padding: '24px',
-                      gap: '20px',
-                      borderRadius: '24px',
+                      padding: '16px',
+                      gap: '16px',
+                      borderRadius: '18px',
                       border: '1px solid rgba(0, 0, 0, 0.24)',
-                      /* NO background fill — inherits white from parent */
                     }}
                   >
-                    {/* Icon: 80x80, ORIGINAL color (NOT brightness-0 invert!) */}
-                    <div className="w-[80px] h-[80px] flex items-center justify-center">
-                      <Image src={card.icon} alt={lang === 'ar' ? card.ar : card.en} width={80} height={80} className="w-full h-full object-contain" />
+                    <div className="w-[60px] h-[60px] flex items-center justify-center">
+                      <Image src={card.icon} alt={lang === 'ar' ? card.ar : card.en} width={60} height={60} className="w-full h-full object-contain" />
                     </div>
-                    {/* Text: SINGLE language display */}
-                    {/* AR: fontSize=20, wt=600, #2B2D2F, lh=32 */}
-                    {/* EN: fontSize=18, wt=600, #2B2D2F, lh=32 */}
                     <p
                       className="font-ibm-plex text-[#2B2D2F] text-center"
                       style={{
-                        fontSize: lang === 'ar' ? '20px' : '18px',
+                        fontSize: lang === 'ar' ? '16px' : '14px',
                         fontWeight: 600,
-                        lineHeight: '32px',
+                        lineHeight: '24px',
                       }}
                     >
                       {lang === 'ar' ? card.ar : card.en}
