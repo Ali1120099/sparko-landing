@@ -22,11 +22,11 @@ export default function CTASection() {
             {/* Pill/Badge */}
             <div className="inline-flex items-center" style={{ gap: '8px', padding: '6px 16px', background: 'rgba(255, 255, 255, 0.10)', borderRadius: '50px', border: '0.8px solid rgba(255, 255, 255, 0.6)' }}>
               <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
-                {t('منظومة', 'Ecosystem')}
+                {lang === 'ar' ? <>منظومة</> : <>Ecosystem</>}
               </span>
               <Image src="/logo.png" alt="Sparko." width={51} height={24} className="h-[24px] w-auto" />
               <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
-                {t('المتكاملة', 'Integrated')}
+                {lang === 'ar' ? <>المتكاملة</> : <>Integrated</>}
               </span>
             </div>
 
@@ -55,7 +55,7 @@ export default function CTASection() {
                 boxShadow: '0px 4px 24px 12px rgba(255, 85, 0, 0.24)',
               }}
             >
-              <span>{t('ابدأ رحلتك الآن', 'Start your journey now')}</span>
+              <span>{lang === 'ar' ? <>ابدأ رحلتك الآن<br/><span className="text-[14px]">Start your journey now</span></> : <>Start your journey now<br/><span className="text-[14px]">ابدأ رحلتك الآن</span></>}</span>
             </a>
           </div>
         </div>

@@ -53,10 +53,10 @@ export default function WatchSection() {
             {/* Left Column (RTL) / Second column (LTR) — "من تجربة محلية" */}
             <div className="flex flex-col items-center justify-center py-[48px] ps-[56px]">
               <h3 className="font-ibm-plex text-[32px] font-semibold text-center text-white" style={{ lineHeight: '48px' }}>
-                {t('من تجربة محلية … إلى أثر عالمي', 'From a local experience… to a global impact')}
+                {lang === 'ar' ? <>من تجربة محلية … إلى أثر عالمي<br/><span className="text-[20px] font-normal">What started here… reached the world</span></> : <>From a local experience… to a global impact<br/><span className="text-[20px] font-normal">من تجربة محلية … إلى أثر عالمي</span></>}
               </h3>
               <p className="text-white font-ibm-plex text-[20px] font-normal mt-[6px]">
-                {t('ما بدأ هنا… وصل العالم', 'What started here… reached the world')}
+                {lang === 'ar' ? <>بثقة عملائنا في رؤيتنا ، فعلناها بفخر .<br/>With our clients' confidence in our vision, we proudly made it happen</> : <>With our clients' confidence in our vision, we proudly made it happen<br/>بثقة عملائنا في رؤيتنا ، فعلناها بفخر .</>}
               </p>
               {/* Play button — opens Modal 2 */}
               <div className="mt-[48px] flex flex-col items-center gap-[12px]">

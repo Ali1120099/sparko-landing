@@ -50,7 +50,7 @@ export default function HeroSection() {
                 className="font-ibm-plex flex items-center justify-center gap-[8px] px-[16px] py-[6px] rounded-full text-[#2B2D2F] hover:bg-[#C8C8C8] transition-colors"
                 style={{ background: 'rgba(175,175,175,0.1)', fontSize: '12.8px', fontWeight: 500, border: '0.8px solid rgba(126,126,126,0.2)' }}
               >
-                {t('منظومة', 'Ecosystem')} <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> {t('المتكاملة', 'Integrated')}
+                {lang === 'ar' ? <>منظومة <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> المتكاملة</> : <>Ecosystem <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> Integrated</>}
               </button>
             </div>
             {/* Logo — SECOND child = inline-END side */}
@@ -141,7 +141,7 @@ export default function HeroSection() {
                 className="inline-flex items-center justify-center gap-[8px] px-[24px] py-[8px] text-white rounded-[40px] font-ibm-plex font-medium hover:bg-[#E64D00] transition-all duration-300"
                 style={{ fontSize: '20px', fontWeight: 500, lineHeight: '24px', background: '#FF5500', border: '1.6px solid #FF5500' }}
               >
-                <span>{t('ابدأ رحلتك الآن', 'Start your journey now')}</span>
+                <span>{lang === 'ar' ? <>ابدأ رحلتك الآن<br/><span className="text-[14px]">Start your journey now</span></> : <>Start your journey now<br/><span className="text-[14px]">ابدأ رحلتك الآن</span></>}</span>
               </a>
 
               {/* App Store / Google Play buttons */}
