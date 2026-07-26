@@ -45,10 +45,10 @@ export default function HeroSection() {
                 </svg>
                 <span className="text-[22px]">{lang === 'ar' ? '🇸🇦' : '🇬🇧'}</span>
               </button>
-              {/* Ecosystem Badge — Figma order: Ecosystem second (at far edge) */}
+              {/* Ecosystem Badge — Figma: fills rgba(175,175,175,0.2), strokes rgba(126,126,126,0.2) */}
               <button
                 className="font-ibm-plex flex items-center justify-center gap-[8px] px-[16px] py-[6px] rounded-full text-[#2B2D2F] hover:bg-[#C8C8C8] transition-colors"
-                style={{ background: 'rgba(175,175,175,0.1)', fontSize: '12.8px', fontWeight: 500, border: '0.8px solid rgba(126,126,126,0.2)' }}
+                style={{ background: 'rgba(175,175,175,0.2)', fontSize: '12.8px', fontWeight: 500, border: '0.8px solid rgba(126,126,126,0.2)' }}
               >
                 {lang === 'ar' ? <>منظومة <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> المتكاملة</> : <>Ecosystem <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> Integrated</>}
               </button>
@@ -133,15 +133,16 @@ export default function HeroSection() {
 
               {/* CTA Button */}
               {/* Figma: Link (316:11778) — HORIZONTAL, center-center, spacing=8 */}
-              {/* pad=24/24/8/8, fill=#FF5500, cornerRadius=40, NO effects */}
-              {/* Text: "ابدأ رحلتك الآن Start your journey now" fontSize=20, wt=500, white, lh=24 */}
+              {/* pad=24/24/8/8, fill=#FF5500, cornerRadius=40, strokeWeight=1.6 */}
+              {/* Text: "ابدأ رحلتك الآن\r\nStart your journey now" fontSize=20, wt=500, white, lh=24, textAlign=CENTER */}
+              {/* NO overrides — both lines same fontSize=20. Bilingual: shows both languages simultaneously */}
               {/* NO arrow icon in Figma — just text */}
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-[8px] px-[24px] py-[8px] text-white rounded-[40px] font-ibm-plex font-medium hover:bg-[#E64D00] transition-all duration-300"
+                className="inline-flex items-center justify-center px-[24px] py-[8px] text-white rounded-[40px] font-ibm-plex font-medium hover:bg-[#E64D00] transition-all duration-300"
                 style={{ fontSize: '20px', fontWeight: 500, lineHeight: '24px', background: '#FF5500', border: '1.6px solid #FF5500' }}
               >
-                <span>{lang === 'ar' ? <>ابدأ رحلتك الآن<br/><span className="text-[14px]">Start your journey now</span></> : <>Start your journey now<br/><span className="text-[14px]">ابدأ رحلتك الآن</span></>}</span>
+                <span className="text-center">{lang === 'ar' ? <>ابدأ رحلتك الآن<br/>Start your journey now</> : <>Start your journey now<br/>ابدأ رحلتك الآن</>}</span>
               </a>
 
               {/* App Store / Google Play buttons */}
@@ -228,12 +229,13 @@ export default function HeroSection() {
                     {t('تجربة مختلفة تعتبر نقطة تحول في مساري المهني', 'A different experience that was a turning point in my career')}
                   </p>
 
-                  {/* Author */}
-                  {/* Figma: fontSize=16, wt=400, white, lh=24 */}
-                  <p className="font-ibm-plex text-white font-normal text-start"
-                    style={{ fontSize: '16px', lineHeight: '24px', marginTop: '12px' }}
+                  {/* Author — Figma: name=override 6 (SemiBold 600, 16px), date=override 5 (14px Regular) */}
+                  {/* textAlign=LEFT in Figma; text-start adapts to RTL direction */}
+                  <p className="font-ibm-plex text-white text-start"
+                    style={{ lineHeight: '24px', marginTop: '12px' }}
                   >
-                    {t('ماجد بقشان', 'Majed Baqshan')}<br />{t('منذ 2015', 'Since 2015')}
+                    <span style={{ fontSize: '16px', fontWeight: 600 }}>{t('ماجد بقشان', 'Majed Baqshan')}</span><br />
+                    <span style={{ fontSize: '14px', fontWeight: 400 }}>{t('منذ 2015', 'Since 2015')}</span>
                   </p>
                 </div>
               </div>
