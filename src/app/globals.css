@@ -15,9 +15,21 @@
   --font-family-cairo: var(--font-cairo);
 }
 
+/* ── Font utility overrides (Tailwind v4 can't resolve CSS var chains for font-family) ── */
+.font-ibm-plex {
+  font-family: var(--font-ibm-plex), "IBM Plex Sans Arabic", sans-serif;
+}
+.font-tajawal {
+  font-family: var(--font-tajawal), "Tajawal", sans-serif;
+}
+.font-cairo {
+  font-family: var(--font-cairo), "Cairo", sans-serif;
+}
+
 body {
   background: radial-gradient(circle at center, #2B4373 0%, #05122D 100%);
   color: var(--foreground);
+  font-family: var(--font-ibm-plex), "IBM Plex Sans Arabic", sans-serif;
   overflow-x: hidden;
 }
 
