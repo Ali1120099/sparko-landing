@@ -108,7 +108,7 @@ export default function StatsSection() {
                     <Image src={stat.icon} alt={lang === 'ar' ? stat.arTitle : stat.enTitle} width={36} height={36} className="w-full h-full object-contain" />
                   </div>
                   <p
-                    className="font-ibm-plex text-[16px] font-bold text-white text-center"
+                    className="font-ibm-plex text-[16px] font-semibold text-white text-center"
                     style={{ lineHeight: '24px' }}
                   >
                     {t(stat.arTitle, stat.enTitle)}

@@ -72,7 +72,7 @@ export default function ProblemsFeaturesSection() {
                       <div className="w-[60px] h-[60px] flex items-center justify-center">
                         <Image src={item.icon} alt={lang === 'ar' ? item.ar : item.en} width={60} height={60} className="w-full h-full object-contain brightness-0 invert" />
                       </div>
-                      <p className="font-ibm-plex text-[16px] font-semibold text-white text-center" style={{ lineHeight: '24px' }}>
+                      <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
                         {lang === 'ar' ? item.ar : item.en}
                       </p>
                     </div>
@@ -139,9 +139,9 @@ export default function ProblemsFeaturesSection() {
                     <p
                       className="font-ibm-plex text-[#2B2D2F] text-center"
                       style={{
-                        fontSize: lang === 'ar' ? '16px' : '14px',
+                        fontSize: lang === 'ar' ? '20px' : '18px',
                         fontWeight: 600,
-                        lineHeight: '24px',
+                        lineHeight: '32px',
                       }}
                     >
                       {lang === 'ar' ? card.ar : card.en}

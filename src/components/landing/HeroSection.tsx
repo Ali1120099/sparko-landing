@@ -223,7 +223,7 @@ export default function HeroSection() {
                   {/* Figma: fontSize=23.2, wt=600, white, lh=44, textAlign=RIGHT */}
                   {/* Inner frame spacing≈10 between quote text blocks */}
                   <p className="font-ibm-plex text-white font-semibold text-start"
-                    style={{ fontSize: '23px', lineHeight: '44px', marginTop: '-8px' }}
+                    style={{ fontSize: '23.2px', lineHeight: '44px', marginTop: '-8px' }}
                   >
                     {t('تجربة مختلفة تعتبر نقطة تحول في مساري المهني', 'A different experience that was a turning point in my career')}
                   </p>

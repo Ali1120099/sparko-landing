@@ -160,7 +160,7 @@ export default function TestimonialsSection() {
                     </button>
                     {/* Text label */}
                     {/* Figma: fontSize=20, wt=600, white, lh=32, CENTER */}
-                    <p className="font-ibm-plex text-[16px] font-semibold text-white text-center" style={{ lineHeight: '24px' }}>
+                    <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
                       {lang === 'ar' ? item.ar : item.en}
                     </p>
                   </div>
