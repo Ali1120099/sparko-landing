@@ -404,55 +404,69 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                 {t(slide.headingAr, slide.headingEn)}
               </h2>
 
-              {/* Content items — flex-1 with overflow hidden */}
-              <div className="flex flex-col items-center w-full flex-1 min-h-0 overflow-hidden" style={{ gap: '12px' }}>
-                {slide.content.map((item, idx) => {
-                  if (item.type === 'image' || item.type === 'badge-overlay') {
-                    return (
-                      <div key={idx} className="w-full rounded-[12px] overflow-hidden shrink-0" style={{ maxHeight: '45%' }}>
-                        <PreloadedImage
-                          src={item.src || ''}
-                          alt={item.alt || ''}
-                          width={item.width || 635}
-                          height={item.height || 400}
-                          label={item.alt || ''}
-                          fitMode="contain"
-                        />
-                      </div>
-                    );
-                  }
+              {/* Content items — proportional flex so ALL images fit in viewport */}
+              {/* Images share remaining space proportionally by their original heights */}
+              {(() => {
+                // Sum of all image heights to calculate proportional flex
+                const totalImgH = slide.content
+                  .filter(c => c.type === 'image' || c.type === 'badge-overlay')
+                  .reduce((s, c) => s + (c.height || 400), 0);
 
-                  if (item.type === 'text') {
-                    return (
-                      <p
-                        key={idx}
-                        className="font-ibm-plex font-bold text-center whitespace-pre-line shrink-0"
-                        style={{ fontSize: '24px', lineHeight: '34px', color: '#FF5500' }}
-                      >
-                        {t(item.textAr || '', item.textEn || '')}
-                      </p>
-                    );
-                  }
+                return (
+                  <div className="flex flex-col items-center w-full flex-1 min-h-0" style={{ gap: '8px' }}>
+                    {slide.content.map((item, idx) => {
+                      if (item.type === 'image' || item.type === 'badge-overlay') {
+                        const imgH = item.height || 400;
+                        const flexRatio = totalImgH > 0 ? imgH / totalImgH : 1;
+                        return (
+                          <div key={idx} className="w-full rounded-[12px] overflow-hidden min-h-0"
+                            style={{ flex: `${flexRatio} 1 0%` }}
+                          >
+                            <PreloadedImage
+                              src={item.src || ''}
+                              alt={item.alt || ''}
+                              width={item.width || 635}
+                              height={imgH}
+                              label={item.alt || ''}
+                              fitMode="contain"
+                            />
+                          </div>
+                        );
+                      }
 
-                  if (item.type === 'badge-green') {
-                    return (
-                      <div
-                        key={idx}
-                        className="flex items-center justify-center rounded-[12px] font-ibm-plex font-bold shrink-0"
-                        style={{
-                          background: '#00D084', color: '#FFFFFF',
-                          fontSize: '20px', fontWeight: 700, lineHeight: '30px',
-                          width: '140px', height: '60px',
-                        }}
-                      >
-                        {t(item.badgeLabel || '', item.badgeLabel || '2015 Report')}
-                      </div>
-                    );
-                  }
+                      if (item.type === 'text') {
+                        return (
+                          <p
+                            key={idx}
+                            className="font-ibm-plex font-bold text-center whitespace-pre-line shrink-0"
+                            style={{ fontSize: '22px', lineHeight: '30px', color: '#FF5500' }}
+                          >
+                            {t(item.textAr || '', item.textEn || '')}
+                          </p>
+                        );
+                      }
 
-                  return null;
-                })}
-              </div>
+                      if (item.type === 'badge-green') {
+                        return (
+                          <div
+                            key={idx}
+                            className="flex items-center justify-center rounded-[12px] font-ibm-plex font-bold shrink-0"
+                            style={{
+                              background: '#00D084', color: '#FFFFFF',
+                              fontSize: '18px', fontWeight: 700, lineHeight: '26px',
+                              width: '120px', height: '48px',
+                            }}
+                          >
+                            {t(item.badgeLabel || '', item.badgeLabel || '2015 Report')}
+                          </div>
+                        );
+                      }
+
+                      return null;
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           </div>
 
@@ -533,15 +547,13 @@ function PreloadedImage({ src, alt, width, height, label, fitMode }: {
   if (imgError || !src) {
     return (
       <div
-        className="flex items-center justify-center rounded-[12px]"
+        className="flex items-center justify-center rounded-[12px] h-full w-full"
         style={{
-          width: '100%', aspectRatio: `${width}/${height}`,
           background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
           color: 'rgba(255, 255, 255, 0.5)', fontSize: '14px',
           fontFamily: 'IBM Plex Sans Arabic, sans-serif',
           border: '2px dashed rgba(255, 85, 0, 0.4)',
           borderRadius: '12px', textAlign: 'center', padding: '16px',
-          maxHeight: '100%',
         }}
       >
         <span style={{ color: 'rgba(255, 85, 0, 0.7)', fontWeight: 600 }}>{label}</span>
@@ -553,21 +565,18 @@ function PreloadedImage({ src, alt, width, height, label, fitMode }: {
     return (
       <img
         src={src} alt={alt} loading="eager" decoding="sync"
-        className="w-full h-auto"
-        style={{ display: 'block', maxHeight: '100%', objectFit }}
+        style={{ display: 'block', width: '100%', height: '100%', objectFit }}
         onError={() => setImgError(true)}
       />
     );
   }
 
-  // Loading placeholder
+  // Loading placeholder — fills container height (no fixed aspectRatio)
   return (
     <div
-      className="relative rounded-[12px] overflow-hidden"
+      className="relative rounded-[12px] overflow-hidden h-full w-full"
       style={{
-        width: '100%', aspectRatio: `${width}/${height}`,
         background: 'linear-gradient(135deg, #273C65 0%, #182B51 50%, #0f1d3a 100%)',
-        maxHeight: '100%',
       }}
     >
       <img
@@ -578,7 +587,7 @@ function PreloadedImage({ src, alt, width, height, label, fitMode }: {
           position: 'absolute', top: 0, left: 0,
           width: '100%', height: '100%', objectFit,
           opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.15s ease',
-          display: 'block', maxHeight: '100%',
+          display: 'block',
         }}
       />
       {!imgLoaded && (
