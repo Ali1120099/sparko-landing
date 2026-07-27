@@ -45,18 +45,22 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
         }}
       >
-        {/* Close button */}
+        {/* Close button — Figma story style: 80×80, black bg, orange border, blue shadow */}
         <button
           onClick={onClose}
-          className="absolute top-[12px] z-10 w-[36px] h-[36px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+          className="absolute z-10 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
           style={{
+            top: '12px',
             left: isRTL ? '8px' : 'auto',
             right: isRTL ? 'auto' : '8px',
+            width: '80px', height: '80px', borderRadius: '50%',
+            background: '#000000', border: '3px solid rgba(255, 85, 0, 0.8)',
+            boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
           }}
           aria-label={t('إغلاق', 'Close')}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
-            <path d="M4 4L12 12M12 4L4 12" />
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 8L22 22M22 8L8 22" />
           </svg>
         </button>
 

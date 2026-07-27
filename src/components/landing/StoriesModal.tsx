@@ -313,29 +313,29 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           overflow: 'hidden',
         }}
       >
-        {/* ─── Progress Bars (fixed, doesn't scroll) ─── */}
+        {/* ─── Progress Bars (fixed, doesn't scroll) — Figma: header bar 80px height, counter 24px wt700, progress 8px height ─── */}
         <div
           className="flex items-center w-full shrink-0"
           style={{
             justifyContent: 'space-between',
             alignItems: 'center',
-            height: '40px',
+            height: '80px',
             marginBottom: '8px',
           }}
         >
           <span
-            className="font-ibm-plex font-bold text-white"
-            style={{ fontSize: '16px', lineHeight: '16px' }}
+            className="font-ibm-plex text-white"
+            style={{ fontSize: '24px', lineHeight: '24px', fontWeight: 700 }}
           >
             {currentSlide + 1} / {TOTAL_SLIDES}
           </span>
 
-          <div className="flex items-center flex-1 mx-[12px]" style={{ gap: '4px' }}>
+          <div className="flex items-center flex-1 mx-[24px]" style={{ gap: '8px' }}>
             {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
               <div
                 key={i}
                 className="relative overflow-hidden"
-                style={{ flex: 1, height: '5px', borderRadius: '3px', background: 'rgba(255, 255, 255, 0.3)' }}
+                style={{ flex: 1, height: '8px', borderRadius: '4px', background: 'rgba(255, 255, 255, 0.3)' }}
               >
                 <div
                   style={{
@@ -351,18 +351,19 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             ))}
           </div>
 
-          {/* Close button */}
+          {/* Close button — Figma: 80×80 circle, black bg, orange border 3px, blue shadow */}
           <button
             onClick={(e) => { e.stopPropagation(); onClose(); }}
             className="flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shrink-0"
             style={{
-              width: '36px', height: '36px', borderRadius: '50%',
+              width: '80px', height: '80px', borderRadius: '50%',
               background: '#000000', border: '3px solid rgba(255, 85, 0, 0.8)',
               boxShadow: '0px 4px 4px rgba(1, 7, 255, 0.24)',
             }}
           >
-            <svg width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
-              <path d="M7 7L21 21M21 7L7 21" />
+            {/* Close/X icon — matching Figma close button image */}
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 8L22 22M22 8L8 22" />
             </svg>
           </button>
         </div>
@@ -398,8 +399,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             <div className="flex flex-col items-center w-full h-full" style={{ gap: '16px', maxWidth: '635px' }}>
               {/* Heading */}
               <h2
-                className="font-ibm-plex font-bold text-center whitespace-pre-line shrink-0"
-                style={{ fontSize: '28px', lineHeight: '36px', color: '#FF5500' }}
+                className="font-ibm-plex text-center whitespace-pre-line shrink-0"
+                style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500', fontWeight: 700 }}
               >
                 {t(slide.headingAr, slide.headingEn)}
               </h2>
@@ -438,8 +439,8 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                         return (
                           <p
                             key={idx}
-                            className="font-ibm-plex font-bold text-center whitespace-pre-line shrink-0"
-                            style={{ fontSize: '22px', lineHeight: '30px', color: '#FF5500' }}
+                            className="font-ibm-plex text-center whitespace-pre-line shrink-0"
+                            style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500', fontWeight: 700 }}
                           >
                             {t(item.textAr || '', item.textEn || '')}
                           </p>
@@ -450,10 +451,10 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                         return (
                           <div
                             key={idx}
-                            className="flex items-center justify-center rounded-[12px] font-ibm-plex font-bold shrink-0"
+                            className="flex items-center justify-center rounded-[12px] font-ibm-plex shrink-0"
                             style={{
                               background: '#00D084', color: '#FFFFFF',
-                              fontSize: '18px', fontWeight: 700, lineHeight: '26px',
+                              fontSize: '32px', fontWeight: 700, lineHeight: '48px',
                               width: '120px', height: '48px',
                             }}
                           >
