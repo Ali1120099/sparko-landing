@@ -56,12 +56,18 @@ export default function ProblemsFeaturesSection() {
         >
           {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center justify-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading — NOT bilingual per Figma */}
-            {/* Figma TEXT: fontSize=40, wt=700, white — Arabic-only text node */}
-            {/* Should toggle between Arabic and English, NOT show both simultaneously */}
-            <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
-              {t('أغلب التجارب تمر بدون أثر', 'Most training experiences pass without impact')}
-            </h2>
+            {/* BILINGUAL: PRIMARY (page language) + SECONDARY (other language) */}
+            {/* Figma: AR node 180:5814 + EN node 180:5815 — both visible simultaneously */}
+            {/* PRIMARY: fontSize=40, wt=700, white */}
+            {/* SECONDARY: fontSize=24, wt=400, white */}
+            <div className="flex flex-col items-center" style={{ gap: '8px' }}>
+              <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
+                {lang === 'ar' ? 'أغلب التجارب تمر بدون أثر' : 'Most training experiences pass without impact'}
+              </h2>
+              <p className="font-ibm-plex text-[24px] font-normal text-white text-center" style={{ lineHeight: '28px' }}>
+                {lang === 'ar' ? 'Most training experiences pass without impact' : 'أغلب التجارب تمر بدون أثر'}
+              </p>
+            </div>
 
             {/* 5 Problem Icons Row */}
             {/* Figma: 180:5816 — HORIZONTAL, SPACE_BETWEEN */}
@@ -100,12 +106,18 @@ export default function ProblemsFeaturesSection() {
         >
           {/* Figma: Container — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading — NOT bilingual per Figma */}
-            {/* Figma TEXT: fontSize=40, wt=700, #FF5500 — Arabic-only text node */}
-            {/* Should toggle between Arabic and English, NOT show both simultaneously */}
-            <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
-              {t('هنا كل شيء محسوب', 'Here, everything is calculated')}
-            </h2>
+            {/* BILINGUAL: PRIMARY (page language) + SECONDARY (other language) */}
+            {/* Figma: AR node 261:1740 + EN node 261:1741 — both visible simultaneously */}
+            {/* PRIMARY: fontSize=40, wt=700, #FF5500 */}
+            {/* SECONDARY: fontSize=24, wt=400, #2B2D2F */}
+            <div className="flex flex-col items-center" style={{ gap: '8px' }}>
+              <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
+                {lang === 'ar' ? 'هنا كل شيء محسوب' : 'Here, everything is calculated'}
+              </h2>
+              <p className="font-ibm-plex text-[24px] font-normal text-[#2B2D2F] text-center" style={{ lineHeight: '28px' }}>
+                {lang === 'ar' ? 'Here, everything is calculated' : 'هنا كل شيء محسوب'}
+              </p>
+            </div>
 
             {/* Green statement: "كل خطوة لها هدف ... وكل تجربة لها نتيجة" */}
             {/* Figma: fontSize=36, wt=700, #00D084, lh=48 */}

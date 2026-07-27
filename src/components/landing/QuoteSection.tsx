@@ -51,29 +51,45 @@ export default function QuoteSection() {
             }}
           />
 
-          {/* Figma: 334:196 — Container (HORIZONTAL, SPACE_BETWEEN) */}
-          {/* Figma: 334:197 — Frame 2121453283 (VERTICAL, CENTER-CENTER, itemSpacing=24) */}
-          {/* NOT bilingual per Figma — Arabic-only text nodes, no English counterparts */}
-          {/* Should toggle between Arabic and English, NOT show both simultaneously */}
+          {/* BILINGUAL: PRIMARY (page language) + SECONDARY (other language) */}
+          {/* Figma: AR node 334:198 + EN node 334:200 — both visible simultaneously */}
           {/* z-10 so vignette overlay doesn't darken text */}
           <div className="relative z-10 flex flex-col items-center text-center" style={{ gap: '24px' }}>
-            {/* Line 1 — TOGGLE (not bilingual) */}
-            {/* Figma TEXT: fontSize=36, wt=500, white */}
-            <p
-              className="font-ibm-plex text-[36px] font-medium text-white"
-              style={{ lineHeight: '48px', textAlign: 'center' }}
-            >
-              {t('إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !', "If you're looking for training, this isn't a training place…!")}
-            </p>
+            {/* Line 1 — BILINGUAL */}
+            {/* PRIMARY: fontSize=36, wt=500, white */}
+            {/* SECONDARY: fontSize=20, wt=400, white */}
+            <div className="flex flex-col items-center" style={{ gap: '8px' }}>
+              <p
+                className="font-ibm-plex text-[36px] font-medium text-white"
+                style={{ lineHeight: '48px', textAlign: 'center' }}
+              >
+                {lang === 'ar' ? 'إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !' : "If you're looking for training, this isn't a training place…!"}
+              </p>
+              <p
+                className="font-ibm-plex text-[20px] font-normal text-white"
+                style={{ lineHeight: '24px', textAlign: 'center' }}
+              >
+                {lang === 'ar' ? "If you're looking for training, this isn't a training place…!" : 'إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !'}
+              </p>
+            </div>
 
-            {/* Line 2 — TOGGLE (not bilingual) */}
-            {/* Figma TEXT: fontSize=56, wt=700, #FF5500 */}
-            <p
-              className="font-ibm-plex text-[56px] font-bold"
-              style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
-            >
-              {t('هذا مكان " يصنع نتيجتك "', 'This is a place that " makes your result "')}
-            </p>
+            {/* Line 2 — BILINGUAL */}
+            {/* PRIMARY: fontSize=56, wt=700, #FF5500 */}
+            {/* SECONDARY: fontSize=20, wt=400, white */}
+            <div className="flex flex-col items-center" style={{ gap: '8px' }}>
+              <p
+                className="font-ibm-plex text-[56px] font-bold"
+                style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
+              >
+                {lang === 'ar' ? 'هذا مكان " يصنع نتيجتك "' : 'This is a place that " makes your result "'}
+              </p>
+              <p
+                className="font-ibm-plex text-[20px] font-normal text-white"
+                style={{ lineHeight: '24px', textAlign: 'center' }}
+              >
+                {lang === 'ar' ? 'This is a place that " makes your result "' : 'هذا مكان " يصنع نتيجتك "'}
+              </p>
+            </div>
           </div>
         </div>
       </div>
