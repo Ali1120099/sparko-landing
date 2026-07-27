@@ -83,11 +83,12 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
             gap: '44px',
           }}
         >
-          {/* Heading — fontSize=40, wt=700, lh=58px, color=#FF5500 */}
+          {/* Heading — Figma: fontSize=40, wt=700, lh=58px, color=#FF5500 (same in both RTL and LTR) */}
           <h2
-            className="font-ibm-plex font-bold text-center"
+            className="font-ibm-plex text-center"
             style={{
-              fontSize: isRTL ? '40px' : '32px',
+              fontSize: '40px',
+              fontWeight: 700,
               lineHeight: '58px',
               color: '#FF5500',
             }}

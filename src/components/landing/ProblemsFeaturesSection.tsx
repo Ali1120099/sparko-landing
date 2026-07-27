@@ -64,7 +64,7 @@ export default function ProblemsFeaturesSection() {
               <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
                 {lang === 'ar' ? 'أغلب التجارب تمر بدون أثر' : 'Most training experiences pass without impact'}
               </h2>
-              <p className="font-ibm-plex text-[24px] font-normal text-white text-center" style={{ lineHeight: '28px' }}>
+              <p className="font-ibm-plex text-[24px] font-normal text-white text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
                 {lang === 'ar' ? 'Most training experiences pass without impact' : 'أغلب التجارب تمر بدون أثر'}
               </p>
             </div>
@@ -114,7 +114,7 @@ export default function ProblemsFeaturesSection() {
               <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
                 {lang === 'ar' ? 'هنا كل شيء محسوب' : 'Here, everything is calculated'}
               </h2>
-              <p className="font-ibm-plex text-[24px] font-normal text-[#2B2D2F] text-center" style={{ lineHeight: '28px' }}>
+              <p className="font-ibm-plex text-[24px] font-normal text-[#2B2D2F] text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
                 {lang === 'ar' ? 'Here, everything is calculated' : 'هنا كل شيء محسوب'}
               </p>
             </div>
