@@ -53,40 +53,28 @@ export default function QuoteSection() {
 
           {/* Figma: 334:196 — Container (HORIZONTAL, SPACE_BETWEEN) */}
           {/* Figma: 334:197 — Frame 2121453283 (VERTICAL, CENTER-CENTER, itemSpacing=24) */}
-          {/* 3 text nodes stacked vertically with 24px gap */}
+          {/* BILINGUAL per PDF: both Arabic and English shown simultaneously */}
           {/* z-10 so vignette overlay doesn't darken text */}
           <div className="relative z-10 flex flex-col items-center text-center" style={{ gap: '24px' }}>
-            {/* Line 1 — Figma: 334:198 */}
-            {/* "إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !" */}
-            {/* fontSize=36, fontWeight=500 (Medium), lh=48, white, CENTER */}
+            {/* Line 1 — BILINGUAL */}
+            {/* PRIMARY: 36px Medium white | SECONDARY: 20px Regular white */}
+            {/* Arabic mode: Arabic PRIMARY + English SECONDARY */}
+            {/* English mode: English PRIMARY + Arabic SECONDARY */}
             <p
               className="font-ibm-plex text-[36px] font-medium text-white"
               style={{ lineHeight: '48px', textAlign: 'center' }}
             >
-              {t('إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !', 'If you\'re looking for training, this isn\'t a training place…!')}
+              {lang === 'ar' ? <>إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !<br/><span className="text-[20px] font-normal" style={{ letterSpacing: '0.16px' }}>If you're looking for training, this isn't a training place…!</span></> : <>If you're looking for training, this isn't a training place…!<br/><span className="text-[20px] font-normal" style={{ letterSpacing: '0.16px' }}>إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !</span></>}
             </p>
 
-            {/* Line 2 — Figma: 334:199 */}
-            {/* "هذا مكان \" يصنع نتيجتك \"" */}
-            {/* fontSize=56, fontWeight=700 (Bold), lh=80, #FF5500 (orange), CENTER */}
+            {/* Line 2 — BILINGUAL */}
+            {/* PRIMARY: 56px Bold #FF5500 | SECONDARY: 20px Regular white */}
             <p
               className="font-ibm-plex text-[56px] font-bold"
               style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
             >
-              {t('هذا مكان " يصنع نتيجتك "', 'This is a place that " makes your result "')}
+              {lang === 'ar' ? <>هذا مكان " يصنع نتيجتك "<br/><span className="text-[20px] font-normal text-white" style={{ letterSpacing: '0.16px' }}>This is a place that " makes your result "</span></> : <>This is a place that " makes your result "<br/><span className="text-[20px] font-normal text-white" style={{ letterSpacing: '0.16px' }}>هذا مكان " يصنع نتيجتك "</span></>}
             </p>
-
-            {/* Line 3 — English version text */}
-            {/* Figma: 334:200 — fontSize=20, wt=400, white, lh=28, ls=0.16 */}
-            {/* Only shown in English mode */}
-            {lang === 'en' && (
-              <p
-                className="font-ibm-plex text-[20px] font-normal text-white"
-                style={{ lineHeight: '28px', letterSpacing: '0.16px', textAlign: 'center' }}
-              >
-                If you're looking for training, this isn't a training place…! This is a place
-              </p>
-            )}
           </div>
         </div>
       </div>

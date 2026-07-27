@@ -72,24 +72,22 @@ export default function StatsSection() {
                 />
               </div>
 
-              {/* Text frame */}
-              <div className="flex flex-col" style={{ gap: '8px' }}>
-                {lang === 'ar' && (
-                  <p
-                    className="font-ibm-plex text-[18px] font-bold text-white text-start"
-                    style={{ lineHeight: '24px' }}
-                  >
-                    منذ 2015 ،<br />نتائج مستمرة حتى اليوم
-                  </p>
-                )}
-                {lang === 'en' && (
-                  <p
-                    className="font-ibm-plex text-[14px] font-bold text-start"
-                    style={{ lineHeight: '18px', color: '#FF5500' }}
-                  >
-                    Since 2015,<br />results that continue today
-                  </p>
-                )}
+              {/* Text frame — BILINGUAL per PDF */}
+              {/* PDF: Arabic PRIMARY (18px white) + English SECONDARY (14px) */}
+              {/* Both languages shown simultaneously, swap on toggle */}
+              <div className="flex flex-col" style={{ gap: '4px' }}>
+                <p
+                  className="font-ibm-plex text-[18px] font-bold text-white text-start"
+                  style={{ lineHeight: '24px' }}
+                >
+                  {lang === 'ar' ? <>منذ 2015 ،<br/>نتائج مستمرة حتى اليوم</> : <>Since 2015,<br/>results that continue today</>}
+                </p>
+                <p
+                  className="font-ibm-plex text-[14px] font-bold text-start"
+                  style={{ lineHeight: '18px', color: lang === 'ar' ? '#FF5500' : '#00D084' }}
+                >
+                  {lang === 'ar' ? <>Since 2015,<br/>results that continue today</> : <>منذ 2015 ،<br/>نتائج مستمرة حتى اليوم</>}
+                </p>
               </div>
             </div>
 
@@ -107,11 +105,12 @@ export default function StatsSection() {
                   <div className="w-[36px] h-[36px] flex items-center justify-center flex-shrink-0">
                     <Image src={stat.icon} alt={lang === 'ar' ? stat.arTitle : stat.enTitle} width={36} height={36} className="w-full h-full object-contain" />
                   </div>
+                  {/* Bilingual stat title: PRIMARY + SECONDARY */}
                   <p
                     className="font-ibm-plex text-[16px] font-semibold text-white text-center"
                     style={{ lineHeight: '24px' }}
                   >
-                    {t(stat.arTitle, stat.enTitle)}
+                    {lang === 'ar' ? <><span>{stat.arTitle}</span><br/><span className="text-[14px] font-normal">{stat.enTitle}</span></> : <><span>{stat.enTitle}</span><br/><span className="text-[14px] font-normal">{stat.arTitle}</span></>}
                   </p>
                 </div>
               ))}

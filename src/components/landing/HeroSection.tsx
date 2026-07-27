@@ -229,13 +229,16 @@ export default function HeroSection() {
                     {t('تجربة مختلفة تعتبر نقطة تحول في مساري المهني', 'A different experience that was a turning point in my career')}
                   </p>
 
-                  {/* Author — Figma: name=override 6 (SemiBold 600, 16px), date=override 5 (14px Regular) */}
+                  {/* Author — Figma/PDF bilingual pattern: shows "OTHER" language */}
+                  {/* Arabic mode → ENGLISH attribution "Majed Baqshan\nSince 2015" */}
+                  {/* English mode → ARABIC attribution "ماجد بقشان\nمنذ 2015" */}
+                  {/* This matches PDF: in Arabic-mode design, attribution is English */}
                   {/* textAlign=LEFT in Figma; text-start adapts to RTL direction */}
                   <p className="font-ibm-plex text-white text-start"
                     style={{ lineHeight: '24px', marginTop: '12px' }}
                   >
-                    <span style={{ fontSize: '16px', fontWeight: 600 }}>{t('ماجد بقشان', 'Majed Baqshan')}</span><br />
-                    <span style={{ fontSize: '14px', fontWeight: 400 }}>{t('منذ 2015', 'Since 2015')}</span>
+                    <span style={{ fontSize: '16px', fontWeight: 600 }}>{lang === 'ar' ? 'Majed Baqshan' : 'ماجد بقشان'}</span><br />
+                    <span style={{ fontSize: '14px', fontWeight: 400 }}>{lang === 'ar' ? 'Since 2015' : 'منذ 2015'}</span>
                   </p>
                 </div>
               </div>

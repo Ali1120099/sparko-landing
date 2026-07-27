@@ -56,10 +56,12 @@ export default function ProblemsFeaturesSection() {
         >
           {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center justify-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading — Subtitle removed (duplicates heading in single-language mode) */}
-            {/* Figma: 180:5814 "أغلب التجارب تمر بدون أثر" */}
+            {/* Heading + Subtitle — BILINGUAL per PDF */}
+            {/* PDF: Arabic PRIMARY (40px) + English SECONDARY (24px) */}
+            {/* Arabic mode: Arabic heading + English subtitle */}
+            {/* English mode: English heading + Arabic subtitle */}
             <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
-              {t('أغلب التجارب تمر بدون أثر', 'Most experiences pass without impact')}
+              {lang === 'ar' ? <>أغلب التجارب تمر بدون أثر<br/><span className="text-[24px] font-normal">Most training experiences pass without impact</span></> : <>Most training experiences pass without impact<br/><span className="text-[24px] font-normal">أغلب التجارب تمر بدون أثر</span></>}
             </h2>
 
             {/* 5 Problem Icons Row */}
@@ -99,10 +101,12 @@ export default function ProblemsFeaturesSection() {
         >
           {/* Figma: Container — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading — Subtitle removed (identical to heading in single-language mode) */}
-            {/* Figma: 261:1740 "هنا كل شيء محسوب" */}
+            {/* Heading + Subtitle — BILINGUAL per PDF */}
+            {/* PDF: Arabic PRIMARY (40px) + English SECONDARY (24px) */}
+            {/* Arabic mode: Arabic heading + English subtitle */}
+            {/* English mode: English heading + Arabic subtitle */}
             <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
-              {t('هنا كل شيء محسوب', 'Here, everything is calculated')}
+              {lang === 'ar' ? <>هنا كل شيء محسوب<br/><span className="text-[24px] font-normal text-[#2B2D2F]">Here, everything is calculated</span></> : <>Here, everything is calculated<br/><span className="text-[24px] font-normal text-[#2B2D2F]">هنا كل شيء محسوب</span></>}
             </h2>
 
             {/* Green statement: "كل خطوة لها هدف ... وكل تجربة لها نتيجة" */}
@@ -136,15 +140,19 @@ export default function ProblemsFeaturesSection() {
                     <div className="w-[60px] h-[60px] flex items-center justify-center">
                       <Image src={card.icon} alt={lang === 'ar' ? card.ar : card.en} width={60} height={60} className="w-full h-full object-contain" />
                     </div>
+                    {/* BILINGUAL per PDF: both languages visible simultaneously */}
+                    {/* PRIMARY (page language): 20px, wt600 */}
+                    {/* SECONDARY (other language): 18px, wt600 */}
+                    {/* Arabic mode: AR 20px PRIMARY + EN 18px SECONDARY */}
+                    {/* English mode: EN 18px PRIMARY + AR 20px SECONDARY */}
                     <p
                       className="font-ibm-plex text-[#2B2D2F] text-center"
                       style={{
-                        fontSize: lang === 'ar' ? '20px' : '18px',
                         fontWeight: 600,
                         lineHeight: '32px',
                       }}
                     >
-                      {lang === 'ar' ? card.ar : card.en}
+                      {lang === 'ar' ? <><span style={{ fontSize: '20px' }}>{card.ar}</span><br/><span style={{ fontSize: '18px' }}>{card.en}</span></> : <><span style={{ fontSize: '18px' }}>{card.en}</span><br/><span style={{ fontSize: '20px' }}>{card.ar}</span></>}
                     </p>
                   </div>
                 ))}
