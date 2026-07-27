@@ -66,11 +66,12 @@ export default function Footer() {
 
           {/* Saudi-born tagline — From Figma: Frame 2121453285 */}
           {/* HORIZONTAL, itemSpacing=24, CENTER-CENTER alignment */}
-          {/* Text: "🇸🇦 Saudi-born. Built for real impact." fontSize=20, fontWeight=600, color=white */}
-          {/* BILINGUAL: When Arabic → AR first then EN; When English → EN first then AR */}
+          {/* Figma TEXT: "🇸🇦 Saudi-born. Built for real impact." fontSize=20, fontWeight=600, color=white */}
+          {/* NOT bilingual — Figma shows English + emoji only, no Arabic counterpart */}
+          {/* Always shows the same English text regardless of language toggle */}
           <div className="flex items-center justify-center w-full">
             <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
-              🇸🇦 {lang === 'ar' ? <>سعودي المنشأ. مبني لأثر حقيقي.<br/><span className="text-[16px] font-medium">Saudi-born. Built for real impact.</span></> : <>Saudi-born. Built for real impact.<br/><span className="text-[16px] font-medium">سعودي المنشأ. مبني لأثر حقيقي.</span></>}
+              🇸🇦 Saudi-born. Built for real impact.
             </p>
           </div>
         </div>
@@ -87,14 +88,14 @@ export default function Footer() {
             className="font-ibm-plex text-[16px] font-medium text-white hover:text-white/80 transition-colors text-start"
             style={{ lineHeight: '32px', letterSpacing: '0.4px' }}
           >
-            {lang === 'ar' ? <>سياسة الخصوصية و حماية البيانات | Privacy & Data Protection Policy</> : <>Privacy & Data Protection Policy | سياسة الخصوصية و حماية البيانات</>}
+            {t('سياسة الخصوصية و حماية البيانات', 'Privacy & Data Protection Policy')}
           </Link>
           <Link
             href="/terms"
             className="font-ibm-plex text-[16px] font-medium text-white hover:text-white/80 transition-colors text-start"
             style={{ lineHeight: '32px' }}
           >
-            {lang === 'ar' ? <>الشروط و الأحكام و سياسة الاستخدام | Terms, Conditions & Acceptable Use</> : <>Terms, Conditions & Acceptable Use | الشروط و الأحكام و سياسة الاستخدام</>}
+            {t('الشروط و الأحكام و سياسة الاستخدام', 'Terms, Conditions & Acceptable Use')}
           </Link>
         </div>
       </div>
@@ -107,7 +108,7 @@ export default function Footer() {
       {/* Footer root itemSpacing=24 between card, links, and copyright */}
       <div className="max-w-[87.5%] mx-auto mt-[24px]" style={{ paddingLeft: '33px', paddingRight: '33px' }}>
         <p className="font-ibm-plex text-[16px] font-medium text-white text-center" style={{ lineHeight: '32px', letterSpacing: '0.4px' }}>
-          © Sparko {lang === 'ar' ? <>جميع الحقوق محفوظة | All rights reserved</> : <>All rights reserved | جميع الحقوق محفوظة</>}
+          © Sparko {t('جميع الحقوق محفوظة', 'All rights reserved')}
         </p>
       </div>
     </footer>

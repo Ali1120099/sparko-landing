@@ -53,27 +53,26 @@ export default function QuoteSection() {
 
           {/* Figma: 334:196 — Container (HORIZONTAL, SPACE_BETWEEN) */}
           {/* Figma: 334:197 — Frame 2121453283 (VERTICAL, CENTER-CENTER, itemSpacing=24) */}
-          {/* BILINGUAL per PDF: both Arabic and English shown simultaneously */}
+          {/* NOT bilingual per Figma — Arabic-only text nodes, no English counterparts */}
+          {/* Should toggle between Arabic and English, NOT show both simultaneously */}
           {/* z-10 so vignette overlay doesn't darken text */}
           <div className="relative z-10 flex flex-col items-center text-center" style={{ gap: '24px' }}>
-            {/* Line 1 — BILINGUAL */}
-            {/* PRIMARY: 36px Medium white | SECONDARY: 20px Regular white */}
-            {/* Arabic mode: Arabic PRIMARY + English SECONDARY */}
-            {/* English mode: English PRIMARY + Arabic SECONDARY */}
+            {/* Line 1 — TOGGLE (not bilingual) */}
+            {/* Figma TEXT: fontSize=36, wt=500, white */}
             <p
               className="font-ibm-plex text-[36px] font-medium text-white"
               style={{ lineHeight: '48px', textAlign: 'center' }}
             >
-              {lang === 'ar' ? <>إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !<br/><span className="text-[20px] font-normal" style={{ letterSpacing: '0.16px' }}>If you're looking for training, this isn't a training place…!</span></> : <>If you're looking for training, this isn't a training place…!<br/><span className="text-[20px] font-normal" style={{ letterSpacing: '0.16px' }}>إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !</span></>}
+              {t('إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !', "If you're looking for training, this isn't a training place…!")}
             </p>
 
-            {/* Line 2 — BILINGUAL */}
-            {/* PRIMARY: 56px Bold #FF5500 | SECONDARY: 20px Regular white */}
+            {/* Line 2 — TOGGLE (not bilingual) */}
+            {/* Figma TEXT: fontSize=56, wt=700, #FF5500 */}
             <p
               className="font-ibm-plex text-[56px] font-bold"
               style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
             >
-              {lang === 'ar' ? <>هذا مكان " يصنع نتيجتك "<br/><span className="text-[20px] font-normal text-white" style={{ letterSpacing: '0.16px' }}>This is a place that " makes your result "</span></> : <>This is a place that " makes your result "<br/><span className="text-[20px] font-normal text-white" style={{ letterSpacing: '0.16px' }}>هذا مكان " يصنع نتيجتك "</span></>}
+              {t('هذا مكان " يصنع نتيجتك "', 'This is a place that " makes your result "')}
             </p>
           </div>
         </div>

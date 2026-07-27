@@ -55,7 +55,8 @@ export default function CTASection() {
                 boxShadow: '0px 4px 24px 12px rgba(255, 85, 0, 0.24)',
               }}
             >
-              <span>{lang === 'ar' ? <>ابدأ رحلتك الآن<br/><span className="text-[14px]">Start your journey now</span></> : <>Start your journey now<br/><span className="text-[14px]">ابدأ رحلتك الآن</span></>}</span>
+              {/* Figma TEXT: "ابدأ رحلتك الآن\r\nStart your journey now" — bilingual, NO overrides, both lines 20px */}
+              <span className="text-center">{lang === 'ar' ? <>ابدأ رحلتك الآن<br/>Start your journey now</> : <>Start your journey now<br/>ابدأ رحلتك الآن</>}</span>
             </a>
           </div>
         </div>

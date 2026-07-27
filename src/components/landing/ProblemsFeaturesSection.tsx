@@ -56,12 +56,11 @@ export default function ProblemsFeaturesSection() {
         >
           {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center justify-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading + Subtitle — BILINGUAL per PDF */}
-            {/* PDF: Arabic PRIMARY (40px) + English SECONDARY (24px) */}
-            {/* Arabic mode: Arabic heading + English subtitle */}
-            {/* English mode: English heading + Arabic subtitle */}
+            {/* Heading — NOT bilingual per Figma */}
+            {/* Figma TEXT: fontSize=40, wt=700, white — Arabic-only text node */}
+            {/* Should toggle between Arabic and English, NOT show both simultaneously */}
             <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
-              {lang === 'ar' ? <>أغلب التجارب تمر بدون أثر<br/><span className="text-[24px] font-normal">Most training experiences pass without impact</span></> : <>Most training experiences pass without impact<br/><span className="text-[24px] font-normal">أغلب التجارب تمر بدون أثر</span></>}
+              {t('أغلب التجارب تمر بدون أثر', 'Most training experiences pass without impact')}
             </h2>
 
             {/* 5 Problem Icons Row */}
@@ -101,12 +100,11 @@ export default function ProblemsFeaturesSection() {
         >
           {/* Figma: Container — VERTICAL, itemSpacing=44, CENTER */}
           <div className="flex flex-col items-center py-[44px] px-[44px]" style={{ gap: '44px' }}>
-            {/* Heading + Subtitle — BILINGUAL per PDF */}
-            {/* PDF: Arabic PRIMARY (40px) + English SECONDARY (24px) */}
-            {/* Arabic mode: Arabic heading + English subtitle */}
-            {/* English mode: English heading + Arabic subtitle */}
+            {/* Heading — NOT bilingual per Figma */}
+            {/* Figma TEXT: fontSize=40, wt=700, #FF5500 — Arabic-only text node */}
+            {/* Should toggle between Arabic and English, NOT show both simultaneously */}
             <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
-              {lang === 'ar' ? <>هنا كل شيء محسوب<br/><span className="text-[24px] font-normal text-[#2B2D2F]">Here, everything is calculated</span></> : <>Here, everything is calculated<br/><span className="text-[24px] font-normal text-[#2B2D2F]">هنا كل شيء محسوب</span></>}
+              {t('هنا كل شيء محسوب', 'Here, everything is calculated')}
             </h2>
 
             {/* Green statement: "كل خطوة لها هدف ... وكل تجربة لها نتيجة" */}
