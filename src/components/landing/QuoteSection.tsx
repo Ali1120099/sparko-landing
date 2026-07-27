@@ -51,45 +51,45 @@ export default function QuoteSection() {
             }}
           />
 
-          {/* BILINGUAL: PRIMARY (page language) + SECONDARY (other language) */}
-          {/* Figma: AR node 334:198 + EN node 334:200 — both visible simultaneously */}
+          {/* Figma: Frame 334:197 — VERTICAL, itemSpacing=24, CENTER-CENTER */}
+          {/* 3 TEXT nodes: 2 PRIMARY (page language) + 1 SECONDARY (other language block) */}
+          {/* PRIMARY line 1: fontSize=36, wt=500, white, CENTER (334:198) */}
+          {/* PRIMARY line 2: fontSize=56, wt=700, #FF5500, CENTER (334:199) */}
+          {/* SECONDARY block: fontSize=20, wt=400, white, CENTER, ls=0.16 (334:200) */}
+          {/* EN block contains BOTH translations: "If you're looking... \u2028 This is a place..." */}
+          {/* AR block contains BOTH translations: "إذا كنت تبحث... \n هذا مكان يصنع..." */}
           {/* z-10 so vignette overlay doesn't darken text */}
           <div className="relative z-10 flex flex-col items-center text-center" style={{ gap: '24px' }}>
-            {/* Line 1 — BILINGUAL */}
-            {/* PRIMARY: fontSize=36, wt=500, white */}
-            {/* SECONDARY: fontSize=20, wt=400, white */}
-            <div className="flex flex-col items-center" style={{ gap: '8px' }}>
-              <p
-                className="font-ibm-plex text-[36px] font-medium text-white"
-                style={{ lineHeight: '48px', textAlign: 'center' }}
-              >
-                {lang === 'ar' ? 'إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !' : "If you're looking for training, this isn't a training place…!"}
-              </p>
-              <p
-                className="font-ibm-plex text-[20px] font-normal text-white"
-                style={{ lineHeight: '24px', textAlign: 'center' }}
-              >
-                {lang === 'ar' ? "If you're looking for training, this isn't a training place…!" : 'إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !'}
-              </p>
-            </div>
+            {/* PRIMARY Line 1 — Figma 334:198 */}
+            {/* fontSize=36, wt=500, white, textAlign=CENTER */}
+            <p
+              className="font-ibm-plex text-[36px] font-medium text-white"
+              style={{ lineHeight: '48px', textAlign: 'center' }}
+            >
+              {lang === 'ar' ? 'إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !' : "If you're looking for training, this isn't a training place…!"}
+            </p>
 
-            {/* Line 2 — BILINGUAL */}
-            {/* PRIMARY: fontSize=56, wt=700, #FF5500 */}
-            {/* SECONDARY: fontSize=20, wt=400, white */}
-            <div className="flex flex-col items-center" style={{ gap: '8px' }}>
-              <p
-                className="font-ibm-plex text-[56px] font-bold"
-                style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
-              >
-                {lang === 'ar' ? 'هذا مكان " يصنع نتيجتك "' : 'This is a place that " makes your result "'}
-              </p>
-              <p
-                className="font-ibm-plex text-[20px] font-normal text-white"
-                style={{ lineHeight: '24px', textAlign: 'center' }}
-              >
-                {lang === 'ar' ? 'This is a place that " makes your result "' : 'هذا مكان " يصنع نتيجتك "'}
-              </p>
-            </div>
+            {/* PRIMARY Line 2 — Figma 334:199 */}
+            {/* fontSize=56, wt=700, #FF5500, textAlign=CENTER */}
+            <p
+              className="font-ibm-plex text-[56px] font-bold"
+              style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
+            >
+              {lang === 'ar' ? 'هذا مكان " يصنع نتيجتك "' : 'This is a place that " makes your result "'}
+            </p>
+
+            {/* SECONDARY block — Figma 334:200 */}
+            {/* ONE text node with BOTH translations, fontSize=20, wt=400, white, ls=0.16 */}
+            {/* \u2028 = LINE SEPARATOR → renders as line break */}
+            {/* Arabic mode: EN translation block; English mode: AR translation block */}
+            <p
+              className="font-ibm-plex text-[20px] font-normal text-white"
+              style={{ lineHeight: '28px', textAlign: 'center', letterSpacing: '0.16px' }}
+            >
+              {lang === 'ar'
+                ? <>"If you're looking for training, this isn't a training place…!"<br/>This is a place that " makes your result "</>
+                : <>إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !<br/>هذا مكان " يصنع نتيجتك "</>}
+            </p>
           </div>
         </div>
       </div>
