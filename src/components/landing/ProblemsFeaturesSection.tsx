@@ -138,19 +138,18 @@ export default function ProblemsFeaturesSection() {
                     <div className="w-[60px] h-[60px] flex items-center justify-center">
                       <Image src={card.icon} alt={lang === 'ar' ? card.ar : card.en} width={60} height={60} className="w-full h-full object-contain" />
                     </div>
-                    {/* BILINGUAL per PDF: both languages visible simultaneously */}
-                    {/* PRIMARY (page language): 20px, wt600 */}
-                    {/* SECONDARY (other language): 18px, wt600 */}
-                    {/* Arabic mode: AR 20px PRIMARY + EN 18px SECONDARY */}
-                    {/* English mode: EN 18px PRIMARY + AR 20px SECONDARY */}
+                    {/* NOT bilingual per Figma cache — separate AR and EN nodes */}
+                    {/* Toggle: show ONE language at a time */}
+                    {/* AR mode: 20px wt600, EN mode: 18px wt600 (per Figma spec) */}
                     <p
                       className="font-ibm-plex text-[#2B2D2F] text-center"
                       style={{
+                        fontSize: lang === 'ar' ? '20px' : '18px',
                         fontWeight: 600,
                         lineHeight: '32px',
                       }}
                     >
-                      {lang === 'ar' ? <><span style={{ fontSize: '20px' }}>{card.ar}</span><br/><span style={{ fontSize: '18px' }}>{card.en}</span></> : <><span style={{ fontSize: '18px' }}>{card.en}</span><br/><span style={{ fontSize: '20px' }}>{card.ar}</span></>}
+                      {lang === 'ar' ? card.ar : card.en}
                     </p>
                   </div>
                 ))}

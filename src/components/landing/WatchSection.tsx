@@ -52,8 +52,10 @@ export default function WatchSection() {
 
             {/* Left Column (RTL) / Second column (LTR) — "من تجربة محلية" */}
             <div className="flex flex-col items-center justify-center py-[48px] ps-[56px]">
+              {/* NOT bilingual per Figma cache — separate AR node (218:5384) and EN node (218:5385) */}
+              {/* Toggle: show ONE language at a time */}
               <h3 className="font-ibm-plex text-[32px] font-semibold text-center text-white" style={{ lineHeight: '48px' }}>
-                {lang === 'ar' ? <>من تجربة محلية … إلى أثر عالمي<br/><span className="text-[20px] font-normal">What started here… reached the world</span></> : <>From a local experience… to a global impact<br/><span className="text-[20px] font-normal">من تجربة محلية … إلى أثر عالمي</span></>}
+                {t('من تجربة محلية … إلى أثر عالمي', 'From a local experience… to a global impact')}
               </h3>
               {/* Play button — opens Modal 2 */}
               <div className="mt-[48px] flex flex-col items-center gap-[12px]">
