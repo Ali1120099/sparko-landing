@@ -19,13 +19,13 @@ export default function StatsSection() {
       <div className="max-w-[87.5%] mx-auto">
         {/* Figma: 180:5911 — Background+Border+Shadow */}
         {/* VERTICAL, CENTER-CENTER, padding 44/48/44/48, cornerRadius=24 */}
-        {/* fill: radial-gradient(#21355A → #0C1B3A) */}
+        {/* fill: radial-gradient(#2B4373 → #05122D) */}
         {/* stroke: rgba(255,255,255,0.12), strokeWeight=1.5, INSIDE */}
         {/* shadow: rgba(0,0,0,0.25) offset(0,25) radius=50 spread=-12 */}
         <div
           className="rounded-[24px] overflow-hidden relative"
           style={{
-            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            background: 'radial-gradient(circle at center, #2B4373 0%, #05122D 100%)',
             border: '1.5px solid rgba(255, 254, 254, 0.12)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',

@@ -14,7 +14,7 @@ export default function JobOfferSection() {
   // ═══════════════════════════════════════════════════════════════
 
   // CARD (180:5953): 1680×400 → 1260×300
-  // cornerRadius=24 → 18, fill: radial-gradient(#21355A→#0C1B3A)
+  // cornerRadius=24 → 18, fill: radial-gradient(#2B4373→#05122D)
   // stroke: rgba(255,255,255,0.12) 1.5px
   // shadow: 0px 25px 50px -12px rgba(0,0,0,0.25)
 
@@ -90,7 +90,7 @@ export default function JobOfferSection() {
         <div
           className="rounded-[18px] overflow-hidden relative"
           style={{
-            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            background: 'radial-gradient(circle at center, #2B4373 0%, #05122D 100%)',
             boxShadow: '0px 19px 38px -9px rgba(0, 0, 0, 0.25)',
             height: '400px',
           }}

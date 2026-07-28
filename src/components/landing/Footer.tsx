@@ -12,14 +12,14 @@ export default function Footer() {
     <footer className="relative pt-[60px] pb-0">
       {/* Main card — From Figma: Frame 2121453293 > Background+Border+Shadow */}
       {/* Card: 1680x324, cornerRadius=24, border white 1.5px, shadow drop(0,25,50,rgba(0,0,0,0.25)) */}
-      {/* Card fill: GRADIENT_RADIAL center(#21355A → #0C1B3A) */}
+      {/* Card fill: GRADIENT_RADIAL center(#2B4373 → #05122D) */}
       {/* Card padding: 44 all sides, itemSpacing=32, layoutMode=VERTICAL */}
       {/* primaryAxisAlignItems=CENTER, counterAxisAlignItems=CENTER */}
       <div className="max-w-[87.5%] mx-auto">
         <div
           className="rounded-[24px] overflow-hidden relative flex flex-col items-center justify-center"
           style={{
-            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            background: 'radial-gradient(circle at center, #2B4373 0%, #05122D 100%)',
             border: '1.5px solid rgba(255, 254, 254, 0.12)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px',

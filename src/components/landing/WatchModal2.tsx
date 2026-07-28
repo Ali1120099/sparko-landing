@@ -100,7 +100,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
           <div
             className="flex flex-col items-center w-full rounded-[24px]"
             style={{
-              background: 'radial-gradient(ellipse at 50% 30%, #3B5B8A 0%, #2A4373 35%, #162952 65%, #05122D 100%)',
+              background: 'radial-gradient(ellipse at 50% 30%, #2B4373 0%, #05122D 100%)',
               padding: '24px',
               gap: '48px',
               minHeight: '1100px',

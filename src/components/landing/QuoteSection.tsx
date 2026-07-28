@@ -11,13 +11,13 @@ export default function QuoteSection() {
       <div className="max-w-[87.5%] mx-auto">
         {/* Figma: 334:191 — Background+Border+Shadow */}
         {/* HORIZONTAL, CENTER-CENTER, padding: 48/48/44/44, cornerRadius=24 */}
-        {/* fill: radial-gradient(#21355A → #0C1B3A) */}
+        {/* fill: radial-gradient(#2B4373 → #05122D) */}
         {/* stroke: rgba(255,255,255,0.12), strokeWeight=1.5, INSIDE */}
         {/* shadow: rgba(0,0,0,0.25) offset(0,25) radius=50 spread=-12 */}
         <div
           className="rounded-[24px] overflow-hidden relative flex items-center justify-center"
           style={{
-            background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
+            background: 'radial-gradient(circle at center, #2B4373 0%, #05122D 100%)',
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',

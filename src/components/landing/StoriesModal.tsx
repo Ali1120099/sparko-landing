@@ -548,7 +548,7 @@ function PreloadedImage({ src, alt, width, height, label, fitMode }: {
       <div
         className="flex items-center justify-center rounded-[12px] h-full w-full"
         style={{
-          background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
+          background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
           color: 'rgba(255, 255, 255, 0.5)', fontSize: '14px',
           fontFamily: 'IBM Plex Sans Arabic, sans-serif',
           border: '2px dashed rgba(255, 85, 0, 0.4)',
@@ -575,7 +575,7 @@ function PreloadedImage({ src, alt, width, height, label, fitMode }: {
     <div
       className="relative rounded-[12px] overflow-hidden h-full w-full"
       style={{
-        background: 'linear-gradient(135deg, #273C65 0%, #182B51 50%, #0f1d3a 100%)',
+        background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
       }}
     >
       <img

@@ -38,7 +38,7 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
         className="relative max-w-[818px] w-[90vw] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'linear-gradient(180deg, #273B65 0%, #182B52 100%)',
+          background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
           border: '1.5px solid rgba(255, 255, 255, 0.4)',
           borderRadius: '24px',
           padding: '44px 22px 44px 22px',
@@ -87,7 +87,7 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
             {/* Logos column — dark gradient container with white cards */}
             <div
               className="flex items-center justify-center"
-              style={{ width: '248px', padding: '24px', borderRadius: '24px', background: 'radial-gradient(circle at 50% 50%, #2a4373 0%, #051230 100%)' }}
+              style={{ width: '248px', padding: '24px', borderRadius: '24px', background: 'radial-gradient(circle at 50% 50%, #2B4373 0%, #05122D 100%)' }}
             >
               <div className="flex flex-col" style={{ gap: '62px' }}>
                 {/* Card 0 — Sparko logo */}

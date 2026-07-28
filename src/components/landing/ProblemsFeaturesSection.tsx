@@ -48,7 +48,7 @@ export default function ProblemsFeaturesSection() {
         <div
           className="overflow-hidden relative"
           style={{
-            background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)',
+            background: 'linear-gradient(180deg, #273C65 0%, #182B51 100%)',
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             borderRadius: '24px 24px 0 0',
