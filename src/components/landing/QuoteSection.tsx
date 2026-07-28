@@ -11,36 +11,20 @@ export default function QuoteSection() {
       <div className="max-w-[87.5%] mx-auto">
         {/* Figma: 334:191 — Background+Border+Shadow */}
         {/* HORIZONTAL, CENTER-CENTER, padding: 48/48/44/44, cornerRadius=24 */}
-        {/* fill: radial-gradient(#2B4373 → #05122D) */}
+        {/* fill: radial-gradient(circle at center, #21355A → #0C1B3A) */}
         {/* stroke: rgba(255,255,255,0.12), strokeWeight=1.5, INSIDE */}
         {/* shadow: rgba(0,0,0,0.25) offset(0,25) radius=50 spread=-12 */}
         <div
           className="rounded-[24px] overflow-hidden relative flex items-center justify-center"
           style={{
-            background: 'radial-gradient(circle at center, #2B4373 0%, #05122D 100%)',
-            border: '1.5px solid rgba(255, 254, 254, 0.4)',
+            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
+            border: '1.5px solid rgba(255, 255, 255, 0.12)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',
-            height: '323px',
           }}
         >
-          {/* Decorative gradient overlay — Figma: 334:192 */}
-          {/* Radial, white→transparent, opacity 10% */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%)',
-            }}
-          />
-
-          {/* Decorative vignette overlay — Figma: 334:195 */}
-          {/* Radial, rgba(3,9,20,0)→rgba(3,9,20,1) */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'radial-gradient(ellipse at center, rgba(3,9,20,0) 20%, rgba(3,9,20,0.8) 95%)',
-            }}
-          />
+          {/* Figma: 334:192 — Gradient overlay (visible=false in Figma, removed) */}
+          {/* Figma: 334:195 — Vignette overlay (visible=false in Figma, removed) */}
 
           {/* Blue glow line at bottom — Figma: 334:193 (visible=false, decorative) */}
           {/* Kept for visual consistency with other sections */}
