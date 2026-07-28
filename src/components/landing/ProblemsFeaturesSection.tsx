@@ -36,7 +36,7 @@ export default function ProblemsFeaturesSection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px] overflow-hidden">
+    <section className="relative py-[60px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* ========== DARK BLUE TOP PANEL ========== */}
         {/* Figma: 180:5807 — Background+Border+Shadow */}
@@ -52,6 +52,7 @@ export default function ProblemsFeaturesSection() {
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             borderRadius: '24px 24px 0 0',
+            height: '384px',
           }}
         >
           {/* Figma: Container (180:5812) — VERTICAL, itemSpacing=44, CENTER */}
@@ -102,6 +103,7 @@ export default function ProblemsFeaturesSection() {
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             borderRadius: '0 0 24px 24px',
+            height: '678px',
           }}
         >
           {/* Figma: Container — VERTICAL, itemSpacing=44, CENTER */}

@@ -84,7 +84,7 @@ export default function JobOfferSection() {
   const justifyContent = isRTL ? 'flex-start' : 'flex-end';
 
   return (
-    <section className="relative py-[45px] overflow-hidden">
+    <section className="relative py-[60px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* ── THE CARD ── */}
         <div

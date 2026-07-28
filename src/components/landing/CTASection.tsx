@@ -8,7 +8,7 @@ export default function CTASection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px] overflow-hidden">
+    <section className="relative py-[60px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         <div
           className="rounded-[24px] overflow-hidden relative"
@@ -16,6 +16,7 @@ export default function CTASection() {
             background: 'radial-gradient(circle at center, #21345A 0%, #0C1B3A 100%)',
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
+            height: '427px',
           }}
         >
           <div className="flex flex-col items-center py-[44px] px-[48px]" style={{ gap: '44px' }}>

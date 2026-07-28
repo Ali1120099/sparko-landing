@@ -29,7 +29,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 const nunitoSans = Nunito_Sans({
   variable: "--font-nunito-sans",
   subsets: ["latin", "latin-ext"],
-  weight: ["200", "300", "400", "600", "700", "800", "900"],
+  weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 

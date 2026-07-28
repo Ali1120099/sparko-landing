@@ -9,7 +9,7 @@ export default function Footer() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <footer className="relative pt-[45px] pb-0">
+    <footer className="relative pt-[60px] pb-0">
       {/* Main card — From Figma: Frame 2121453293 > Background+Border+Shadow */}
       {/* Card: 1680x324, cornerRadius=24, border white 1.5px, shadow drop(0,25,50,rgba(0,0,0,0.25)) */}
       {/* Card fill: GRADIENT_RADIAL center(#21355A → #0C1B3A) */}
@@ -24,7 +24,7 @@ export default function Footer() {
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px',
             gap: '32px',
-            height: '324px',
+            height: '322px',
           }}
         >
           {/* Top row: Logo+Tagline (START/right in RTL) | Badge (END/left in RTL) */}

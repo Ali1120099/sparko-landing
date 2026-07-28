@@ -15,7 +15,7 @@ export default function HeroSection() {
       {/* NO effects/shadows. NO strokes. Proportional: pad 100px→75px for 1440px viewport */}
       <div
         className="max-w-[97.5%] mx-auto bg-white rounded-[24px] overflow-hidden relative"
-        style={{ minHeight: '900px' }}
+        style={{ height: '900px', boxSizing: 'border-box' }}
       >
         {/* ===== CONTENT AREA ===== */}
         {/* Figma: Frame 2121453282 (316:11705) — VERTICAL, spacing=150, counterAxisAlignItems=MAX */}

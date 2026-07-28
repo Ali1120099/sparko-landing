@@ -15,7 +15,7 @@ export default function WatchSection() {
       <div className="max-w-[87.5%] mx-auto">
         <div
           className="rounded-[24px] overflow-hidden"
-          style={{ background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)', border: '1.5px solid rgba(255, 254, 254, 0.4)', boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)', minHeight: '485px' }}
+          style={{ background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)', border: '1.5px solid rgba(255, 254, 254, 0.4)', boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)', height: '485px' }}
         >
           {/* Upper Two-Column */}
           <div className="relative grid grid-cols-2">

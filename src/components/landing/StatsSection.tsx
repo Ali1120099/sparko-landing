@@ -15,7 +15,7 @@ export default function StatsSection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px] overflow-hidden">
+    <section className="relative py-[60px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* Figma: 180:5911 — Background+Border+Shadow */}
         {/* VERTICAL, CENTER-CENTER, padding 44/48/44/48, cornerRadius=24 */}
@@ -29,6 +29,7 @@ export default function StatsSection() {
             border: '1.5px solid rgba(255, 254, 254, 0.12)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',
+            height: '240px',
           }}
         >
           {/* Decorative vignette overlay — Figma: 180:5915 */}

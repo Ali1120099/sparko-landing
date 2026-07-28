@@ -7,7 +7,7 @@ export default function QuoteSection() {
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
 
   return (
-    <section className="relative py-[45px] overflow-hidden">
+    <section className="relative py-[60px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         {/* Figma: 334:191 — Background+Border+Shadow */}
         {/* HORIZONTAL, CENTER-CENTER, padding: 48/48/44/44, cornerRadius=24 */}
@@ -21,6 +21,7 @@ export default function QuoteSection() {
             border: '1.5px solid rgba(255, 254, 254, 0.4)',
             boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
             padding: '44px 48px',
+            height: '323px',
           }}
         >
           {/* Decorative gradient overlay — Figma: 334:192 */}
