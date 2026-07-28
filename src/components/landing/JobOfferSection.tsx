@@ -92,9 +92,10 @@ export default function JobOfferSection() {
         <div
           className="rounded-[24px] overflow-hidden relative"
           style={{
-            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
-            border: '1.5px solid rgba(255, 255, 255, 0.12)',
-            boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
+            background: 'radial-gradient(50% 50% at 50% 50%, #21355A 0%, #0C1B3A 100%)',
+            border: '1.5px solid #FFFFFF1F',
+            boxShadow: '0px 25px 50px -12px #00000040',
+            height: '400px',
           }}
         >
           {/* ── BLUE GLOW LINE ── Figma: 180:5955 */}
