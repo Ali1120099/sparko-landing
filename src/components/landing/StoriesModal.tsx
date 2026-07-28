@@ -389,14 +389,12 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             className="flex flex-col items-center h-full"
             style={{
               background: '#FFFFFF',
-              padding: '20px 24px',
+              padding: '44px',
               borderRadius: '24px',
-              gap: '16px',
-
               overflow: 'hidden',
             }}
           >
-            <div className="flex flex-col items-center w-full h-full" style={{ gap: '16px', maxWidth: '635px' }}>
+            <div className="flex flex-col items-center w-full h-full" style={{ gap: '120px', maxWidth: '635px' }}>
               {/* Heading */}
               <h2
                 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-center whitespace-pre-line shrink-0`}
@@ -414,13 +412,13 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                   .reduce((s, c) => s + (c.height || 400), 0);
 
                 return (
-                  <div className="flex flex-col items-center w-full flex-1 min-h-0" style={{ gap: '8px' }}>
+                  <div className="flex flex-col items-center w-full flex-1 min-h-0" style={{ gap: '24px' }}>
                     {slide.content.map((item, idx) => {
                       if (item.type === 'image' || item.type === 'badge-overlay') {
                         const imgH = item.height || 400;
                         const flexRatio = totalImgH > 0 ? imgH / totalImgH : 1;
                         return (
-                          <div key={idx} className="w-full rounded-[12px] overflow-hidden min-h-0"
+                          <div key={idx} className="w-full rounded-[24px] overflow-hidden min-h-0"
                             style={{ flex: `${flexRatio} 1 0%` }}
                           >
                             <PreloadedImage

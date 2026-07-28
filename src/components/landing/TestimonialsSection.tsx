@@ -119,7 +119,7 @@ export default function TestimonialsSection() {
                 }}
               >
                 {testimonialItems.map((item) => (
-                  <div key={item.id} className="flex flex-col items-center justify-center" style={{ gap: '16px' }}>
+                  <div key={item.id} className="flex flex-col items-center justify-center" style={{ gap: '20px', padding: '0 24px' }}>
                     {/* Icon Circle */}
                     {/* Figma: 80x80, cornerRadius=50 */}
                     {/* Figma: stroke=rgba(255,85,0,0.8) wt=3, shadow=rgba(1,7,255,0.24) */}
