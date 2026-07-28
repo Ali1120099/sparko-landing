@@ -45,8 +45,10 @@ export default function CTASection() {
   //     fontSize=20, w500, lh=24, white, CENTER
   //
   // STORE BADGES ROW (349:257): 256×33.33, HORIZONTAL, gap=12
-  // Apple badge (349:248): 100×33.33
-  // Play Store badge (349:238): 100×33.33
+  // Apple badge (349:248): 100×33.33, Type=Light, Lang=English
+  //   border-radius=6.67px, border=0.83px solid #FFFFFF, background=#FFFFFF
+  // Play Store badge (349:238): 100×33.33, Type=Light, Lang=English
+  //   border-radius=6.67px, border=0.83px solid #FFFFFF, background=#FFFFFF
 
   // ═══════════════════════════════════════════════════════════════
 
@@ -181,26 +183,49 @@ export default function CTASection() {
               {/* ── STORE BADGES ── Figma: 349:257 */}
               {/* HORIZONTAL, gap=12 */}
               {/* Apple badge: 100×33.33, Play Store badge: 100×33.33 */}
+              {/* Spec: border-radius=6.67px, border=0.83px solid #FFFFFF, background=#FFFFFF */}
               <div className="flex items-center" style={{ gap: '12px' }}>
-                {/* App Store badge */}
-                <a href="#" className="block">
+                {/* App Store badge — Light, English */}
+                <a href="#" className="block"
+                  style={{
+                    borderRadius: '6.67px',
+                    background: '#FFFFFF',
+                    border: '0.83px solid #FFFFFF',
+                    overflow: 'hidden',
+                  }}
+                >
                   <Image
                     src="/app-store-badge.svg"
-                    alt="App Store"
+                    alt="Download on the App Store"
                     width={100}
-                    height={33}
-                    className="h-[33px] w-[100px]"
+                    height={34}
+                    style={{
+                      width: '100px',
+                      height: '33.33px',
+                      borderRadius: '6.67px',
+                    }}
                     priority
                   />
                 </a>
-                {/* Google Play badge */}
-                <a href="#" className="block">
+                {/* Google Play badge — Light, English */}
+                <a href="#" className="block"
+                  style={{
+                    borderRadius: '6.67px',
+                    background: '#FFFFFF',
+                    border: '0.83px solid #FFFFFF',
+                    overflow: 'hidden',
+                  }}
+                >
                   <Image
                     src="/google-play-badge.svg"
-                    alt="Google Play"
+                    alt="Get it on Google Play"
                     width={100}
-                    height={33}
-                    className="h-[33px] w-[100px]"
+                    height={34}
+                    style={{
+                      width: '100px',
+                      height: '33.33px',
+                      borderRadius: '6.67px',
+                    }}
                     priority
                   />
                 </a>
