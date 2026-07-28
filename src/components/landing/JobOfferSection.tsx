@@ -153,77 +153,75 @@ export default function JobOfferSection() {
             {/*          BACKGROUND_BLUR r=50 */}
             {/* fill: visible=false → transparent bg */}
             <div
-              className="w-[140px] h-[140px] lg:w-[220px] lg:h-[220px] flex-shrink-0 rounded-full relative"
+              className="w-[140px] h-[140px] lg:w-[220px] lg:h-[220px] flex-shrink-0 relative"
               style={{
-                boxShadow: '0px -3px 100px 0px rgba(255, 85, 0, 1)',
+                borderRadius: '110px',
+                border: '2.5px solid #FF550099',
+                padding: '22px',
+                boxShadow: '0px -3px 100px 0px #FF5500',
                 backdropFilter: 'blur(50px)',
               }}
             >
-              {/* ── OUTER ELLIPSE RING ── Figma: 180:5959 border */}
-              {/* stroke: rgba(255,85,0,0.6) 2.5px INSIDE */}
-              {/* Mobile: inset-[14px] (140-112=28/2=14), Desktop: inset-[22px] (220-176=44/2=22) */}
-              <div
-                className="absolute inset-[14px] lg:inset-[22px] rounded-full"
-                style={{
-                  border: '2.5px solid rgba(255, 85, 0, 0.6)',
-                }}
-              />
 
               {/* ── INNER ELLIPSE ── Figma: 180:5960 */}
-              {/* 176×176, stroke: rgba(255,85,0,0.6) 2.5px, layerBlur: 1px */}
-              {/* Absolute centered inside the outer ring */}
+              {/* 176×176, stroke: #FF550099 2.5px, layerBlur: 1px */}
+              {/* Inside padding=22px area → absolute centered */}
               {/* Mobile: ~112×112, Desktop: 176×176 */}
               <div
-                className="block lg:hidden absolute rounded-full pointer-events-none"
+                className="block lg:hidden absolute pointer-events-none"
                 style={{
                   width: '112px',
                   height: '112px',
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  border: '2.5px solid rgba(255, 85, 0, 0.6)',
+                  borderRadius: '56px',
+                  border: '2.5px solid #FF550099',
                   boxSizing: 'border-box',
                   filter: 'blur(1px)',
                 }}
               />
               <div
-                className="hidden lg:block absolute rounded-full pointer-events-none"
+                className="hidden lg:block absolute pointer-events-none"
                 style={{
                   width: '176px',
                   height: '176px',
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  border: '2.5px solid rgba(255, 85, 0, 0.6)',
+                  borderRadius: '88px',
+                  border: '2.5px solid #FF550099',
                   boxSizing: 'border-box',
                   filter: 'blur(1px)',
                 }}
               />
 
               {/* ── ORANGE GLOW ── Figma: 180:5961 */}
-              {/* 147×134, fill rgba(255,85,0,0.24), layerBlur: 50px */}
+              {/* 147×134, fill #FF55003D, layerBlur: 50px */}
               {/* Mobile: ~94×86, Desktop: 147×134 */}
               <div
-                className="block lg:hidden absolute rounded-full pointer-events-none"
+                className="block lg:hidden absolute pointer-events-none"
                 style={{
                   width: '94px',
                   height: '86px',
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  background: 'rgba(255, 85, 0, 0.24)',
+                  borderRadius: '43px',
+                  background: '#FF55003D',
                   filter: 'blur(50px)',
                 }}
               />
               <div
-                className="hidden lg:block absolute rounded-full pointer-events-none"
+                className="hidden lg:block absolute pointer-events-none"
                 style={{
                   width: '147px',
                   height: '134px',
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  background: 'rgba(255, 85, 0, 0.24)',
+                  borderRadius: '67px',
+                  background: '#FF55003D',
                   filter: 'blur(50px)',
                 }}
               />
@@ -252,6 +250,8 @@ export default function JobOfferSection() {
                 alignItems: 'center',
                 textAlign: 'center',
                 gap: '24px',
+                width: '662px',
+                height: '152px',
               }}
             >
               {/* ── TEXT 1 ── Figma: 180:5965 */}
