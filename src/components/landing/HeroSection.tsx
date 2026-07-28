@@ -6,6 +6,7 @@ import { useLang } from '@/context/LanguageContext';
 export default function HeroSection() {
   const { lang, toggle } = useLang();
   const t = (ar: string, en: string) => lang === 'ar' ? ar : en;
+  const fc = lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans';
 
   return (
     <section className="relative py-[45px] overflow-hidden">
@@ -36,7 +37,7 @@ export default function HeroSection() {
               {/* Saudi Flag / Language Toggle — Figma order: Flag first (closer to center) */}
               <button
                 onClick={toggle}
-                className="font-ibm-plex flex items-center justify-center gap-[8px] px-[12px] py-[6px] rounded-full text-[#2B2D2F] text-[13px] hover:bg-[#C8C8C8] transition-colors"
+                className={fc + " flex items-center justify-center gap-[8px] px-[12px] py-[6px] rounded-full text-[#2B2D2F] text-[13px] hover:bg-[#C8C8C8] transition-colors"}
                 style={{ background: 'rgba(175,175,175,0.1)', border: '0.8px solid rgba(126,126,126,0.2)' }}
               >
                 {/* Chevron/Arrow vector — Figma: 15x6, fill=#2B2D2F, opacity=0.6 */}
@@ -47,10 +48,10 @@ export default function HeroSection() {
               </button>
               {/* Ecosystem Badge — Figma: fills rgba(175,175,175,0.2), strokes rgba(126,126,126,0.2) */}
               <button
-                className="font-ibm-plex flex items-center justify-center gap-[8px] px-[16px] py-[6px] rounded-full text-[#2B2D2F] hover:bg-[#C8C8C8] transition-colors"
+                className={fc + " flex items-center justify-center gap-[8px] px-[16px] py-[6px] rounded-full text-[#2B2D2F] hover:bg-[#C8C8C8] transition-colors"}
                 style={{ background: 'rgba(175,175,175,0.2)', fontSize: '12.8px', fontWeight: 500, border: '0.8px solid rgba(126,126,126,0.2)' }}
               >
-                {lang === 'ar' ? <>منظومة <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> المتكاملة</> : <>Ecosystem <span className="text-sparko-orange font-ibm-plex font-bold">Sparko.</span> Integrated</>}
+                {lang === 'ar' ? <><span className="font-ibm-plex">منظومة</span> <span className="text-sparko-orange font-nunito-sans font-bold">Sparko.</span> <span className="font-ibm-plex">المتكاملة</span></> : <><span className="font-nunito-sans">Ecosystem</span> <span className="text-sparko-orange font-nunito-sans font-bold">Sparko.</span> <span className="font-nunito-sans">Integrated</span></>}
               </button>
             </div>
             {/* Logo — SECOND child = inline-END side */}
@@ -73,7 +74,7 @@ export default function HeroSection() {
           <div className="flex flex-row items-center gap-0 relative">
             {/* ===== TEXT SIDE ===== */}
             {/* Figma: Container (316:11770) — VERTICAL, spacing=32, width=634 */}
-            <div className="w-[40%] pe-[40px] flex flex-col items-start z-10" style={{ gap: '32px' }}>
+            <div className="max-w-[475px] pe-[40px] flex flex-col items-start z-10" style={{ gap: '32px' }}>
               {/* Badge: "نسبة قبول عالية" */}
               {/* Figma: Badge container (316:11771) — HORIZONTAL, primary=MAX, counter=CENTER, spacing=10 */}
               {/* Badge inner pill (316:11772) — HORIZONTAL, counter=CENTER, spacing=8, pad=16/16/6/6 */}
@@ -83,7 +84,7 @@ export default function HeroSection() {
               <div className="inline-flex items-center gap-[8px] px-[16px] py-[6px] rounded-full"
                 style={{ background: 'rgba(175,175,175,0.2)', border: '0.8px solid rgba(255,255,255,0.2)' }}
               >
-                <span className="font-ibm-plex text-[14px] text-[#2B2D2F] font-medium" style={{ lineHeight: '19.2px' }}>
+                <span className={fc + " text-[14px] text-[#2B2D2F] font-medium"} style={{ lineHeight: '19.2px' }}>
                   {t('نسبة قبول عالية', 'High acceptance rate')}
                 </span>
               </div>
@@ -94,7 +95,7 @@ export default function HeroSection() {
               {/* Text 1: "قصة حقيقية من التدريب الميداني" fontSize=48, wt=700, #2B2D2F, lh=60, textAlign=RIGHT */}
               {/* Text 2: "إلى عرض وظيفي" fontSize=48, wt=700, #FF5500, lh=60, textAlign=RIGHT */}
               <div className="flex flex-col" style={{ gap: '24px' }}>
-                <h1 className="font-ibm-plex font-bold text-start" style={{ fontSize: '48px', lineHeight: '60px' }}>
+                <h1 className={fc + " font-bold text-start"} style={{ fontSize: '48px', lineHeight: '60px' }}>
                   {lang === 'ar' ? (
                     <>
                       <span className="text-[#2B2D2F]">قصة حقيقية من </span>
@@ -107,7 +108,7 @@ export default function HeroSection() {
                     </>
                   )}
                 </h1>
-                <h1 className="font-ibm-plex font-bold text-start" style={{ fontSize: '48px', lineHeight: '60px' }}>
+                <h1 className={fc + " font-bold text-start"} style={{ fontSize: '48px', lineHeight: '60px' }}>
                   {lang === 'ar' ? (
                     <>
                       <span className="text-[#2B2D2F]">إلى </span>
@@ -125,7 +126,7 @@ export default function HeroSection() {
               {/* Subtitle */}
               {/* Figma: TEXT (316:11777) — "تجربة تعيشها ... و نتيجة تشوفها" */}
               {/* fontSize=24, wt=400, #2B2D2F, lh=24 (tight!), ls=0.16, textAlign=RIGHT */}
-              <p className="font-ibm-plex text-[#2B2D2F] font-normal text-start"
+              <p className={fc + " text-[#2B2D2F] font-normal text-start"}
                 style={{ fontSize: '24px', lineHeight: '24px', letterSpacing: '0.16px' }}
               >
                 {t('تجربة تعيشها ... و نتيجة تشوفها', 'An experience you live... and a result you see')}
@@ -139,27 +140,27 @@ export default function HeroSection() {
               {/* NO arrow icon in Figma — just text */}
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-[24px] py-[8px] text-white rounded-[40px] font-ibm-plex font-medium hover:bg-[#E64D00] transition-all duration-300"
+                className="inline-flex items-center justify-center px-[24px] py-[8px] text-white rounded-[40px] font-medium hover:bg-[#E64D00] transition-all duration-300"
                 style={{ fontSize: '20px', fontWeight: 500, lineHeight: '24px', background: '#FF5500', border: '1.6px solid #FF5500' }}
               >
-                <span className="text-center">{lang === 'ar' ? <>ابدأ رحلتك الآن<br/>Start your journey now</> : <>Start your journey now<br/>ابدأ رحلتك الآن</>}</span>
+                <span className="text-center">{lang === 'ar' ? <><span className="font-ibm-plex">ابدأ رحلتك الآن</span><br/><span className="font-nunito-sans">Start your journey now</span></> : <><span className="font-nunito-sans">Start your journey now</span><br/><span className="font-ibm-plex">ابدأ رحلتك الآن</span></>}</span>
               </a>
 
               {/* App Store / Google Play buttons */}
               {/* These are supplementary download options (not from Figma hero data but from site design) */}
               <div className="flex items-center gap-[12px] justify-start">
-                <button className="font-ibm-plex inline-flex items-center gap-[10px] px-[16px] py-[10px] bg-[#253A63] text-white rounded-[12px] text-[12px] hover:bg-[#2F4A7A] transition-colors">
+                <button className={fc + " inline-flex items-center gap-[10px] px-[16px] py-[10px] bg-[#253A63] text-white rounded-[12px] text-[12px] hover:bg-[#2F4A7A] transition-colors"}>
                   <svg className="w-[20px] h-[20px] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 16.56 2.93 11.3 4.7 7.72C5.57 5.94 7.36 4.86 9.28 4.84C10.56 4.81 11.78 5.72 12.57 5.72C13.36 5.72 14.85 4.62 16.4 4.8C17.07 4.83 18.89 5.08 20.07 6.78C19.96 6.85 17.62 8.24 17.65 11.1C17.69 14.52 20.62 15.63 20.65 15.64C20.62 15.72 20.17 17.28 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" /></svg>
-                  <div className="font-ibm-plex text-start leading-none"><div className="text-[10px] text-white/70">Download on the</div><div className="font-semibold text-[13px] mt-[2px]">App Store</div></div>
+                  <div className={fc + " text-start leading-none"}><div className="text-[10px] text-white/70">Download on the</div><div className="font-semibold text-[13px] mt-[2px]">App Store</div></div>
                 </button>
-                <button className="font-ibm-plex inline-flex items-center gap-[10px] px-[16px] py-[10px] bg-[#253A63] text-white rounded-[12px] text-[12px] hover:bg-[#2F4A7A] transition-colors">
+                <button className={fc + " inline-flex items-center gap-[10px] px-[16px] py-[10px] bg-[#253A63] text-white rounded-[12px] text-[12px] hover:bg-[#2F4A7A] transition-colors"}>
                   <svg className="w-[20px] h-[20px] flex-shrink-0" viewBox="0 0 24 24" fill="none">
                     <path d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5Z" fill="#4CAF50"/>
                     <path d="M16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12Z" fill="#F44336"/>
                     <path d="M20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.5 12.92 20.16 13.19L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81Z" fill="#FFC107"/>
                     <path d="M6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z" fill="#2196F3"/>
                   </svg>
-                  <div className="font-ibm-plex text-start leading-none"><div className="text-[10px] text-white/70">GET IT ON</div><div className="font-semibold text-[13px] mt-[2px]">Google Play</div></div>
+                  <div className={fc + " text-start leading-none"}><div className="text-[10px] text-white/70">GET IT ON</div><div className="font-semibold text-[13px] mt-[2px]">Google Play</div></div>
                 </button>
               </div>
             </div>
@@ -218,12 +219,12 @@ export default function HeroSection() {
                   }}
                 >
                   {/* Quote mark " — Figma: fontSize=80, wt=400, white, ls=0.16 */}
-                  <span className="font-ibm-plex text-white text-[80px] font-normal leading-none" style={{ letterSpacing: '0.16px' }}>&ldquo;</span>
+                  <span className={fc + " text-white text-[80px] font-normal leading-none"} style={{ letterSpacing: '0.16px' }}>&ldquo;</span>
 
                   {/* Quote text */}
                   {/* Figma: fontSize=23.2, wt=600, white, lh=44, textAlign=RIGHT */}
                   {/* Inner frame spacing≈10 between quote text blocks */}
-                  <p className="font-ibm-plex text-white font-semibold text-start"
+                  <p className={fc + " text-white font-semibold text-start"}
                     style={{ fontSize: '23.2px', lineHeight: '44px', marginTop: '-8px' }}
                   >
                     {t('تجربة مختلفة تعتبر نقطة تحول في مساري المهني', 'A different experience that was a turning point in my career')}
@@ -234,11 +235,11 @@ export default function HeroSection() {
                   {/* English mode → ARABIC attribution "ماجد بقشان\nمنذ 2015" */}
                   {/* This matches PDF: in Arabic-mode design, attribution is English */}
                   {/* textAlign=LEFT in Figma; text-start adapts to RTL direction */}
-                  <p className="font-ibm-plex text-white text-start"
+                  <p className="text-white text-start"
                     style={{ lineHeight: '24px', marginTop: '12px' }}
                   >
-                    <span style={{ fontSize: '16px', fontWeight: 600 }}>{lang === 'ar' ? 'Majed Baqshan' : 'ماجد بقشان'}</span><br />
-                    <span style={{ fontSize: '14px', fontWeight: 400 }}>{lang === 'ar' ? 'Since 2015' : 'منذ 2015'}</span>
+                    <span className={lang === 'ar' ? 'font-nunito-sans' : 'font-ibm-plex'} style={{ fontSize: '16px', fontWeight: 600 }}>{lang === 'ar' ? 'Majed Baqshan' : 'ماجد بقشان'}</span><br />
+                    <span className={lang === 'ar' ? 'font-nunito-sans' : 'font-ibm-plex'} style={{ fontSize: '14px', fontWeight: 400 }}>{lang === 'ar' ? 'Since 2015' : 'منذ 2015'}</span>
                   </p>
                 </div>
               </div>

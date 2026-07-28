@@ -85,7 +85,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
         >
           {/* Heading — Figma: fontSize=40, wt=700, lh=58px, color=#FF5500 (same in both RTL and LTR) */}
           <h2
-            className="font-ibm-plex text-center"
+            className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-center`}
             style={{
               fontSize: '40px',
               fontWeight: 700,
@@ -131,7 +131,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
 
               {/* "2015" text — WHITE, fontSize=40, wt=700, lh=48px */}
               <p
-                className="font-ibm-plex font-bold text-center"
+                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} font-bold text-center`}
                 style={{ fontSize: '40px', lineHeight: '48px', color: '#FFFFFF' }}
               >
                 2015
@@ -156,7 +156,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
 
             {/* "2026" text — WHITE, fontSize=40, wt=700, lh=48px */}
             <p
-              className="font-ibm-plex font-bold text-center"
+              className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} font-bold text-center`}
               style={{ fontSize: '40px', lineHeight: '48px', color: '#FFFFFF' }}
             >
               2026
@@ -164,7 +164,7 @@ export default function WatchModal2({ isOpen, onClose }: WatchModal2Props) {
 
             {/* Quote text — WHITE, fontSize=32, wt=600, lh=48px */}
             <p
-              className="font-ibm-plex text-center"
+              className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-center`}
               style={{ fontSize: '32px', lineHeight: '48px', color: '#FFFFFF', fontWeight: 600 }}
             >
               {t(

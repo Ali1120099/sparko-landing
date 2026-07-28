@@ -75,7 +75,7 @@ export default function WatchModal1({ isOpen, onClose }: WatchModal1Props) {
         >
           {/* Heading — fontSize=40, wt=700, lh=64px, color=#FF5500 */}
           <h2
-            className="font-ibm-plex font-bold text-center whitespace-pre-line"
+            className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} font-bold text-center whitespace-pre-line`}
             style={{ fontSize: '40px', lineHeight: '64px', color: '#FF5500' }}
           >
             {t('ما هي تجربة واحدة …\nتجارب حقيقية تتكرر كل يوم', 'What is one experience…\nReal experiences that repeat every day')}

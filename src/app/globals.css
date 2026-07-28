@@ -13,6 +13,8 @@
   --font-family-ibm-plex: var(--font-ibm-plex);
   --font-family-tajawal: var(--font-tajawal);
   --font-family-cairo: var(--font-cairo);
+  --font-family-nunito-sans: var(--font-nunito-sans);
+  --font-family-inter: var(--font-inter);
 }
 
 /* ── Font utility overrides (Tailwind v4 can't resolve CSS var chains for font-family) ── */
@@ -24,6 +26,12 @@
 }
 .font-cairo {
   font-family: var(--font-cairo), "Cairo", sans-serif;
+}
+.font-nunito-sans {
+  font-family: var(--font-nunito-sans), "Nunito Sans", sans-serif;
+}
+.font-inter {
+  font-family: var(--font-inter), "Inter", sans-serif;
 }
 
 body {

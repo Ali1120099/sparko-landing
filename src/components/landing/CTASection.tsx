@@ -21,22 +21,22 @@ export default function CTASection() {
           <div className="flex flex-col items-center py-[44px] px-[48px]" style={{ gap: '44px' }}>
             {/* Pill/Badge */}
             <div className="inline-flex items-center" style={{ gap: '8px', padding: '6px 16px', background: 'rgba(255, 255, 255, 0.10)', borderRadius: '50px', border: '0.8px solid rgba(255, 255, 255, 0.6)' }}>
-              <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
-                {lang === 'ar' ? <>منظومة</> : <>Ecosystem</>}
+              <span className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[16px] font-medium text-white`} style={{ lineHeight: '19.2px' }}>
+                {lang === 'ar' ? <span className="font-ibm-plex">منظومة</span> : <span className="font-nunito-sans">Ecosystem</span>}
               </span>
               <Image src="/logo.png" alt="Sparko." width={51} height={24} className="h-[24px] w-auto" />
-              <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
-                {lang === 'ar' ? <>المتكاملة</> : <>Integrated</>}
+              <span className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[16px] font-medium text-white`} style={{ lineHeight: '19.2px' }}>
+                {lang === 'ar' ? <span className="font-ibm-plex">المتكاملة</span> : <span className="font-nunito-sans">Integrated</span>}
               </span>
             </div>
 
             {/* Heading */}
-            <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
+            <h2 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[40px] font-bold text-white text-center`} style={{ lineHeight: '48px' }}>
               {t('جاهز أنت الآن تبني قصة نجاحك؟', 'Are you ready to build your success story?')}
             </h2>
 
             {/* Subtitle */}
-            <p className="font-ibm-plex text-[24px] font-normal text-white text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
+            <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[24px] font-normal text-white text-center`} style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
               {t('تجربة تعيشها ... و نتيجة تشوفها', 'An experience you live... and a result you see')}
             </p>
 
@@ -56,7 +56,7 @@ export default function CTASection() {
               }}
             >
               {/* Figma TEXT: "ابدأ رحلتك الآن\r\nStart your journey now" — bilingual, NO overrides, both lines 20px */}
-              <span className="text-center">{lang === 'ar' ? <>ابدأ رحلتك الآن<br/>Start your journey now</> : <>Start your journey now<br/>ابدأ رحلتك الآن</>}</span>
+              <span className="text-center">{lang === 'ar' ? <><span className="font-ibm-plex">ابدأ رحلتك الآن</span><br/><span className="font-nunito-sans">Start your journey now</span></> : <><span className="font-nunito-sans">Start your journey now</span><br/><span className="font-ibm-plex">ابدأ رحلتك الآن</span></>}</span>
             </a>
           </div>
         </div>

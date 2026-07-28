@@ -230,7 +230,7 @@ export default function JobOfferSection() {
             }}>
               {/* ── TEXT 1 ── Figma: 180:5965 */}
               <p
-                className="font-ibm-plex text-[24px] font-normal text-white w-full"
+                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[24px] font-normal text-white w-full`}
                 style={{ lineHeight: '21px', letterSpacing: '0.12px', textAlign: 'center' }}
               >
                 {t('النتيجة التي تستحقها كل تجربة حقيقية', 'The result you deserve for every real experience')}
@@ -258,7 +258,7 @@ export default function JobOfferSection() {
                       />
                     </div>
                     <p
-                      className="font-ibm-plex text-[30px] font-bold"
+                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[30px] font-bold`}
                       style={{ lineHeight: '36px', color: '#FF5500' }}
                     >
                       عرض وظيفي
@@ -267,7 +267,7 @@ export default function JobOfferSection() {
                 ) : (
                   <>
                     <p
-                      className="font-ibm-plex text-[30px] font-bold"
+                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[30px] font-bold`}
                       style={{ lineHeight: '36px', color: '#FF5500' }}
                     >
                       Job Offer
@@ -289,7 +289,7 @@ export default function JobOfferSection() {
 
               {/* ── TEXT 3 ── Figma: 180:5972 */}
               <p
-                className="font-ibm-plex text-[18px] font-normal text-white w-full"
+                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[18px] font-normal text-white w-full`}
                 style={{ lineHeight: '21px', letterSpacing: '0.12px', textAlign: 'center' }}
               >
                 {t('من احدى الجهات بعد انتهاء التدريب وتقييم الأداء', 'From one of the organizations after completing training and performance evaluation')}

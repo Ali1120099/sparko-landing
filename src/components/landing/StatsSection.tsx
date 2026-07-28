@@ -76,16 +76,16 @@ export default function StatsSection() {
               {/* Both languages shown simultaneously, swap on toggle */}
               <div className="flex flex-col" style={{ gap: '4px' }}>
                 <p
-                  className="font-ibm-plex text-white text-start"
+                  className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-white text-start`}
                   style={{ fontSize: '24px', fontWeight: 700, lineHeight: '31.2px' }}
                 >
-                  {lang === 'ar' ? <>منذ 2015 ،<br/>نتائج مستمرة حتى اليوم</> : <>Since 2015,<br/>results that continue today</>}
+                  {lang === 'ar' ? <><span className="font-ibm-plex">منذ 2015 ،</span><br/><span className="font-ibm-plex">نتائج مستمرة حتى اليوم</span></> : <><span className="font-nunito-sans">Since 2015,</span><br/><span className="font-nunito-sans">results that continue today</span></>}
                 </p>
                 <p
-                  className="font-ibm-plex text-start"
+                  className={`${lang === 'ar' ? 'font-nunito-sans' : 'font-ibm-plex'} text-start`}
                   style={{ fontSize: '18px', fontWeight: 700, lineHeight: '23.4px', color: '#FF5500' }}
                 >
-                  {lang === 'ar' ? <>Since 2015,<br/>results that continue today</> : <>منذ 2015 ،<br/>نتائج مستمرة حتى اليوم</>}
+                  {lang === 'ar' ? <><span className="font-nunito-sans">Since 2015,</span><br/><span className="font-nunito-sans">results that continue today</span></> : <><span className="font-ibm-plex">منذ 2015 ،</span><br/><span className="font-ibm-plex">نتائج مستمرة حتى اليوم</span></>}
                 </p>
               </div>
             </div>
@@ -106,10 +106,10 @@ export default function StatsSection() {
                   </div>
                   {/* Bilingual stat title — Figma: PRIMARY 24px wt=700 lh=28.8px + SECONDARY 18px wt=400 lh=27px */}
                   <p
-                    className="font-ibm-plex text-white text-center"
+                    className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-white text-center`}
                     style={{ fontSize: '24px', fontWeight: 700, lineHeight: '28.8px' }}
                   >
-                    {lang === 'ar' ? <><span>{stat.arTitle}</span><br/><span style={{ fontSize: '18px', fontWeight: 400, lineHeight: '27px' }}>{stat.enTitle}</span></> : <><span>{stat.enTitle}</span><br/><span style={{ fontSize: '18px', fontWeight: 400, lineHeight: '27px' }}>{stat.arTitle}</span></>}
+                    {lang === 'ar' ? <><span className="font-ibm-plex">{stat.arTitle}</span><br/><span className="font-nunito-sans" style={{ fontSize: '18px', fontWeight: 400, lineHeight: '27px' }}>{stat.enTitle}</span></> : <><span className="font-nunito-sans">{stat.enTitle}</span><br/><span className="font-ibm-plex" style={{ fontSize: '18px', fontWeight: 400, lineHeight: '27px' }}>{stat.arTitle}</span></>}
                   </p>
                 </div>
               ))}

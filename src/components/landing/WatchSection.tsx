@@ -23,10 +23,10 @@ export default function WatchSection() {
 
             {/* Right Column (RTL) / First column (LTR) — "ما هي تجربة واحدة" */}
             <div className="flex flex-col items-center justify-center py-[48px] pe-[56px]">
-              <h3 className="font-ibm-plex text-[32px] font-semibold text-center text-white" style={{ lineHeight: '48px' }}>
+              <h3 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[32px] font-semibold text-center text-white`} style={{ lineHeight: '48px' }}>
                 {t('ما هي تجربة واحدة … هي تجارب تتكرر', 'It\'s not just one experience… it\'s experiences that repeat')}
               </h3>
-              <p className="text-white font-ibm-plex text-[20px] font-normal mt-[6px]" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
+              <p className={`text-white ${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-normal mt-[6px]`} style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
                 {t('بنوك ، شركات ، جامعات ، جهات مختلفة', 'Banks, companies, universities, various organizations')}
               </p>
               {/* Play button — opens Modal 1 */}
@@ -44,7 +44,7 @@ export default function WatchSection() {
                     <path d="M10 6L22 14L10 22V6Z" fill="white" />
                   </svg>
                 </button>
-                <span className="font-ibm-plex text-[20px] font-semibold text-white" style={{ lineHeight: '32px' }}>
+                <span className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white`} style={{ lineHeight: '32px' }}>
                   {t('شاهد', 'Watch')}
                 </span>
               </div>
@@ -52,8 +52,8 @@ export default function WatchSection() {
 
             {/* Left Column (RTL) / Second column (LTR) — "من تجربة محلية" */}
             <div className="flex flex-col items-center justify-center py-[48px] ps-[56px]">
-              <h3 className="font-ibm-plex text-[32px] font-semibold text-center text-white" style={{ lineHeight: '48px' }}>
-                {lang === 'ar' ? <>من تجربة محلية … إلى أثر عالمي<br/><span className="text-[20px] font-normal" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>What started here… reached the world</span></> : <>From a local experience… to a global impact<br/><span className="text-[20px] font-normal" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>من تجربة محلية … إلى أثر عالمي</span></>}
+              <h3 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[32px] font-semibold text-center text-white`} style={{ lineHeight: '48px' }}>
+                {lang === 'ar' ? <><span className="font-ibm-plex">من تجربة محلية … إلى أثر عالمي</span><br/><span className="font-nunito-sans text-[20px] font-normal" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>What started here… reached the world</span></> : <><span className="font-nunito-sans">From a local experience… to a global impact</span><br/><span className="font-ibm-plex text-[20px] font-normal" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>من تجربة محلية … إلى أثر عالمي</span></>}
               </h3>
               {/* Play button — opens Modal 2 */}
               <div className="mt-[48px] flex flex-col items-center gap-[12px]">
@@ -70,7 +70,7 @@ export default function WatchSection() {
                     <path d="M10 6L22 14L10 22V6Z" fill="white" />
                   </svg>
                 </button>
-                <span className="font-ibm-plex text-[20px] font-semibold text-white" style={{ lineHeight: '32px' }}>
+                <span className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white`} style={{ lineHeight: '32px' }}>
                   {t('شاهد', 'Watch')}
                 </span>
               </div>
@@ -82,7 +82,7 @@ export default function WatchSection() {
 
           {/* Bottom */}
           <div className="flex items-center justify-center py-[36px] px-[32px]">
-            <p className="font-ibm-plex text-[32px] font-bold text-white text-center" style={{ lineHeight: '44px', letterSpacing: '0.16px' }}>
+            <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[32px] font-bold text-white text-center`} style={{ lineHeight: '44px', letterSpacing: '0.16px' }}>
               {t('التدريب الميداني … ليس مجرد حضور بل تجربة تُبنى وفق معيار واضح', 'Field training… is not just attendance but an experience built according to a clear standard')}
             </p>
           </div>

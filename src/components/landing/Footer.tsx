@@ -44,8 +44,8 @@ export default function Footer() {
               {/* textAlignHorizontal: RIGHT (= START in RTL) */}
               {/* BILINGUAL: When Arabic → AR first then EN below; When English → EN first then AR below */}
               <div className="flex flex-col" style={{ gap: '0px' }}>
-                <p className="font-ibm-plex text-[20px] font-semibold text-white text-start" style={{ lineHeight: '32px' }}>
-                  {lang === 'ar' ? <>حيث يتحول التدريب الميداني إلى تجربة حقيقية<br/><span className="text-[16px] font-medium">Where Field Training Becomes Real Experience</span></> : <>Where Field Training Becomes Real Experience<br/><span className="text-[16px] font-medium">حيث يتحول التدريب الميداني إلى تجربة حقيقية</span></>}
+                <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white text-start`} style={{ lineHeight: '32px' }}>
+                  {lang === 'ar' ? <><span className="font-ibm-plex">حيث يتحول التدريب الميداني إلى تجربة حقيقية</span><br/><span className="font-nunito-sans text-[16px] font-medium">Where Field Training Becomes Real Experience</span></> : <><span className="font-nunito-sans">Where Field Training Becomes Real Experience</span><br/><span className="font-ibm-plex text-[16px] font-medium">حيث يتحول التدريب الميداني إلى تجربة حقيقية</span></>}
                 </p>
               </div>
             </div>
@@ -54,8 +54,8 @@ export default function Footer() {
             {/* Text: "بوابة الجهات Partners Portal", fontSize=20, fontWeight=600, color=white */}
             {/* Badge frame fill: visible=false (NO background container, just plain text) */}
             {/* BILINGUAL: When Arabic → AR first then EN; When English → EN first then AR */}
-            <span className="font-ibm-plex text-[20px] font-semibold text-white" style={{ lineHeight: '32px' }}>
-              {lang === 'ar' ? <>بوابة الجهات<br/><span className="text-[16px] font-medium">Partners Portal</span></> : <>Partners Portal<br/><span className="text-[16px] font-medium">بوابة الجهات</span></>}
+            <span className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white`} style={{ lineHeight: '32px' }}>
+              {lang === 'ar' ? <><span className="font-ibm-plex">بوابة الجهات</span><br/><span className="font-nunito-sans text-[16px] font-medium">Partners Portal</span></> : <><span className="font-nunito-sans">Partners Portal</span><br/><span className="font-ibm-plex text-[16px] font-medium">بوابة الجهات</span></>}
             </span>
           </div>
 
@@ -70,7 +70,7 @@ export default function Footer() {
           {/* NOT bilingual — Figma shows English + emoji only, no Arabic counterpart */}
           {/* Always shows the same English text regardless of language toggle */}
           <div className="flex items-center justify-center w-full">
-            <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
+            <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white text-center`} style={{ lineHeight: '32px' }}>
               🇸🇦 Saudi-born. Built for real impact.
             </p>
           </div>
@@ -85,14 +85,14 @@ export default function Footer() {
         <div className="flex flex-col" style={{ gap: '3px' }}>
           <Link
             href="/privacy"
-            className="font-ibm-plex text-[16px] font-medium text-white hover:text-white/80 transition-colors text-start"
+            className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[16px] font-medium text-white hover:text-white/80 transition-colors text-start`}
             style={{ lineHeight: '32px', letterSpacing: '0.4px' }}
           >
             {t('سياسة الخصوصية و حماية البيانات', 'Privacy & Data Protection Policy')}
           </Link>
           <Link
             href="/terms"
-            className="font-ibm-plex text-[16px] font-medium text-white hover:text-white/80 transition-colors text-start"
+            className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[16px] font-medium text-white hover:text-white/80 transition-colors text-start`}
             style={{ lineHeight: '32px' }}
           >
             {t('الشروط و الأحكام و سياسة الاستخدام', 'Terms, Conditions & Acceptable Use')}
@@ -107,7 +107,7 @@ export default function Footer() {
       {/* letterSpacing=0.4, textAlign=RIGHT, CENTERED in frame */}
       {/* Footer root itemSpacing=24 between card, links, and copyright */}
       <div className="max-w-[87.5%] mx-auto mt-[24px]" style={{ paddingLeft: '33px', paddingRight: '33px' }}>
-        <p className="font-ibm-plex text-[16px] font-medium text-white text-center" style={{ lineHeight: '32px', letterSpacing: '0.4px' }}>
+        <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[16px] font-medium text-white text-center`} style={{ lineHeight: '32px', letterSpacing: '0.4px' }}>
           © Sparko {t('جميع الحقوق محفوظة', 'All rights reserved')}
         </p>
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Tajawal, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Cairo, Tajawal, IBM_Plex_Sans_Arabic, Nunito_Sans, Inter } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import DirectionManager from "@/components/DirectionManager";
 import MobileScaler from "@/components/MobileScaler";
@@ -26,6 +26,20 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito-sans",
+  subsets: ["latin", "latin-ext"],
+  weight: ["200", "300", "400", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Sparko. | ابدأ رحلتك من التدريب الميداني",
   description:
@@ -46,7 +60,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body
-        className={`${cairo.variable} ${tajawal.variable} ${ibmPlexSansArabic.variable} antialiased font-ibm-plex`}
+        className={`${cairo.variable} ${tajawal.variable} ${ibmPlexSansArabic.variable} ${nunitoSans.variable} ${inter.variable} antialiased font-ibm-plex`}
       >
         <LanguageProvider>
           <DirectionManager />

@@ -324,7 +324,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
           }}
         >
           <span
-            className="font-ibm-plex text-white"
+            className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-white`}
             style={{ fontSize: '24px', lineHeight: '24px', fontWeight: 700 }}
           >
             {currentSlide + 1} / {TOTAL_SLIDES}
@@ -399,7 +399,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
             <div className="flex flex-col items-center w-full h-full" style={{ gap: '16px', maxWidth: '635px' }}>
               {/* Heading */}
               <h2
-                className="font-ibm-plex text-center whitespace-pre-line shrink-0"
+                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-center whitespace-pre-line shrink-0`}
                 style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500', fontWeight: 700 }}
               >
                 {t(slide.headingAr, slide.headingEn)}
@@ -439,7 +439,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                         return (
                           <p
                             key={idx}
-                            className="font-ibm-plex text-center whitespace-pre-line shrink-0"
+                            className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-center whitespace-pre-line shrink-0`}
                             style={{ fontSize: '40px', lineHeight: '48px', color: '#FF5500', fontWeight: 700 }}
                           >
                             {t(item.textAr || '', item.textEn || '')}
@@ -451,7 +451,7 @@ export default function StoriesModal({ isOpen, onClose, initialSlide = 0 }: Stor
                         return (
                           <div
                             key={idx}
-                            className="flex items-center justify-center rounded-[12px] font-ibm-plex shrink-0"
+                            className={`flex items-center justify-center rounded-[12px] ${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} shrink-0`}
                             style={{
                               background: '#00D084', color: '#FFFFFF',
                               fontSize: '32px', fontWeight: 700, lineHeight: '48px',

@@ -63,19 +63,19 @@ export default function QuoteSection() {
             {/* PRIMARY Line 1 — Figma 334:198 */}
             {/* fontSize=36, wt=500, white, textAlign=CENTER */}
             <p
-              className="font-ibm-plex text-[36px] font-medium text-white"
+              className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[36px] font-medium text-white`}
               style={{ lineHeight: '48px', textAlign: 'center' }}
             >
-              {lang === 'ar' ? 'إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !' : "If you're looking for training, this isn't a training place…!"}
+              {lang === 'ar' ? <span className="font-ibm-plex">إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !</span> : <span className="font-nunito-sans">If you\'re looking for training, this isn\'t a training place…!</span>}
             </p>
 
             {/* PRIMARY Line 2 — Figma 334:199 */}
             {/* fontSize=56, wt=700, #FF5500, textAlign=CENTER */}
             <p
-              className="font-ibm-plex text-[56px] font-bold"
+              className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[56px] font-bold`}
               style={{ lineHeight: '80px', textAlign: 'center', color: '#FF5500' }}
             >
-              {lang === 'ar' ? 'هذا مكان " يصنع نتيجتك "' : 'This is a place that " makes your result "'}
+              {lang === 'ar' ? <span className="font-ibm-plex">هذا مكان " يصنع نتيجتك "</span> : <span className="font-nunito-sans">This is a place that " makes your result "</span>}
             </p>
 
             {/* SECONDARY block — Figma 334:200 */}
@@ -83,12 +83,12 @@ export default function QuoteSection() {
             {/* \u2028 = LINE SEPARATOR → renders as line break */}
             {/* Arabic mode: EN translation block; English mode: AR translation block */}
             <p
-              className="font-ibm-plex text-[20px] font-normal text-white"
+              className={`${lang === 'ar' ? 'font-nunito-sans' : 'font-ibm-plex'} text-[20px] font-normal text-white`}
               style={{ lineHeight: '28px', textAlign: 'center', letterSpacing: '0.16px' }}
             >
               {lang === 'ar'
-                ? <>"If you're looking for training, this isn't a training place…!"<br/>This is a place that " makes your result "</>
-                : <>إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !<br/>هذا مكان " يصنع نتيجتك "</>}
+                ? <><span className="font-nunito-sans">"If you're looking for training, this isn't a training place…!"</span><br/><span className="font-nunito-sans">This is a place that " makes your result "</span></>
+                : <><span className="font-ibm-plex">إذا كنت تبحث عن تدريب ، هذا مو مكان تدريب … !</span><br/><span className="font-ibm-plex">هذا مكان " يصنع نتيجتك "</span></>}
             </p>
           </div>
         </div>

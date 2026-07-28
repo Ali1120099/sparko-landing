@@ -67,7 +67,7 @@ export default function TestimonialsSection() {
               {/* Figma: Group 1000004750 (302:8002) — 884x66 */}
               {/* Text: " مع [Sparko logo] التدريب الميداني يتحول إلى نجاح حقيقي " (fontSize=40, wt=700, white, lh=48, CENTER) */}
               {/* Logo (140x66) positioned inline within the text line */}
-              <h1 className="font-ibm-plex text-[40px] font-bold text-white inline-flex items-center flex-wrap justify-center" style={{ lineHeight: '48px', textAlign: 'center' }}>
+              <h1 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[40px] font-bold text-white inline-flex items-center flex-wrap justify-center`} style={{ lineHeight: '48px', textAlign: 'center' }}>
                 &ldquo;{' '}
                 {t('مع', 'With')}{' '}
                 {/* Figma: logo (261:140) — 140×66.225px, purple+orange vectors */}
@@ -89,7 +89,7 @@ export default function TestimonialsSection() {
               {/* fontSize=20, wt=400, white, lh=28, ls=0.16, CENTER */}
               {/* Container (180:5765) — VERTICAL, counter=CENTER, spacing=24 */}
               <p
-                className="font-ibm-plex text-[20px] font-normal text-white"
+                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-normal text-white`}
                 style={{ lineHeight: '28px', letterSpacing: '0.16px' }}
               >
                 &ldquo;{t('نتيجة حقيقية … تتكرر كل يوم', 'A real result… repeated every day')}&rdquo;
@@ -125,7 +125,7 @@ export default function TestimonialsSection() {
                     {/* لحظة السؤال: fill=#000000 (solid ONLY, no image) — Figma explicit */}
                     {/* Other 6 circles: fill=#000000 + IMAGE overlay → use #182B51 safe fallback */}
                     <button
-                      className="w-[60px] h-[60px] rounded-full flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition-transform relative group"
+                      className="w-[80px] h-[80px] rounded-full flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition-transform relative group"
                       style={{
                         background: '#000000',
                         border: '2.5px solid rgba(255, 85, 0, 0.8)',
@@ -145,8 +145,8 @@ export default function TestimonialsSection() {
                           <Image
                             src="/avatar-person.png"
                             alt={lang === 'ar' ? item.ar : item.en}
-                            width={60}
-                            height={60}
+                            width={80}
+                            height={80}
                             className="w-full h-full object-contain"
                           />
                           {/* Small play overlay to indicate clickable */}
@@ -160,7 +160,7 @@ export default function TestimonialsSection() {
                     </button>
                     {/* Text label */}
                     {/* Figma: fontSize=20, wt=600, white, lh=32, CENTER */}
-                    <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
+                    <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white text-center`} style={{ lineHeight: '32px' }}>
                       {lang === 'ar' ? item.ar : item.en}
                     </p>
                   </div>

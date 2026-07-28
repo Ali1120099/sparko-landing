@@ -61,11 +61,11 @@ export default function ProblemsFeaturesSection() {
             {/* PRIMARY: fontSize=40, wt=700, white */}
             {/* SECONDARY: fontSize=24, wt=400, white */}
             <div className="flex flex-col items-center" style={{ gap: '8px' }}>
-              <h2 className="font-ibm-plex text-[40px] font-bold text-white text-center" style={{ lineHeight: '48px' }}>
-                {lang === 'ar' ? 'أغلب التجارب تمر بدون أثر' : 'Most training experiences pass without impact'}
+              <h2 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[40px] font-bold text-white text-center`} style={{ lineHeight: '48px' }}>
+                {lang === 'ar' ? <span className="font-ibm-plex">أغلب التجارب تمر بدون أثر</span> : <span className="font-nunito-sans">Most training experiences pass without impact</span>}
               </h2>
-              <p className="font-ibm-plex text-[24px] font-normal text-white text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
-                {lang === 'ar' ? 'Most training experiences pass without impact' : 'أغلب التجارب تمر بدون أثر'}
+              <p className={`${lang === 'ar' ? 'font-nunito-sans' : 'font-ibm-plex'} text-[24px] font-normal text-white text-center`} style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
+                {lang === 'ar' ? <span className="font-nunito-sans">Most training experiences pass without impact</span> : <span className="font-ibm-plex">أغلب التجارب تمر بدون أثر</span>}
               </p>
             </div>
 
@@ -79,7 +79,7 @@ export default function ProblemsFeaturesSection() {
                       <div className="w-[60px] h-[60px] flex items-center justify-center">
                         <Image src={item.icon} alt={lang === 'ar' ? item.ar : item.en} width={60} height={60} className="w-full h-full object-contain brightness-0 invert" />
                       </div>
-                      <p className="font-ibm-plex text-[20px] font-semibold text-white text-center" style={{ lineHeight: '32px' }}>
+                      <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] font-semibold text-white text-center`} style={{ lineHeight: '32px' }}>
                         {lang === 'ar' ? item.ar : item.en}
                       </p>
                     </div>
@@ -111,17 +111,17 @@ export default function ProblemsFeaturesSection() {
             {/* PRIMARY: fontSize=40, wt=700, #FF5500 */}
             {/* SECONDARY: fontSize=24, wt=400, #2B2D2F */}
             <div className="flex flex-col items-center" style={{ gap: '8px' }}>
-              <h2 className="font-ibm-plex text-[40px] font-bold text-sparko-orange text-center" style={{ lineHeight: '48px' }}>
-                {lang === 'ar' ? 'هنا كل شيء محسوب' : 'Here, everything is calculated'}
+              <h2 className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[40px] font-bold text-sparko-orange text-center`} style={{ lineHeight: '48px' }}>
+                {lang === 'ar' ? <span className="font-ibm-plex">هنا كل شيء محسوب</span> : <span className="font-nunito-sans">Here, everything is calculated</span>}
               </h2>
-              <p className="font-ibm-plex text-[24px] font-normal text-[#2B2D2F] text-center" style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
-                {lang === 'ar' ? 'Here, everything is calculated' : 'هنا كل شيء محسوب'}
+              <p className={`${lang === 'ar' ? 'font-nunito-sans' : 'font-ibm-plex'} text-[24px] font-normal text-[#2B2D2F] text-center`} style={{ lineHeight: '28px', letterSpacing: '0.16px' }}>
+                {lang === 'ar' ? <span className="font-nunito-sans">Here, everything is calculated</span> : <span className="font-ibm-plex">هنا كل شيء محسوب</span>}
               </p>
             </div>
 
             {/* Green statement: "كل خطوة لها هدف ... وكل تجربة لها نتيجة" */}
             {/* Figma: fontSize=36, wt=700, #00D084, lh=48 */}
-            <p className="font-ibm-plex text-[36px] font-bold text-sparko-green text-center" style={{ lineHeight: '48px' }}>
+            <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[36px] font-bold text-sparko-green text-center`} style={{ lineHeight: '48px' }}>
               {t('كل خطوة لها هدف ... وكل تجربة لها نتيجة', 'Every step has a goal... and every experience has a result')}
             </p>
 
@@ -156,13 +156,13 @@ export default function ProblemsFeaturesSection() {
                     {/* Arabic mode: AR 20px PRIMARY + EN 18px SECONDARY */}
                     {/* English mode: EN 18px PRIMARY + AR 20px SECONDARY */}
                     <p
-                      className="font-ibm-plex text-[#2B2D2F] text-center"
+                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[#2B2D2F] text-center`}
                       style={{
                         fontWeight: 600,
                         lineHeight: '32px',
                       }}
                     >
-                      {lang === 'ar' ? <><span style={{ fontSize: '20px' }}>{card.ar}</span><br/><span style={{ fontSize: '18px' }}>{card.en}</span></> : <><span style={{ fontSize: '18px' }}>{card.en}</span><br/><span style={{ fontSize: '20px' }}>{card.ar}</span></>}
+                      {lang === 'ar' ? <><span className="font-ibm-plex" style={{ fontSize: '20px' }}>{card.ar}</span><br/><span className="font-nunito-sans" style={{ fontSize: '18px' }}>{card.en}</span></> : <><span className="font-nunito-sans" style={{ fontSize: '18px' }}>{card.en}</span><br/><span className="font-ibm-plex" style={{ fontSize: '20px' }}>{card.ar}</span></>}
                     </p>
                   </div>
                 ))}
