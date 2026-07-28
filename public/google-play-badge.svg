@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="33.33" viewBox="0 0 100 33.33">
+  <rect width="100" height="33.33" rx="5" fill="white"/>
+  <g transform="translate(6, 4)">
+    <!-- Google Play triangle logo -->
+    <path d="M5.5 0 L0 3.5 L5.5 7 L12 3.5 Z" fill="#EA4335" opacity="0.9"/>
+    <path d="M0 3.5 L5.5 7 L5.5 0 Z" fill="#FBBC04" opacity="0.9"/>
+    <path d="M5.5 0 L12 3.5 L5.5 7 L5.5 3.5 Z" fill="#4285F4" opacity="0.9"/>
+    <path d="M0 3.5 L5.5 7 L5.5 3.5 Z" fill="#34A853" opacity="0.9"/>
+  </g>
+  <text x="24" y="11" font-family="Arial, sans-serif" font-size="7" font-weight="400" fill="black">GET IT ON</text>
+  <text x="24" y="23" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="black">Google Play</text>
+</svg>
