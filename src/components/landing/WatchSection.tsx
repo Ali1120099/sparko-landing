@@ -11,11 +11,11 @@ export default function WatchSection() {
   const [activeModal, setActiveModal] = useState<'modal1' | 'modal2' | null>(null);
 
   return (
-    <section className="relative py-[45px] overflow-hidden">
+    <section className="relative py-[60px] overflow-hidden">
       <div className="max-w-[87.5%] mx-auto">
         <div
           className="rounded-[24px] overflow-hidden"
-          style={{ background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)', border: '1.5px solid rgba(255, 254, 254, 0.4)', boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)' }}
+          style={{ background: 'linear-gradient(180deg, #273B65 0%, #182B51 100%)', border: '1.5px solid rgba(255, 254, 254, 0.4)', boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)', minHeight: '485px' }}
         >
           {/* Upper Two-Column */}
           <div className="relative grid grid-cols-2">
