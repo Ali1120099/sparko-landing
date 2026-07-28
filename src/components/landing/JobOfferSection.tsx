@@ -141,7 +141,7 @@ export default function JobOfferSection() {
               alignItems: 'center',
               justifyContent: justifyContent,
               padding: '0px 32px',
-              gap: '44px',
+              gap: '24px',
               width: '100%',
               height: '100%',
             }}
