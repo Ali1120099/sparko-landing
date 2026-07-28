@@ -10,17 +10,18 @@ export default function JobOfferSection() {
 
   // ═══════════════════════════════════════════════════════════════
   // FIGMA EXACT SPECIFICATIONS — Node 180:5953 (LTR card)
-  // Scaled ×0.75 for 1440px viewport (Figma = 1920px)
+  // All values are original Figma pixels (1920px viewport)
+  // Mobile values are proportionally scaled
   // ═══════════════════════════════════════════════════════════════
 
-  // CARD (180:5953): 1680×400 → 1260×300
-  // cornerRadius=24 → 18, fill: radial-gradient(#2B4373→#05122D)
-  // stroke: rgba(255,255,255,0.12) 1.5px
+  // CARD (180:5953): 1680×400, cornerRadius=24
+  // fill: radial-gradient(#21355A→#0C1B3A)
+  // stroke: rgba(255,255,255,0.12) 1.5px INSIDE
   // shadow: 0px 25px 50px -12px rgba(0,0,0,0.25)
 
-  // CONTENT FRAME (180:5958): 1678×397 → ~1258×298
+  // CONTENT FRAME (180:5958): 1678×397, HORIZONTAL
   // Fills stack (bottom to top):
-  //   1) Solid white
+  //   1) Solid white (visible)
   //   2) IMAGE — scaleMode=STRETCH (background photo)
   //   3) GRADIENT_LINEAR — language-dependent overlay
   //
@@ -34,37 +35,38 @@ export default function JobOfferSection() {
   //   38.5% → rgba(17,24,39, 0.72)  — 72% opacity middle (0.8×0.9)
   //   100% → rgba(17,24,39, 0.9)   — 90% opacity RIGHT (text side) (1.0×0.9)
   //
-  // Layout: paddingLeft/Right=120→90, itemSpacing=44→33
-  // primaryAxisAlignItems=MIN (items start from LEFT)
+  // Layout: paddingLeft/Right=120, itemSpacing=44
   // counterAxisAlignItems=CENTER
-  //
   // Children positions (LTR):
-  //   Icon circle: left=120, right=1338 → LEFT side
-  //   Text container: left=384, right=632 → LEFT side (same as icon)
-  //   Photo visible: right side (632+px from right edge)
+  //   Icon circle: left=120 → LEFT side
+  //   Text container: left=384 → LEFT side (same as icon)
 
-  // ICON CIRCLE (180:5959): 220→165px, cornerRadius=110→83
-  // padding=22→17, stroke: rgba(255,85,0,0.6) 2.5px→2px
-  // shadow: drop rgba(255,85,0,1) offset(0,-3→-2) radius=100→75
-  // backdropBlur: 50→37.5px
+  // ICON CIRCLE (180:5959): 220×220, cornerRadius=110
+  // padding=22, stroke: rgba(255,85,0,0.6) 2.5px INSIDE
+  // shadow: drop rgba(255,85,0,1) offset(0,-3) radius=100
+  // backdropBlur: 50px
 
-  // INNER ELLIPSE (180:5960): 176→132px
-  // stroke: rgba(255,85,0,0.6) 1.5px→1px, layerBlur: 1→0.75px
+  // INNER ELLIPSE (180:5960): 176×176
+  // stroke: rgba(255,85,0,0.6) 2.5px INSIDE, layerBlur: 1px
 
-  // BRIEFCASE ICON (180:5962): 120→90px, fill: rgba(255,85,0,1)
+  // ORANGE GLOW (180:5961): 147×134
+  // fill: rgba(255,85,0,0.24), layerBlur: 50px
 
-  // TEXT CONTAINER (180:5964): 662→497px, VERTICAL, CENTER
-  // gap=24→18
+  // BRIEFCASE ICON (180:5962): 120×120, inner vector 110×82
+  // fill: rgba(255,85,0,1)
+
+  // TEXT CONTAINER (180:5964): 662×152, VERTICAL, CENTER
+  // gap=24
 
   // TEXT 1 (180:5965): "النتيجة التي تستحقها كل تجربة حقيقية"
-  // fontSize=32→24, Regular, lh=28→21, ls=0.16→0.12, white, CENTER
+  // fontSize=32, Regular, lh=28, ls=0.16, white, CENTER
 
-  // HEADING ROW (180:5966): gap=12→9
-  // "عرض وظيفي" (180:5967): fontSize=40→30, Bold, lh=48→36, #FF5500
-  // Check icon (180:5968): 48→36px
+  // HEADING ROW (180:5966): gap=12
+  // "عرض وظيفي" (180:5967): fontSize=40, Bold, lh=48, #FF5500
+  // Check icon (180:5968): 48×48
 
   // TEXT 3 (180:5972): "من احدى الجهات بعد انتهاء التدريب وتقييم الأداء"
-  // fontSize=24→18, Regular, lh=28→21, ls=0.16→0.12, white, CENTER
+  // fontSize=24, Regular, lh=28, ls=0.16, white, CENTER
 
   // ═══════════════════════════════════════════════════════════════
 
@@ -84,28 +86,25 @@ export default function JobOfferSection() {
   const justifyContent = isRTL ? 'flex-start' : 'flex-end';
 
   return (
-    <section className="relative py-[60px] overflow-hidden">
-      <div className="max-w-[87.5%] mx-auto">
-        {/* ── THE CARD ── */}
+    <section className="relative py-[24px] lg:py-[40px]">
+      <div className="max-w-[88%] lg:max-w-[86%] mx-auto">
+        {/* ── THE CARD ── Figma: 180:5953 */}
         <div
-          className="rounded-[18px] overflow-hidden relative"
+          className="rounded-[24px] overflow-hidden relative"
           style={{
-            background: 'radial-gradient(circle at center, #2B4373 0%, #05122D 100%)',
-            boxShadow: '0px 19px 38px -9px rgba(0, 0, 0, 0.25)',
-            height: '400px',
+            background: 'radial-gradient(circle at center, #21355A 0%, #0C1B3A 100%)',
+            border: '1.5px solid rgba(255, 255, 255, 0.12)',
+            boxShadow: '0px 25px 50px -12px rgba(0, 0, 0, 0.25)',
           }}
         >
-          {/* ── VIGNETTE ── Figma: 180:5957 has visible=false on fill, so NOT rendered */}
-
           {/* ── BLUE GLOW LINE ── Figma: 180:5955 */}
           <div
             className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[103%] h-[1px] pointer-events-none z-[1]"
             style={{ borderTop: '1px solid rgba(43, 127, 255, 0.7)', filter: 'blur(10px)' }}
           />
 
-          {/* ── BACKGROUND PHOTO ── Figma: fill #2 (IMAGE) */}
+          {/* ── BACKGROUND PHOTO ── Figma: fill #2 (IMAGE), scaleMode=STRETCH */}
           {/* SEPARATED from gradient overlay so it NEVER re-evaluates on language change */}
-          {/* This is the KEY fix for the language-switch image bug */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -129,8 +128,8 @@ export default function JobOfferSection() {
           {/* Figma: layoutSizingHorizontal=FIXED (1678px) → covers entire card */}
           {/* Figma: layoutSizingVertical=FILL → fills parent height */}
           {/* direction:ltr so CSS flex/gradients are always physical */}
-          {/* Background fills are now in SEPARATE divs above (image + gradient) */}
-          {/* This div only handles flex layout — no background property */}
+          {/* Figma: paddingLeft=120, paddingRight=120, itemSpacing=44 */}
+          {/* Figma: counterAxisAlignItems=CENTER */}
           <div
             style={{
               position: 'relative',
@@ -140,144 +139,175 @@ export default function JobOfferSection() {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: justifyContent,
-              padding: '0px 60px',
-              gap: '24px',
+              padding: '0px 32px',
+              gap: '44px',
               width: '100%',
               height: '100%',
             }}
+            className="lg:!px-[120px]"
           >
             {/* ── ICON CIRCLE ── Figma: 180:5959 */}
-            {/* 220→165px, cornerRadius=110→83 */}
-            {/* stroke: rgba(255,85,0,0.6) 2.5→2px INSIDE */}
-            {/* effects: DROP_SHADOW orange offset(0,-3→-2) r=100→75 */}
-            {/*          BACKGROUND_BLUR r=50→37.5 */}
+            {/* 220×220, cornerRadius=110, stroke: rgba(255,85,0,0.6) 2.5px INSIDE */}
+            {/* effects: DROP_SHADOW orange offset(0,-3) r=100 */}
+            {/*          BACKGROUND_BLUR r=50 */}
             {/* fill: visible=false → transparent bg */}
-            {/* All children ABSOLUTE centered for pixel-perfect positioning */}
-            {/* (CSS border reduces content area; absolute centering bypasses this) */}
             <div
-              className="flex-shrink-0 rounded-full relative"
+              className="w-[140px] h-[140px] lg:w-[220px] lg:h-[220px] flex-shrink-0 rounded-full relative"
               style={{
-                width: '120px',
-                height: '120px',
-                border: '2px solid rgba(255, 85, 0, 0.6)',
-                boxSizing: 'border-box',
-                boxShadow: '0px -2px 75px 0px rgba(255, 85, 0, 1)',
-                backdropFilter: 'blur(37.5px)',
+                boxShadow: '0px -3px 100px 0px rgba(255, 85, 0, 1)',
+                backdropFilter: 'blur(50px)',
               }}
             >
-              {/* ── INNER ELLIPSE ── Figma: 180:5960 */}
-              {/* 176→132px, stroke: rgba(255,85,0,0.6) 2.5→2px INSIDE */}
-              {/* fill: visible=false, LAYER_BLUR r=1→0.75px */}
-              {/* Absolute centered: left edge at 16.5px from outer boundary ≈ Figma 22×0.75 */}
+              {/* ── OUTER ELLIPSE RING ── Figma: 180:5959 border */}
+              {/* stroke: rgba(255,85,0,0.6) 2.5px INSIDE */}
+              {/* Mobile: inset-[14px] (140-112=28/2=14), Desktop: inset-[22px] (220-176=44/2=22) */}
               <div
-                className="rounded-full pointer-events-none"
+                className="absolute inset-[14px] lg:inset-[22px] rounded-full"
                 style={{
-                  position: 'absolute',
+                  border: '2.5px solid rgba(255, 85, 0, 0.6)',
+                }}
+              />
+
+              {/* ── INNER ELLIPSE ── Figma: 180:5960 */}
+              {/* 176×176, stroke: rgba(255,85,0,0.6) 2.5px, layerBlur: 1px */}
+              {/* Absolute centered inside the outer ring */}
+              {/* Mobile: ~112×112, Desktop: 176×176 */}
+              <div
+                className="block lg:hidden absolute rounded-full pointer-events-none"
+                style={{
+                  width: '112px',
+                  height: '112px',
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  width: '96px',
-                  height: '96px',
-                  border: '2px solid rgba(255, 85, 0, 0.6)',
+                  border: '2.5px solid rgba(255, 85, 0, 0.6)',
                   boxSizing: 'border-box',
-                  filter: 'blur(0.75px)',
+                  filter: 'blur(1px)',
+                }}
+              />
+              <div
+                className="hidden lg:block absolute rounded-full pointer-events-none"
+                style={{
+                  width: '176px',
+                  height: '176px',
+                  left: '50%',
+                  top: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  border: '2.5px solid rgba(255, 85, 0, 0.6)',
+                  boxSizing: 'border-box',
+                  filter: 'blur(1px)',
                 }}
               />
 
               {/* ── ORANGE GLOW ── Figma: 180:5961 */}
-              {/* 147×134 → 110×101px, fill rgba(255,85,0,0.24) */}
-              {/* LAYER_BLUR r=50→37.5px → soft orange glow */}
+              {/* 147×134, fill rgba(255,85,0,0.24), layerBlur: 50px */}
+              {/* Mobile: ~94×86, Desktop: 147×134 */}
               <div
-                className="rounded-full pointer-events-none"
+                className="block lg:hidden absolute rounded-full pointer-events-none"
                 style={{
-                  position: 'absolute',
+                  width: '94px',
+                  height: '86px',
                   left: '50%',
                   top: '50%',
                   transform: 'translate(-50%, -50%)',
-                  width: '80px',
-                  height: '73px',
                   background: 'rgba(255, 85, 0, 0.24)',
-                  filter: 'blur(37.5px)',
+                  filter: 'blur(50px)',
+                }}
+              />
+              <div
+                className="hidden lg:block absolute rounded-full pointer-events-none"
+                style={{
+                  width: '147px',
+                  height: '134px',
+                  left: '50%',
+                  top: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  background: 'rgba(255, 85, 0, 0.24)',
+                  filter: 'blur(50px)',
                 }}
               />
 
               {/* ── BRIEFCASE ICON ── Figma: 180:5962 */}
-              {/* 120→90px, ABSOLUTE centered */}
-              <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
-                style={{ width: '65px', height: '65px' }}
-              >
+              {/* 120×120 container, inner vector 110×82 */}
+              {/* Mobile: ~76×76, Desktop: 120×120 */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[76px] h-[76px] lg:w-[120px] lg:h-[120px] flex items-center justify-center">
                 <Image
                   src="/icon-joboffer-briefcase.svg"
-                  alt="Work"
-                  width={65}
-                  height={65}
-                  className="w-[65px] h-[65px] object-contain"
+                  alt="Briefcase"
+                  width={110}
+                  height={82}
+                  className="w-[70px] h-[52px] lg:w-[110px] lg:h-[82px] object-contain"
                 />
               </div>
             </div>
 
             {/* ── TEXT CONTAINER ── Figma: 180:5964 */}
-            {/* direction matches text language for proper bidi rendering */}
-            <div style={{
-              direction: isRTL ? 'rtl' : 'ltr',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textAlign: 'center',
-              gap: '12px',
-              maxWidth: '380px',
-            }}>
+            {/* 662×152, VERTICAL, counterAxisAlignItems=CENTER, gap=24 */}
+            <div
+              style={{
+                direction: isRTL ? 'rtl' : 'ltr',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                gap: '24px',
+              }}
+            >
               {/* ── TEXT 1 ── Figma: 180:5965 */}
-              <p
-                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[24px] font-normal text-white w-full`}
-                style={{ lineHeight: '21px', letterSpacing: '0.12px', textAlign: 'center' }}
+              {/* fontSize=32, Regular, lh=28, ls=0.16, white, CENTER */}
+              <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[20px] lg:text-[32px] font-normal text-white text-center w-full`}
+                style={{ lineHeight: '1.4', letterSpacing: '0.16px' }}
               >
                 {t('النتيجة التي تستحقها كل تجربة حقيقية', 'The result you deserve for every real experience')}
               </p>
 
               {/* ── HEADING ROW ── Figma: 180:5966 */}
+              {/* gap=12, primaryAxisAlignItems=CENTER, counterAxisAlignItems=CENTER */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '9px',
+                gap: '12px',
                 direction: 'ltr',
               }}>
                 {isRTL ? (
                   <>
-                    <div className="flex-shrink-0" style={{ width: '28px', height: '28px' }}>
+                    {/* Check icon — Figma: 48×48 */}
+                    <div className="flex-shrink-0 w-[32px] h-[32px] lg:w-[48px] lg:h-[48px]">
                       <Image
                         src="/icon-joboffer-check.png"
                         alt="Verified"
-                        width={28}
-                        height={28}
+                        width={48}
+                        height={48}
                         className="w-full h-full object-contain"
                         style={{ filter: 'drop-shadow(0px 2px 14px rgba(255, 85, 0, 1))' }}
                         priority
                       />
                     </div>
+                    {/* "عرض وظيفي" — Figma: fontSize=40, Bold, lh=48, #FF5500 */}
                     <p
-                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[30px] font-bold`}
-                      style={{ lineHeight: '36px', color: '#FF5500' }}
+                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[28px] lg:text-[40px] font-bold`}
+                      style={{ lineHeight: '48px', color: '#FF5500' }}
                     >
                       عرض وظيفي
                     </p>
                   </>
                 ) : (
                   <>
+                    {/* "Job Offer" — Figma: fontSize=40, Bold, lh=48, #FF5500 */}
                     <p
-                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[30px] font-bold`}
-                      style={{ lineHeight: '36px', color: '#FF5500' }}
+                      className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[28px] lg:text-[40px] font-bold`}
+                      style={{ lineHeight: '48px', color: '#FF5500' }}
                     >
                       Job Offer
                     </p>
-                    <div className="flex-shrink-0" style={{ width: '28px', height: '28px' }}>
+                    {/* Check icon — Figma: 48×48 */}
+                    <div className="flex-shrink-0 w-[32px] h-[32px] lg:w-[48px] lg:h-[48px]">
                       <Image
                         src="/icon-joboffer-check.png"
                         alt="Verified"
-                        width={28}
-                        height={28}
+                        width={48}
+                        height={48}
                         className="w-full h-full object-contain"
                         style={{ filter: 'drop-shadow(0px 2px 14px rgba(255, 85, 0, 1))' }}
                         priority
@@ -288,9 +318,9 @@ export default function JobOfferSection() {
               </div>
 
               {/* ── TEXT 3 ── Figma: 180:5972 */}
-              <p
-                className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[18px] font-normal text-white w-full`}
-                style={{ lineHeight: '21px', letterSpacing: '0.12px', textAlign: 'center' }}
+              {/* fontSize=24, Regular, lh=28, ls=0.16, white, CENTER */}
+              <p className={`${lang === 'ar' ? 'font-ibm-plex' : 'font-nunito-sans'} text-[16px] lg:text-[24px] font-normal text-white text-center w-full`}
+                style={{ lineHeight: '1.4', letterSpacing: '0.16px' }}
               >
                 {t('من احدى الجهات بعد انتهاء التدريب وتقييم الأداء', 'From one of the organizations after completing training and performance evaluation')}
               </p>
