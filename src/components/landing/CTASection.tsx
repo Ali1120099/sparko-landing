@@ -108,7 +108,7 @@ export default function CTASection() {
                   <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
                     منظومة
                   </span>
-                  <Image src="/sparko-logo-white.png" alt="Sparko." width={52} height={25} className="h-[25px] w-auto" />
+                  <Image src="/logo.png" alt="Sparko." width={52} height={25} className="h-[25px] w-auto" />
                   <span className="font-ibm-plex text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
                     المتكاملة
                   </span>
@@ -118,7 +118,7 @@ export default function CTASection() {
                   <span className="font-nunito-sans text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
                     Integrated
                   </span>
-                  <Image src="/sparko-logo-white.png" alt="Sparko." width={52} height={25} className="h-[25px] w-auto" />
+                  <Image src="/logo.png" alt="Sparko." width={52} height={25} className="h-[25px] w-auto" />
                   <span className="font-nunito-sans text-[16px] font-medium text-white" style={{ lineHeight: '19.2px' }}>
                     Ecosystem
                   </span>
