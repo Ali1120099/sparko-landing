@@ -47,8 +47,12 @@ export default function CTASection() {
   // STORE BADGES ROW (349:257): 256×33.33, HORIZONTAL, gap=12
   // Apple badge (349:248): 100×33.33, Type=Light, Lang=English
   //   border-radius=6.67px, border=0.83px solid #FFFFFF, background=#FFFFFF
+  //   Text layout: width=61.67, height=25, gap=2.5, top=4.17, left=30
+  //     Small: "Download on the" / Large: "App Store"
   // Play Store badge (349:238): 100×33.33, Type=Light, Lang=English
   //   border-radius=6.67px, border=0.83px solid #FFFFFF, background=#FFFFFF
+  //   Text layout: width=61.67, height=25, gap=2.5, top=4.17, left=30
+  //     Small: "GET IT ON" / Large: "Google Play"
 
   // ═══════════════════════════════════════════════════════════════
 

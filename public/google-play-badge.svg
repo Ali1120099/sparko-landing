@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="33.33" viewBox="0 0 100 33.33">
+  <!-- Background rectangle with exact Figma specs -->
   <rect width="100" height="33.33" rx="6.67" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.83"/>
-  <g transform="translate(7, 5.5)">
-    <!-- Google Play triangle logo -->
-    <path d="M2.08 0.67 L0 1.83 L0 20.67 L2.08 21.83 L2.25 21.67 L2.25 0.83 Z" fill="#EA4335"/>
-    <path d="M0 1.83 L11.33 11.25 L0 20.67 Z" fill="#FBBC04"/>
-    <path d="M14.92 10.25 L11.33 11.25 L2.08 21.83 L14.92 10.25 Z" fill="#34A853"/>
-    <path d="M2.08 0.67 L14.92 12.25 L11.33 11.25 Z" fill="#4285F4"/>
+
+  <!-- Google Play icon (left side, before text at x=30) -->
+  <!-- Icon centered vertically in badge -->
+  <!-- Badge height=33.33, icon ~21px tall, centered: top ≈ 6.17 -->
+  <g transform="translate(6, 6.17)">
+    <!-- Google Play multicolor triangle - proper proportions -->
+    <path d="M1.5 0.3 L0 1.3 L0 18.7 L1.5 19.7 Z" fill="#EA4335"/>
+    <path d="M0 1.3 L10 10 L0 18.7 Z" fill="#FBBC04"/>
+    <path d="M1.5 19.7 L10 10 L13 11.3 L1.5 19.7 Z" fill="#34A853"/>
+    <path d="M1.5 0.3 L13 8.7 L10 10 Z" fill="#4285F4"/>
   </g>
-  <text x="26" y="12" font-family="'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#000000" letter-spacing="0.3">GET IT ON</text>
-  <text x="26" y="24" font-family="'Roboto', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Google Play</text>
+
+  <!-- Text area: starts at left=30, top=4.17 -->
+  <!-- Text area specs: width=61.67, height=25, gap=2.5 -->
+  <!-- Small line: "GET IT ON" at top -->
+  <!-- Large line: "Google Play" below, with gap=2.5 -->
+  <!-- Adjusted font sizes to fit within 61.67px text width -->
+  <text x="30" y="9.67" font-family="'Roboto', Arial, Helvetica, sans-serif" font-size="5.5" font-weight="400" fill="#000000" letter-spacing="0.35">GET IT ON</text>
+  <text x="30" y="23.17" font-family="'Roboto', Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#000000">Google Play</text>
 </svg>
